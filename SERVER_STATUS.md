@@ -28,7 +28,7 @@ in the deployments table.
 | Cloud Build | `05790e2d-8923-43ca-b3d0-c4efe44952ab` — **SUCCESS**, started 6 s after the merge, `COMMIT_SHA` bound to the merge; image `sha256:a1f6f1dd0155fe37c6d448dc09aad4a8e540e45b87c87e25259b87999e307851`, the digest the serving revision runs |
 | Serving revision | **`verifimind-mcp-server-00526-krk`** at 100% traffic, Ready (December 1, 2026, 18:16 UTC). Environment variables (names, values and secret references), resources, scale, concurrency and timeout are identical to `00525-6sr`; only the image differs. `/health` reports version 0.5.69 and this revision name |
 | Previous revision | `verifimind-mcp-server-00525-6sr` — v0.5.68 with PR #406 (image `sha256:cdfc58c14a07f1626265c1ecf27744a92a71a30b876bcca0fc92355b2bedc316`), retained as the rollback target for v0.5.69; `verifimind-mcp-server-00524-wvn` — configuration-only notice refresh on the v0.5.68 release image, retained; `verifimind-mcp-server-00523-pwq` — the v0.5.68 release revision, retained; `verifimind-mcp-server-00522-hnp` — v0.5.67 with #396 (image `sha256:1e5c9ce7ab80cac4e9d3e0dcb2df1f58a03f586525c574b9f4e8ccf64d99d63b`), retained |
-| MCP Registry package | **3.45.0** — published by the [v0.5.68 GitHub Release](https://github.com/creator35lwb-web/VerifiMind-PEAS/releases/tag/v0.5.68) on November 6, 2026 at 04:49 UTC (12:49 in Malaysia) through the registry workflow; the tag resolves to the deployed merge `35ea615d` itself; API-verified live and marked latest. The Release also covers v0.5.67, whose 3.44.0 manifest was never published. The v0.5.69 manifest (3.46.0) is published by the v0.5.69 GitHub Release, which the maintainer publishes after this snapshot; until then 3.45.0 is the live package |
+| MCP Registry package | **3.46.0** — published by the [v0.5.69 GitHub Release](https://github.com/creator35lwb-web/VerifiMind-PEAS/releases/tag/v0.5.69) on December 1, 2026 at 19:13 UTC (03:13 on December 2 in Malaysia) through the registry workflow (run 46723839008); the tag resolves to the deployed merge `bc700a58` itself; API-verified live and marked latest, and its record matches the tagged `server.json` in name, title, description, version, repository and remotes. The previous package, 3.45.0, was published by the [v0.5.68 GitHub Release](https://github.com/creator35lwb-web/VerifiMind-PEAS/releases/tag/v0.5.68), which also covers v0.5.67, whose 3.44.0 manifest was never published |
 | Tool inventory | **13 defined / 8 active / 5 temporarily unavailable** |
 | MCP transport | Streamable HTTP, **stateless** (no session header); protocol `2026-07-28` advertised and served sessionless; the handshake eras up to `2025-11-25` remain supported on the same mount |
 | Firestore | Connected during verified post-deploy health checks |
@@ -87,6 +87,12 @@ in the deployments table.
   class, so it cannot tell the two apart.
 - The GitHub Actions update #392 (`.github/` only) merged afterwards and caused
   no build.
+- Release and Registry: the maintainer published [GitHub Release v0.5.69](https://github.com/creator35lwb-web/VerifiMind-PEAS/releases/tag/v0.5.69)
+  on December 1, 2026 at 19:13:24 UTC. Its tag resolves to the deployed merge
+  `bc700a58` itself, and the release event caused no build. The registry
+  workflow (run 46723839008) ran from that commit and succeeded; Registry
+  3.46.0 is active and marked latest (published 19:13:35 UTC), and 3.45.0 is no
+  longer marked latest.
 
 ### v0.5.68 (November 5–9, 2026)
 

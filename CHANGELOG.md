@@ -29,8 +29,10 @@ two corrections, then cleared the corrected head). Cloud Build
 `sha256:a1f6f1dd0155fe37c6d448dc09aad4a8e540e45b87c87e25259b87999e307851` →
 revision `verifimind-mcp-server-00526-krk` at 100% traffic. Configuration is
 identical to `verifimind-mcp-server-00525-6sr`, the rollback target; only the image
-differs. Dependencies are unchanged from v0.5.68. The GitHub Release v0.5.69 and
-Registry 3.46.0 follow this record when the maintainer publishes the Release.
+differs. Dependencies are unchanged from v0.5.68. The maintainer published
+[GitHub Release v0.5.69](https://github.com/creator35lwb-web/VerifiMind-PEAS/releases/tag/v0.5.69) on December 1, 2026 at 19:13 UTC; its tag
+resolves to the deployed merge, and it published MCP Registry 3.46.0, now marked
+latest.
 
 **Why.** An external first-time-user test and a production baseline on December 1,
 2026 showed `run_full_trinity` stopping partway on ordinary first-use input. The CS

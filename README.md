@@ -186,7 +186,7 @@ Our contribution: **productization quality**, **MCP integration path**, **multi-
 - **Providers:** 6 remote BYOK catalogues (Gemini · Anthropic · OpenAI · Groq · Cerebras · Mistral) plus caller-managed local Ollama
 - **Hosted routing:** X = Gemini `gemini-3.5-flash-lite`; Z/CS = Groq `openai/gpt-oss-120b`
 - **Runtime provider failover:** disabled (`runtime_failover_enabled: false`)
-- **MCP Registry package:** `3.45.0` — published by the [v0.5.68 GitHub Release](https://github.com/creator35lwb-web/VerifiMind-PEAS/releases/tag/v0.5.68) on November 6, 2026, from the deployed merge `35ea615d` itself (the Release also covers v0.5.67); API-verified live and marked latest. The `3.44.0` manifest prepared for v0.5.67 was never published. The v0.5.69 manifest (`3.46.0`) is published by the v0.5.69 GitHub Release, which the maintainer publishes after this record
+- **MCP Registry package:** `3.46.0` — published by the [v0.5.69 GitHub Release](https://github.com/creator35lwb-web/VerifiMind-PEAS/releases/tag/v0.5.69) on December 1, 2026 (19:13 UTC), from the deployed merge `bc700a58` itself; API-verified live and marked latest, its record matching the tagged `server.json`. The previous package, `3.45.0`, was published by the v0.5.68 Release; the `3.44.0` manifest prepared for v0.5.67 was never published
 
 For live release history, see [`/changelog`](https://verifimind.ysenseai.org/changelog). We deliberately do not display unaudited "total users" numbers because bot, scanner, and development traffic can distort them. Exact deployment provenance and the full dated operational snapshot are documented in [SERVER_STATUS.md](SERVER_STATUS.md).
 
@@ -349,4 +349,4 @@ External Model Council review (Claude Opus 4.7 + GPT-5.5 + Gemini 3.1 Pro, May 9
 
 ---
 
-**Last Updated:** December 2, 2026 · **Version:** v0.5.69 · **MCP Registry:** 3.45.0 · **MACP:** v2.5 "Loop Engineering" ([DOI](https://doi.org/10.5281/zenodo.21345820))
+**Last Updated:** December 2, 2026 · **Version:** v0.5.69 · **MCP Registry:** 3.46.0 · **MACP:** v2.5 "Loop Engineering" ([DOI](https://doi.org/10.5281/zenodo.21345820))

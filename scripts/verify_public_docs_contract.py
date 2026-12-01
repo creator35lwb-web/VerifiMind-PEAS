@@ -43,6 +43,7 @@ V0568_RUN_AS_OBSERVED = "X real, Z real, CS real"
 # v0.5.69 (first-use readiness) made FOUR post-deploy Trinity runs, recorded
 # as observed: three full and one partial (Z rate-limited). Four observations
 # are not a reliability figure either.
+REL_V0569 = "https://github.com/creator35lwb-web/VerifiMind-PEAS/releases/tag/v0.5.69"
 V0569_RUNS_QUALIFIER = "four observations, not a reliability figure"
 V0569_PARTIAL_AS_OBSERVED = "Z unavailable after a Groq rate limit"
 # The CTO review (2 Dec 2026) found the v0.5.68 spare-token range misprinted
@@ -60,6 +61,8 @@ PENDING_RELEASE_CLAIM = (
     r"|3\.43\.0 (?:is )?pending|pending the v0\.5\.66 (?:GitHub )?Release|were\s+\*\*pending\*\* at this snapshot"
     # v0.5.68: the conversion before the Release said it "publishes" 3.45.0.
     r"|publishes\s+[*`]*3\.45\.0|3\.45\.0 publishes|goes from\s+3\.43\.0\s+to\s+3\.45\.0|still the live package"
+    # v0.5.69: the conversion before the Release said 3.46.0 "follows" or "is published by" a Release still to come.
+    r"|3\.46\.0 follow|3\.46\.0 is published by the v0\.5\.69|until then 3\.45\.0|maintainer publishes after this"
 )
 RELIABILITY_CLAIM = r"clean smoke|smoke(?: is| was)? clean|Trinity (?:is|remains|now) reliable|reliability (?:is )?(?:proven|established)"
 failures: list[str] = []
@@ -140,7 +143,7 @@ require(README_PATH, STANDING_NOTICE_PROMISE, "standing registration-notice prom
 # from the deployed merge itself; 3.44.0 was never published. Prior packages
 # (3.44.0 included) and every interim "pending" or "publishes" wording are
 # forbidden below.
-require(README_PATH, "MCP Registry package:** `3.45.0` — published by the [v0.5.68 GitHub Release](https://github.com/creator35lwb-web/VerifiMind-PEAS/releases/tag/v0.5.68)", "live Registry identity bound to its Release link")
+require(README_PATH, "MCP Registry package:** `3.46.0` — published by the [v0.5.69 GitHub Release](https://github.com/creator35lwb-web/VerifiMind-PEAS/releases/tag/v0.5.69)", "live Registry identity bound to its Release link")
 forbid(README_PATH, PENDING_RELEASE_CLAIM, "Release/Registry still described as pending")
 forbid(SERVER_STATUS_PATH, PENDING_RELEASE_CLAIM, "Release/Registry still described as pending")
 require(README_PATH, "13 defined / 8 active / 5 temporarily unavailable", "availability taxonomy")
@@ -233,6 +236,10 @@ if re.search(V0569_WRONG_BASELINE_RANGE, changelog_current) or re.search(RELIABI
     failures.append("CHANGELOG.md: v0.5.69 repeats the corrected spare-token range or generalises its runs into reliability")
 if re.search(r"^## v0\.5\.68\b", changelog_current, flags=re.IGNORECASE | re.MULTILINE):
     failures.append("CHANGELOG.md: current section includes the prior release")
+if f"{REL_V0569}" not in changelog_current:
+    failures.append("CHANGELOG.md: v0.5.69 does not link the Release that published Registry 3.46.0")
+if re.search(PENDING_RELEASE_CLAIM, changelog_current):
+    failures.append("CHANGELOG.md: v0.5.69 Release/Registry still described as pending")
 if "v0.5.68" not in changelog_v0568:
     failures.append("CHANGELOG.md: the v0.5.68 section is missing")
 if re.search(r"release candidate|not merged|not deployed|\(candidate\)", changelog_v0568, re.IGNORECASE):
@@ -297,8 +304,8 @@ if re.search(
     failures.append("CHANGELOG.md: current section denies a provider-catalogue change with the v0.5.63 sentence shape")
 
 require(SERVER_STATUS_PATH, "| Application | **v0.5.69**", "current production version")
-require(SERVER_STATUS_PATH, "| MCP Registry package | **3.45.0** — published by the [v0.5.68 GitHub Release](https://github.com/creator35lwb-web/VerifiMind-PEAS/releases/tag/v0.5.68)", "live Registry identity bound to its Release link")
-forbid(SERVER_STATUS_PATH, r"\| MCP Registry package \| \*\*3\.(3\d|4[0-4])\.0\*\*", "prior Registry package as current")
+require(SERVER_STATUS_PATH, "| MCP Registry package | **3.46.0** — published by the [v0.5.69 GitHub Release](https://github.com/creator35lwb-web/VerifiMind-PEAS/releases/tag/v0.5.69)", "live Registry identity bound to its Release link")
+forbid(SERVER_STATUS_PATH, r"\| MCP Registry package \| \*\*3\.(3\d|4[0-5])\.0\*\*", "prior Registry package as current")
 require(SERVER_STATUS_PATH, V0566_ONE_RUN, "one-run qualifier")
 require(SERVER_STATUS_PATH, V0568_RUN_AS_OBSERVED, "v0.5.68 run recorded as observed")
 forbid(SERVER_STATUS_PATH, RELIABILITY_CLAIM, "reliability generalised from a smoke run")
