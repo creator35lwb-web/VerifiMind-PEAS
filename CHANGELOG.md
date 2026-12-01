@@ -36,9 +36,31 @@ Revision `verifimind-mcp-server-00523-pwq` took 100% of traffic on that image
 at 09:15 UTC, with the same configuration as `00522-hnp`, which is retained as
 the rollback target. On November 9 at 15:15 UTC the ambient service notice
 was refreshed by the configuration-only revision
-`verifimind-mcp-server-00524-wvn`, on the same image, which now serves; the
-notice no longer names a version. The v0.5.63 authentication layer remains
-deployed dark; no gate variable is set.
+`verifimind-mcp-server-00524-wvn`, on the same image, which served until
+December 1; the notice no longer names a version. The v0.5.63 authentication
+layer remains deployed dark; no gate variable is set.
+
+**Included later in v0.5.68: PR #406 (December 1, 2026).** PR #406 fixes the
+plain-language founder summary on incomplete Trinity runs. Where the overall
+score is withheld, `founder_summary.score_plain` now reads "Score unavailable";
+before the fix it showed the internal 4.0 cap that keeps an incomplete run out
+of passing recommendations, as though it were the concept's score. Tests now
+cover the full, veto, degraded and synthetic paths.
+- **Merge:** after a CTO review of head
+  `573a08bb7bfeb6160c13cfafe178e7ccedc08ffb`, the PR merged at 08:14 UTC as
+  `1b4b72a9bcfcec91d3193a4f16300b5f8dd75fb0`, with the merge tree identical to
+  that head's tree.
+- **Build:** Cloud Build `b16fdf67-a01b-4895-a6fd-ad866f302f3f` built it from
+  that merge as image
+  `sha256:cdfc58c14a07f1626265c1ecf27744a92a71a30b876bcca0fc92355b2bedc316`.
+- **Revision:** `verifimind-mcp-server-00525-6sr` took 100% of traffic at
+  08:16 UTC and now serves. Its configuration is identical to `00524-wvn`,
+  which is retained as its rollback target; only the image differs.
+- **Identity:** the version stays 0.5.68, and the v0.5.68 Release tag and
+  Registry 3.45.0 remain at `35ea615d`.
+- **Verification:** read-only (build, revision, traffic, health). No Trinity
+  run was made for this deploy, so the corrected path was verified by the
+  tests, not by a live incomplete run.
 
 The version identity is 0.5.68 and the MCP Registry package 3.45.0, published
 by the [v0.5.68 GitHub Release](https://github.com/creator35lwb-web/VerifiMind-PEAS/releases/tag/v0.5.68)

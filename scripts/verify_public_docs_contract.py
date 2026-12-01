@@ -206,7 +206,13 @@ if "5401b7a8-cb46-4b22-8074-38933b0e9ce8" not in changelog_current:
 if "verifimind-mcp-server-00523-pwq" not in changelog_current:
     failures.append("CHANGELOG.md: exact v0.5.68 release revision is absent")
 if "verifimind-mcp-server-00524-wvn" not in changelog_current:
-    failures.append("CHANGELOG.md: v0.5.68 does not record the notice revision that now serves")
+    failures.append("CHANGELOG.md: v0.5.68 does not record the notice revision 00524-wvn")
+if "verifimind-mcp-server-00525-6sr" not in changelog_current:
+    failures.append("CHANGELOG.md: v0.5.68 does not record the PR #406 revision that now serves")
+if "1b4b72a9bcfcec91d3193a4f16300b5f8dd75fb0" not in changelog_current:
+    failures.append("CHANGELOG.md: exact PR #406 merge is absent")
+if "b16fdf67-a01b-4895-a6fd-ad866f302f3f" not in changelog_current:
+    failures.append("CHANGELOG.md: exact PR #406 build is absent")
 if re.search(r"^## v0\.5\.67\b", changelog_current, flags=re.IGNORECASE | re.MULTILINE):
     failures.append("CHANGELOG.md: current section includes the prior release")
 if V0566_ONE_RUN not in changelog_current or V0568_RUN_AS_OBSERVED not in changelog_current:
@@ -259,7 +265,9 @@ require(SERVER_STATUS_PATH, V0566_ONE_RUN, "one-run qualifier")
 require(SERVER_STATUS_PATH, V0568_RUN_AS_OBSERVED, "v0.5.68 run recorded as observed")
 forbid(SERVER_STATUS_PATH, RELIABILITY_CLAIM, "reliability generalised from a smoke run")
 require(SERVER_STATUS_PATH, "Serving revision", "serving-revision provenance field")
-require(SERVER_STATUS_PATH, "**`verifimind-mcp-server-00524-wvn`**", "current serving revision")
+require(SERVER_STATUS_PATH, "**`verifimind-mcp-server-00525-6sr`**", "current serving revision")
+forbid(SERVER_STATUS_PATH, r"\*\*`verifimind-mcp-server-00524-wvn`\*\*", "superseded revision still marked as serving")
+require(SERVER_STATUS_PATH, "`verifimind-mcp-server-00524-wvn`", "PR #406 rollback revision")
 require(SERVER_STATUS_PATH, "`verifimind-mcp-server-00523-pwq`", "v0.5.68 release revision")
 require(SERVER_STATUS_PATH, "verifimind-mcp-server-00522-hnp", "rollback revision")
 forbid(SERVER_STATUS_PATH, r"still\s+(?:carries|announces) (?:the )?v0\.5\.6[45] (?:text|notice)\b(?! on a 0\.5\.66)", "ambient notice described as stale after its refresh")

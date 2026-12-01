@@ -1,8 +1,10 @@
 # VerifiMind-PEAS Server Status
 
-**Last updated:** November 9, 2026
+**Last updated:** December 1, 2026
 
-**Evidence cutoff:** v0.5.68 deployment verified November 5, 2026, 09:14–09:35 UTC
+**Evidence cutoff:** PR #406 deployment (revision `00525-6sr`) verified read-only
+December 1, 2026, 08:21–08:28 UTC (16:21–16:28 in Malaysia). Earlier: v0.5.68
+deployment verified November 5, 2026, 09:14–09:35 UTC
 (17:14–17:35 in Malaysia, the operator's timezone); Release and Registry verified
 November 6, 2026, 04:49–04:59 UTC, and re-read November 9; ambient notice
 refreshed November 9, 2026 at 15:15 UTC and verified by 15:21 UTC (23:21 in
@@ -23,8 +25,8 @@ in the deployments table.
 | Merged head | `7059cde74c97c88250ace95ad9602eb3481b7ec3` (the CTO-reviewed head: bounded exact-head PASS before the merge; the merge tree `8ed95ee71b2b` equals the head's tree) |
 | Merge base | `f0c2782466592b94bb4092ea6340a556557b32bb` |
 | Cloud Build | `5401b7a8-cb46-4b22-8074-38933b0e9ce8` — **SUCCESS**, started 7 s after the merge, `COMMIT_SHA` bound to the merge, Python 3.12.12, installed pins listed in the build log; image `sha256:44174c353bcfed93064d745a747058d40b4cdc051399d192c805b5ce32d44340` |
-| Serving revision | **`verifimind-mcp-server-00524-wvn`** at 100% traffic, Ready — a configuration-only revision (ambient service notice refreshed, November 9, 2026 at 15:15 UTC) on the **same image digest** as the v0.5.68 release revision `verifimind-mcp-server-00523-pwq` (created November 5, 2026 at 09:15 UTC on the build's image digest); environment-variable names and values, secret references, resources, scale, concurrency and timeout identical; only `SYSTEM_NOTICE` differs |
-| Previous revision | `verifimind-mcp-server-00523-pwq` — the v0.5.68 release revision (same image, previous notice), retained; `verifimind-mcp-server-00522-hnp` — v0.5.67 with #396 (image `sha256:1e5c9ce7ab80cac4e9d3e0dcb2df1f58a03f586525c574b9f4e8ccf64d99d63b`), retained as the release rollback target |
+| Serving revision | **`verifimind-mcp-server-00525-6sr`** at 100% traffic, Ready (December 1, 2026, 08:16 UTC). It carries [PR #406](https://github.com/creator35lwb-web/VerifiMind-PEAS/pull/406), the founder-summary fix for incomplete Trinity runs, under the same version 0.5.68. Merge `1b4b72a9bcfcec91d3193a4f16300b5f8dd75fb0` (the merge tree equals the CTO-reviewed head `573a08bb`) → Cloud Build `b16fdf67-a01b-4895-a6fd-ad866f302f3f` → image `sha256:cdfc58c14a07f1626265c1ecf27744a92a71a30b876bcca0fc92355b2bedc316`. Environment variables (names, values and secret references), resources, scale, concurrency and timeout are identical to `00524-wvn`; only the image differs |
+| Previous revision | `verifimind-mcp-server-00524-wvn` — configuration-only notice refresh on the v0.5.68 release image, retained as the rollback target for #406; `verifimind-mcp-server-00523-pwq` — the v0.5.68 release revision (same image, previous notice), retained; `verifimind-mcp-server-00522-hnp` — v0.5.67 with #396 (image `sha256:1e5c9ce7ab80cac4e9d3e0dcb2df1f58a03f586525c574b9f4e8ccf64d99d63b`), retained as the release rollback target |
 | MCP Registry package | **3.45.0** — published by the [v0.5.68 GitHub Release](https://github.com/creator35lwb-web/VerifiMind-PEAS/releases/tag/v0.5.68) on November 6, 2026 at 04:49 UTC (12:49 in Malaysia) through the registry workflow; the tag resolves to the deployed merge `35ea615d` itself; API-verified live and marked latest. The Release also covers v0.5.67, whose 3.44.0 manifest was never published |
 | Tool inventory | **13 defined / 8 active / 5 temporarily unavailable** |
 | MCP transport | Streamable HTTP, **stateless** (no session header); protocol `2026-07-28` advertised and served sessionless; the handshake eras up to `2025-11-25` remain supported on the same mount |
@@ -160,10 +162,11 @@ v0.5.67; the v0.5.68 Release covers both versions.
 | 2026-11-01 | `00522-hnp` | [PR #396](https://github.com/creator35lwb-web/VerifiMind-PEAS/pull/396) → `a73ed068` | Diagnostics containment (the first #368 hardening item); Cloud Build `1cc6200c-bbc5-4b71-bb1e-87494b38f7d4`; oracle 48/0/0, one Trinity run partial (CS truncated) |
 | 2026-11-05 | `00523-pwq` | [PR #399](https://github.com/creator35lwb-web/VerifiMind-PEAS/pull/399) → `35ea615d` | **v0.5.68** — security currency: Authlib `1.8.0 → 1.9.4`, joserfc `1.7.5 → 1.7.7`, pydantic `2.13.5 → 2.14.2` as one tested set (both manifests); Cerebras and Groq BYOK catalogues re-verified; Cloud Build `5401b7a8-cb46-4b22-8074-38933b0e9ce8`; oracle 46/0/0, one Trinity run full |
 | 2026-11-09 | `00524-wvn` | configuration only, same image as `00523-pwq` | Ambient service notice refreshed on the maintainer's GO: the previous value (set for v0.5.66 on October 18) still announced v0.5.66 on a 0.5.68 server; the new value drops the version number and changes nothing else. Delivery verified in live tool responses; oracle 38/0/0 without inference; rollback value captured |
+| 2026-12-01 | `00525-6sr` | [PR #406](https://github.com/creator35lwb-web/VerifiMind-PEAS/pull/406) → `1b4b72a9` | Founder summary on incomplete Trinity runs reads "Score unavailable" instead of the internal 4.0 cap; version unchanged (0.5.68); Cloud Build `b16fdf67-a01b-4895-a6fd-ad866f302f3f`; configuration identical to `00524-wvn`. Verified read-only (build, revision, traffic, health); no Trinity run |
 
 Each build ran from the exact `main` commit shown; `00504-c8d` was a
 configuration-only revision on the existing image. The application version
-stayed at 0.5.62 until `00508-dj8`, was 0.5.63 from `00508-dj8` through `00512-hgk`, was 0.5.64 from `00513-klm` through `00514-dnc`, was 0.5.65 from `00515-q9f` through `00516-48g`, was 0.5.66 from `00517-l2d` through `00518-pkp` (a configuration-only revision on the same image), was 0.5.67 from `00519-4c2` through `00522-hnp`, and is 0.5.68 from `00523-pwq` on (`00524-wvn` is a configuration-only revision on the same image). PR #348
+stayed at 0.5.62 until `00508-dj8`, was 0.5.63 from `00508-dj8` through `00512-hgk`, was 0.5.64 from `00513-klm` through `00514-dnc`, was 0.5.65 from `00515-q9f` through `00516-48g`, was 0.5.66 from `00517-l2d` through `00518-pkp` (a configuration-only revision on the same image), was 0.5.67 from `00519-4c2` through `00522-hnp`, and is 0.5.68 from `00523-pwq` on (`00524-wvn` is a configuration-only revision on the same image; `00525-6sr` carries PR #406 under the same version). PR #348
 (`codeql-action` pins, `.github/` only) merged the same day and correctly
 caused no build. Since v0.5.66 the docs-only merges #383, #384, #394, #395, #397 and #400, the
 GitHub Actions update #376 and the v0.5.68 Release tag also caused no build.
