@@ -7,7 +7,7 @@
 
   Three specialized agents — Innovation, Ethics, Security — review your concept before you build it. Multi-vendor (Gemini · Claude · GPT · Groq · Cerebras · Mistral · Ollama). Free, open-source, MCP-native.
 
-  [![Version](https://img.shields.io/badge/version-v0.5.68-blue.svg)](CHANGELOG.md)
+  [![Version](https://img.shields.io/badge/version-v0.5.69-blue.svg)](CHANGELOG.md)
   [![License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
   [![Status](https://img.shields.io/badge/status-Operational-success.svg)](SERVER_STATUS.md)
   [![MCP Registry](https://img.shields.io/badge/MCP%20Registry-Listed-purple)](https://registry.modelcontextprotocol.io/?q=verifimind)
@@ -178,15 +178,15 @@ Our contribution: **productization quality**, **MCP integration path**, **multi-
 
 ## Status & Metrics
 
-- **Server:** `v0.5.68` — [verifimind.ysenseai.org](https://verifimind.ysenseai.org) · [/health](https://verifimind.ysenseai.org/health)
+- **Server:** `v0.5.69` — [verifimind.ysenseai.org](https://verifimind.ysenseai.org) · [/health](https://verifimind.ysenseai.org/health)
 - **Landing Page:** [verifimind.io](https://verifimind.io)
-- **Release:** merge [`35ea615`](https://github.com/creator35lwb-web/VerifiMind-PEAS/commit/35ea615d491da1aa590ef89b839c1683dbc149be) · Cloud Build `5401b7a8-cb46-4b22-8074-38933b0e9ce8` · revision `verifimind-mcp-server-00523-pwq` · **security currency: Authlib 1.9.4 · joserfc 1.7.7 · pydantic 2.14.2 as one tested set, on v0.5.67's FastMCP 4.1.2 · Starlette 1.8.0 · FastAPI 0.143.3; `mcp` 2.2.0 and the 2026-07-28 era unchanged** · post-deploy Trinity, one anonymous run as observed: X real, Z real, CS real, outcome full — one run, not a reliability figure (the Z/CS limitation in `SERVER_STATUS.md` is the standing condition)
+- **Release:** merge [`bc700a5`](https://github.com/creator35lwb-web/VerifiMind-PEAS/commit/bc700a58cdeafd7188f490cf507f27a80bae57e4) · Cloud Build `05790e2d-8923-43ca-b3d0-c4efe44952ab` · revision `verifimind-mcp-server-00526-krk` · **first-use readiness: hosted CS on `openai/gpt-oss-120b` with low reasoning effort, plain retry guidance when a stage runs out of room, and the serving revision in every response and in `/health`; dependencies unchanged from v0.5.68** · post-deploy Trinity, four anonymous runs as observed, one per input size (about 130, 250, 600 and 1,500 characters): three full (X real, Z real, CS real) and one partial (X real, Z unavailable after a Groq rate limit, CS real) — four observations, not a reliability figure (the Z/CS limitation in `SERVER_STATUS.md` is the standing condition)
 - **Authentication (v0.5.63):** a native OAuth 2.1 authorization server is deployed **dark** — credential issuance and MCP enforcement are both off, so every tool that was anonymous stays anonymous
 - **Tools:** 13 defined / 8 active / 5 temporarily unavailable (all remain free)
 - **Providers:** 6 remote BYOK catalogues (Gemini · Anthropic · OpenAI · Groq · Cerebras · Mistral) plus caller-managed local Ollama
 - **Hosted routing:** X = Gemini `gemini-3.5-flash-lite`; Z/CS = Groq `openai/gpt-oss-120b`
 - **Runtime provider failover:** disabled (`runtime_failover_enabled: false`)
-- **MCP Registry package:** `3.45.0` — published by the [v0.5.68 GitHub Release](https://github.com/creator35lwb-web/VerifiMind-PEAS/releases/tag/v0.5.68) on November 6, 2026, from the deployed merge `35ea615d` itself (the Release also covers v0.5.67); API-verified live and marked latest. The `3.44.0` manifest prepared for v0.5.67 was never published
+- **MCP Registry package:** `3.45.0` — published by the [v0.5.68 GitHub Release](https://github.com/creator35lwb-web/VerifiMind-PEAS/releases/tag/v0.5.68) on November 6, 2026, from the deployed merge `35ea615d` itself (the Release also covers v0.5.67); API-verified live and marked latest. The `3.44.0` manifest prepared for v0.5.67 was never published. The v0.5.69 manifest (`3.46.0`) is published by the v0.5.69 GitHub Release, which the maintainer publishes after this record
 
 For live release history, see [`/changelog`](https://verifimind.ysenseai.org/changelog). We deliberately do not display unaudited "total users" numbers because bot, scanner, and development traffic can distort them. Exact deployment provenance and the full dated operational snapshot are documented in [SERVER_STATUS.md](SERVER_STATUS.md).
 
@@ -349,4 +349,4 @@ External Model Council review (Claude Opus 4.7 + GPT-5.5 + Gemini 3.1 Pro, May 9
 
 ---
 
-**Last Updated:** November 9, 2026 · **Version:** v0.5.68 · **MCP Registry:** 3.45.0 · **MACP:** v2.5 "Loop Engineering" ([DOI](https://doi.org/10.5281/zenodo.21345820))
+**Last Updated:** December 2, 2026 · **Version:** v0.5.69 · **MCP Registry:** 3.45.0 · **MACP:** v2.5 "Loop Engineering" ([DOI](https://doi.org/10.5281/zenodo.21345820))

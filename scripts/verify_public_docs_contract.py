@@ -40,6 +40,15 @@ V0565_ATTRIBUTED_RUN = r"X/Z/CS = real/real/real"
 # observed (X real, Z real, CS real; full). A full run is not a reliability
 # figure either, so the same one-run qualifier stays bound.
 V0568_RUN_AS_OBSERVED = "X real, Z real, CS real"
+# v0.5.69 (first-use readiness) made FOUR post-deploy Trinity runs, recorded
+# as observed: three full and one partial (Z rate-limited). Four observations
+# are not a reliability figure either.
+V0569_RUNS_QUALIFIER = "four observations, not a reliability figure"
+V0569_PARTIAL_AS_OBSERVED = "Z unavailable after a Groq rate limit"
+# The CTO review (2 Dec 2026) found the v0.5.68 spare-token range misprinted
+# as 80–620; the measured range is 0–879, and the wrong figure must not return
+# as a measurement.
+V0569_WRONG_BASELINE_RANGE = r"rose from 80–620"
 # Privacy v2.7 / Terms v2.6 replaced the fixed October 20, 2026 date with a
 # standing notice promise; the old date must not be presented as current.
 REPLACED_DATE_AS_CURRENT = r"from \*\*October 20, 2026\*\*|from 20 Oct 2026"
@@ -117,12 +126,13 @@ def wiki_link_failure(page: str, raw_target: str) -> str | None:
 
 
 # Concise public front door and release-bound truth.
-require(README_PATH, "version-v0.5.68", "v0.5.68 badge")
-require(README_PATH, "35ea615d491da1aa590ef89b839c1683dbc149be", "exact v0.5.68 merge")
-require(README_PATH, "5401b7a8-cb46-4b22-8074-38933b0e9ce8", "exact v0.5.68 build")
-require(README_PATH, "verifimind-mcp-server-00523-pwq", "exact v0.5.68 release revision")
-require(README_PATH, "one run, not a reliability figure", "one-run qualifier")
-require(README_PATH, V0568_RUN_AS_OBSERVED, "v0.5.68 run recorded as observed")
+require(README_PATH, "version-v0.5.69", "v0.5.69 badge")
+require(README_PATH, "bc700a58cdeafd7188f490cf507f27a80bae57e4", "exact v0.5.69 merge")
+require(README_PATH, "05790e2d-8923-43ca-b3d0-c4efe44952ab", "exact v0.5.69 build")
+require(README_PATH, "verifimind-mcp-server-00526-krk", "exact v0.5.69 release revision")
+require(README_PATH, V0569_RUNS_QUALIFIER, "four-run qualifier")
+require(README_PATH, V0568_RUN_AS_OBSERVED, "v0.5.69 full runs recorded as observed")
+require(README_PATH, V0569_PARTIAL_AS_OBSERVED, "v0.5.69 partial run recorded as observed")
 forbid(README_PATH, RELIABILITY_CLAIM, "reliability generalised from a smoke run")
 forbid(README_PATH, REPLACED_DATE_AS_CURRENT, "replaced registration date presented as current")
 require(README_PATH, STANDING_NOTICE_PROMISE, "standing registration-notice promise")
@@ -143,7 +153,7 @@ forbid(README_PATH, r"creator35lwb-web/verifimind-genesis-mcp", "private Hub lin
 forbid(README_PATH, r"\*\*Providers:\*\*\s*7\b", "conflated remote/local provider count")
 forbid(
     README_PATH,
-    r"ba02fd02|82444203-10d0|b434979e|e3ca9551-0292|00496-g7s|07b422f1|6b1216e9-94dc|00508-dj8|2685d4c7|50896a37-f06e|00513-klm|00514-dnc|ba9b20a6|da4c87ec-d836|00515-q9f|00516-48g|2903bb8d|019112d5-b6b8|00517-l2d|00518-pkp|MCP Registry package:\*\* `3\.(3[89]|4[0-4])\.0`",
+    r"ba02fd02|82444203-10d0|b434979e|e3ca9551-0292|00496-g7s|07b422f1|6b1216e9-94dc|00508-dj8|2685d4c7|50896a37-f06e|00513-klm|00514-dnc|ba9b20a6|da4c87ec-d836|00515-q9f|00516-48g|2903bb8d|019112d5-b6b8|00517-l2d|00518-pkp|5401b7a8-cb46|00523-pwq|00524-wvn|00525-6sr|1b4b72a9|b16fdf67-a01b|MCP Registry package:\*\* `3\.(3[89]|4[0-4])\.0`",
     "prior release receipts",
 )
 forbid(
@@ -163,6 +173,14 @@ changelog_sections = re.split(
     flags=re.IGNORECASE | re.MULTILINE,
 )
 changelog_current = next(
+    (
+        section
+        for section in changelog_sections
+        if re.match(r"^## v0\.5\.69\b", section, flags=re.IGNORECASE)
+    ),
+    "",
+)
+changelog_v0568 = next(
     (
         section
         for section in changelog_sections
@@ -195,48 +213,68 @@ changelog_previous = next(
     "",
 )
 checks += 19
-if "v0.5.68" not in changelog_current:
-    failures.append("CHANGELOG.md: current section is not v0.5.68")
+checks += 10
+if not changelog_current:
+    failures.append("CHANGELOG.md: current section is not v0.5.69")
 if re.search(r"release candidate|not merged|not deployed|\(candidate\)", changelog_current, re.IGNORECASE):
-    failures.append("CHANGELOG.md: v0.5.68 still described as a candidate")
-if "35ea615d491da1aa590ef89b839c1683dbc149be" not in changelog_current:
-    failures.append("CHANGELOG.md: exact v0.5.68 merge is absent")
-if "5401b7a8-cb46-4b22-8074-38933b0e9ce8" not in changelog_current:
-    failures.append("CHANGELOG.md: exact v0.5.68 build is absent")
-if "verifimind-mcp-server-00523-pwq" not in changelog_current:
-    failures.append("CHANGELOG.md: exact v0.5.68 release revision is absent")
-if "verifimind-mcp-server-00524-wvn" not in changelog_current:
-    failures.append("CHANGELOG.md: v0.5.68 does not record the notice revision 00524-wvn")
-if "verifimind-mcp-server-00525-6sr" not in changelog_current:
-    failures.append("CHANGELOG.md: v0.5.68 does not record the PR #406 revision that now serves")
-if "1b4b72a9bcfcec91d3193a4f16300b5f8dd75fb0" not in changelog_current:
-    failures.append("CHANGELOG.md: exact PR #406 merge is absent")
-if "b16fdf67-a01b-4895-a6fd-ad866f302f3f" not in changelog_current:
-    failures.append("CHANGELOG.md: exact PR #406 build is absent")
-if re.search(r"^## v0\.5\.67\b", changelog_current, flags=re.IGNORECASE | re.MULTILINE):
+    failures.append("CHANGELOG.md: v0.5.69 still described as a candidate")
+for needle, label in (
+    ("bc700a58cdeafd7188f490cf507f27a80bae57e4", "exact v0.5.69 merge"),
+    ("05790e2d-8923-43ca-b3d0-c4efe44952ab", "exact v0.5.69 build"),
+    ("verifimind-mcp-server-00526-krk", "exact v0.5.69 release revision"),
+    ("12799594", "CTO-reviewed head"),
+    (V0569_RUNS_QUALIFIER, "four-run qualifier"),
+    (V0569_PARTIAL_AS_OBSERVED, "partial run recorded as observed"),
+    ("0–879", "corrected v0.5.68 spare-token range"),
+):
+    if needle not in changelog_current:
+        failures.append(f"CHANGELOG.md: v0.5.69 omits the {label}")
+if re.search(V0569_WRONG_BASELINE_RANGE, changelog_current) or re.search(RELIABILITY_CLAIM, changelog_current, re.IGNORECASE):
+    failures.append("CHANGELOG.md: v0.5.69 repeats the corrected spare-token range or generalises its runs into reliability")
+if re.search(r"^## v0\.5\.68\b", changelog_current, flags=re.IGNORECASE | re.MULTILINE):
     failures.append("CHANGELOG.md: current section includes the prior release")
-if V0566_ONE_RUN not in changelog_current or V0568_RUN_AS_OBSERVED not in changelog_current:
+if "v0.5.68" not in changelog_v0568:
+    failures.append("CHANGELOG.md: the v0.5.68 section is missing")
+if re.search(r"release candidate|not merged|not deployed|\(candidate\)", changelog_v0568, re.IGNORECASE):
+    failures.append("CHANGELOG.md: v0.5.68 still described as a candidate")
+if "35ea615d491da1aa590ef89b839c1683dbc149be" not in changelog_v0568:
+    failures.append("CHANGELOG.md: exact v0.5.68 merge is absent")
+if "5401b7a8-cb46-4b22-8074-38933b0e9ce8" not in changelog_v0568:
+    failures.append("CHANGELOG.md: exact v0.5.68 build is absent")
+if "verifimind-mcp-server-00523-pwq" not in changelog_v0568:
+    failures.append("CHANGELOG.md: exact v0.5.68 release revision is absent")
+if "verifimind-mcp-server-00524-wvn" not in changelog_v0568:
+    failures.append("CHANGELOG.md: v0.5.68 does not record the notice revision 00524-wvn")
+if "verifimind-mcp-server-00525-6sr" not in changelog_v0568:
+    failures.append("CHANGELOG.md: v0.5.68 does not record the PR #406 revision that now serves")
+if "1b4b72a9bcfcec91d3193a4f16300b5f8dd75fb0" not in changelog_v0568:
+    failures.append("CHANGELOG.md: exact PR #406 merge is absent")
+if "b16fdf67-a01b-4895-a6fd-ad866f302f3f" not in changelog_v0568:
+    failures.append("CHANGELOG.md: exact PR #406 build is absent")
+if re.search(r"^## v0\.5\.67\b", changelog_v0568, flags=re.IGNORECASE | re.MULTILINE):
+    failures.append("CHANGELOG.md: the v0.5.68 section includes the prior release")
+if V0566_ONE_RUN not in changelog_v0568 or V0568_RUN_AS_OBSERVED not in changelog_v0568:
     failures.append("CHANGELOG.md: v0.5.68 does not record its one Trinity run as observed with the one-run qualifier")
-if re.search(RELIABILITY_CLAIM, changelog_current, re.IGNORECASE):
+if re.search(RELIABILITY_CLAIM, changelog_v0568, re.IGNORECASE):
     failures.append("CHANGELOG.md: v0.5.68 generalises a smoke run into reliability")
 # The v0.5.68 Release published Registry 3.45.0 on 2026-11-06; its record
 # links the Release and no longer describes the publication as ahead.
-if "releases/tag/v0.5.68" not in changelog_current:
+if "releases/tag/v0.5.68" not in changelog_v0568:
     failures.append("CHANGELOG.md: v0.5.68 does not link the Release that published Registry 3.45.0")
-if re.search(PENDING_RELEASE_CLAIM, changelog_current):
+if re.search(PENDING_RELEASE_CLAIM, changelog_v0568):
     failures.append("CHANGELOG.md: v0.5.68 Release/Registry still described as pending")
 # The v0.5.68 advisory record is a dated reading of three sources (CTO
 # exact-head review, November 5, 2026): the omitted record must stay listed,
 # and the withdrawn exhaustive count and pydantic sentence must not return.
-if "not a complete inventory" not in changelog_current or not re.search(
-    r"^\| pydantic \| 2\.13\.5 \| 2\.14\.2 \|[^\n]*GHSA-3r8g-cqwr-jr29", changelog_current, re.MULTILINE
+if "not a complete inventory" not in changelog_v0568 or not re.search(
+    r"^\| pydantic \| 2\.13\.5 \| 2\.14\.2 \|[^\n]*GHSA-3r8g-cqwr-jr29", changelog_v0568, re.MULTILINE
 ):
     failures.append("CHANGELOG.md: v0.5.68 advisory record is not dated and source-qualified, or its pydantic row omits GHSA-3r8g-cqwr-jr29")
-if re.search(r"None of the sixteen is known|No type the three pydantic advisories concern|Published advisories that cover the old pin, all fixed", changelog_current):
+if re.search(r"None of the sixteen is known|No type the three pydantic advisories concern|Published advisories that cover the old pin, all fixed", changelog_v0568):
     failures.append("CHANGELOG.md: v0.5.68 repeats a withdrawn advisory or exposure claim")
 # A later record (read 2026-11-09) names the shipped Authlib 1.9.4: GHSA-f7j6-p4qx-gq99,
 # Authlib 1.3.1 through 1.9.4, fixed in 1.9.5. The dated note must stay on both surfaces.
-if "GHSA-f7j6-p4qx-gq99" not in changelog_current:
+if "GHSA-f7j6-p4qx-gq99" not in changelog_v0568:
     failures.append("CHANGELOG.md: v0.5.68 omits the later Authlib record GHSA-f7j6-p4qx-gq99")
 # Earlier records keep their own observed runs, and 3.44.0 stays unpublished.
 if "2903bb8d3ec4a24e143b359d52b77920ffa8fe25" not in changelog_v0566 or V0566_ONE_RUN not in changelog_v0566 or V0566_RUN_AS_OBSERVED not in changelog_v0566:
@@ -258,16 +296,20 @@ if re.search(
 ):
     failures.append("CHANGELOG.md: current section denies a provider-catalogue change with the v0.5.63 sentence shape")
 
-require(SERVER_STATUS_PATH, "| Application | **v0.5.68**", "current production version")
+require(SERVER_STATUS_PATH, "| Application | **v0.5.69**", "current production version")
 require(SERVER_STATUS_PATH, "| MCP Registry package | **3.45.0** — published by the [v0.5.68 GitHub Release](https://github.com/creator35lwb-web/VerifiMind-PEAS/releases/tag/v0.5.68)", "live Registry identity bound to its Release link")
 forbid(SERVER_STATUS_PATH, r"\| MCP Registry package \| \*\*3\.(3\d|4[0-4])\.0\*\*", "prior Registry package as current")
 require(SERVER_STATUS_PATH, V0566_ONE_RUN, "one-run qualifier")
 require(SERVER_STATUS_PATH, V0568_RUN_AS_OBSERVED, "v0.5.68 run recorded as observed")
 forbid(SERVER_STATUS_PATH, RELIABILITY_CLAIM, "reliability generalised from a smoke run")
 require(SERVER_STATUS_PATH, "Serving revision", "serving-revision provenance field")
-require(SERVER_STATUS_PATH, "**`verifimind-mcp-server-00525-6sr`**", "current serving revision")
-forbid(SERVER_STATUS_PATH, r"\*\*`verifimind-mcp-server-00524-wvn`\*\*", "superseded revision still marked as serving")
+require(SERVER_STATUS_PATH, "**`verifimind-mcp-server-00526-krk`**", "current serving revision")
+forbid(SERVER_STATUS_PATH, r"\*\*`verifimind-mcp-server-00525-6sr`\*\*|\*\*`verifimind-mcp-server-00524-wvn`\*\*", "superseded revision still marked as serving")
+require(SERVER_STATUS_PATH, "`verifimind-mcp-server-00525-6sr`", "v0.5.69 rollback revision")
 require(SERVER_STATUS_PATH, "`verifimind-mcp-server-00524-wvn`", "PR #406 rollback revision")
+require(SERVER_STATUS_PATH, "05790e2d-8923-43ca-b3d0-c4efe44952ab", "exact v0.5.69 build")
+require(SERVER_STATUS_PATH, "sha256:a1f6f1dd0155fe37c6d448dc09aad4a8e540e45b87c87e25259b87999e307851", "exact v0.5.69 image digest")
+require(SERVER_STATUS_PATH, V0569_PARTIAL_AS_OBSERVED, "v0.5.69 partial run recorded as observed")
 require(SERVER_STATUS_PATH, "`verifimind-mcp-server-00523-pwq`", "v0.5.68 release revision")
 require(SERVER_STATUS_PATH, "verifimind-mcp-server-00522-hnp", "rollback revision")
 forbid(SERVER_STATUS_PATH, r"still\s+(?:carries|announces) (?:the )?v0\.5\.6[45] (?:text|notice)\b(?! on a 0\.5\.66)", "ambient notice described as stale after its refresh")
