@@ -22,10 +22,10 @@ These were checked against the live service on the review date. Treat them as a 
 
 | Field | Value at review |
 |---|---|
-| Production version | **0.5.69** ("First-Use Readiness", deployed 1 December 2026 UTC from [PR #409](https://github.com/creator35lwb-web/VerifiMind-PEAS/pull/409)); its GitHub Release follows this review. `/health` now also reports the serving revision name |
+| Production version | **0.5.69** ("First-Use Readiness", deployed 1 December 2026 UTC from [PR #409](https://github.com/creator35lwb-web/VerifiMind-PEAS/pull/409)); [Release v0.5.69](https://github.com/creator35lwb-web/VerifiMind-PEAS/releases/tag/v0.5.69). `/health` now also reports the serving revision name |
 | MCP transport endpoint | `https://verifimind.ysenseai.org/mcp/` (Streamable HTTP, stateless) |
 | MCP protocol | **2026-07-28**; older handshake eras up to 2025-11-25 are still accepted |
-| MCP Registry package | **3.45.0** (3.46.0 is published by the v0.5.69 Release) |
+| MCP Registry package | **3.46.0** |
 | Tool inventory | **13 defined / 8 active / 5 temporarily unavailable** |
 | Runtime failover | **false** |
 | Authentication | An OAuth 2.1 layer is deployed **dark**: off by default, and every active tool works anonymously |
