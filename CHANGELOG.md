@@ -25,11 +25,11 @@ Full version history also available at [verifimind.ysenseai.org/changelog](https
 change is reviewed, merged and verified; this entry is updated after the deploy.
 
 **Why.** An external first-time-user test and a production baseline on December 1,
-2026 showed `run_full_trinity` failing at random on ordinary first-use input. The CS
+2026 showed `run_full_trinity` stopping partway on ordinary first-use input. The CS
 stage ran out of completion room, and the user was told to "repeat the incomplete
 Trinity checks". In the baseline, the shortest of four inputs (123 characters) was
-the one that failed. So the cause is CS's variable hidden reasoning, not input
-length:
+the one that failed. That points to CS's variable hidden reasoning rather than input
+length as the likely driver (one observation per input, not a causal proof):
 - **Hidden reasoning:** 747 to 1,789 tokens.
 - **Completion room:** about 3,300 to 3,700 tokens, under the Groq 8,000
   tokens-per-minute admission limit for `openai/gpt-oss-120b`.
@@ -54,7 +54,10 @@ length:
     temporarily unavailable and store nothing.
 - **Z prompt.** The example output is no longer internally contradictory (a
   detected market with an empty framework tier). Jurisdictions are additive.
-  Compliance dates that have passed are labelled "in force from", not "upcoming".
+  Z is asked to say whether each compliance date is already in force or still
+  upcoming. The Colorado entry now reflects SB 26-189 (signed May 14, 2026), which
+  repeals and re-enacts the SB 24-205 AI Act provisions, with developer
+  documentation duties from January 1, 2027.
 - **Version identity** 0.5.69; MCP Registry manifest 3.46.0.
 
 **Pre-merge measurement** (candidate tree on a local server with the hosted keys,
@@ -64,8 +67,10 @@ length:
   1,240–1,990 tokens of completion room unused.
 - On the same four inputs, production v0.5.68 completed three of four, and the
   failure was the shortest.
-- Four runs show the failure mode removed at these sizes. They are not a
-  reliability rate, and they do not by themselves establish equal analysis quality.
+- Spare CS completion room rose from 80–620 tokens to 1,240–1,990 tokens.
+- These are four observed completions, one per input. They are not a reliability
+  rate, they do not show the failure cannot recur, and they do not establish that
+  CS's findings are of equal quality. Retry success was not measured.
 
 ---
 

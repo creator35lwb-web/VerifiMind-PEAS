@@ -110,6 +110,7 @@ def test_truncated_stage_gets_plain_retry_first_guidance():
     assert summary["next_steps"][0] == TRUNCATION_NEXT_STEP
     assert "again" in TRUNCATION_NEXT_STEP and "shorten" in TRUNCATION_NEXT_STEP
     assert TRUNCATION_NEXT_STEP.index("again") < TRUNCATION_NEXT_STEP.index("shorten")
+    assert "often" not in TRUNCATION_NEXT_STEP  # retry success was never measured (T S215)
     assert "Repeat the incomplete Trinity checks before proceeding." not in summary["next_steps"]
     assert len(summary["next_steps"]) <= 3
 
@@ -180,6 +181,9 @@ def test_z_prompt_example_has_no_contradictory_jurisdictions_or_past_deadlines()
     assert "Flag upcoming compliance deadlines" not in source
     assert "EU Article 50: Aug 2, 2026" not in source
     assert "in force or still upcoming as of today's date" in source
+    # T S215: SB 26-189 (signed 2026-05-14) repeals and re-enacts SB 24-205; no June 2026 Colorado date.
+    assert "June 30, 2026" not in source
+    assert "SB 26-189" in source and "January 1, 2027" in source
     assert "Jurisdictions ADD UP" in source
     assert "every detected jurisdiction has a non-empty tier" in source
 

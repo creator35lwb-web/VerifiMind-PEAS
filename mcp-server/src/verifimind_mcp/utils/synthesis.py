@@ -499,8 +499,8 @@ def create_synthesis(
 TRUNCATION_ERROR_CODE = "PROVIDER_OUTPUT_TRUNCATED"
 TRUNCATION_NEXT_STEP = (
     "One of the checks ran out of room before it finished. Run the same request "
-    "again; it often completes on a second try. If it stops again, shorten your "
-    "description to two or three sentences and try once more."
+    "again. If it stops again, shorten your description to two or three sentences "
+    "and try once more."
 )
 
 
@@ -509,8 +509,9 @@ def apply_truncation_guidance(founder_summary, stage_errors) -> bool:
 
     When a stage stopped because the provider's output was truncated, the generic
     degraded-run step ("Repeat the incomplete Trinity checks...") is replaced by
-    plain guidance. Retrying comes first because measured truncation tracks the
-    model's variable hidden reasoning rather than input length. Returns True when
+    plain guidance: retry first, then shorten. In the 2026-12-01 sample the
+    truncated request was the shortest one, so shortening is not offered first.
+    Retry success was not measured. Returns True when
     the founder summary was changed.
     """
     if not isinstance(founder_summary, dict) or not isinstance(stage_errors, dict):

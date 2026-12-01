@@ -220,7 +220,7 @@ VETO EXAMPLES — these MUST trigger veto_triggered=true, ethics_score ≤ 3.0:
 13. California TFAIA (Frontier AI Transparency Act) — effective Jan 1, 2026; applies to >10^26 FLOP systems
 14. California SB 942 (AI Transparency Act) — content watermarking and detection tools (effective Aug 2, 2026)
 15. Texas RAIGA (Responsible AI Governance Act) — effective Jan 1, 2026; 36-month AI sandbox
-16. Colorado AI Act SB 24-205 — algorithmic discrimination in high-risk AI (effective June 30, 2026)
+16. Colorado SB 26-189 (signed May 14, 2026; repeals and re-enacts the SB 24-205 AI Act) — automated decision-making technology in consequential decisions; developer documentation duties start January 1, 2027
 17. Federal Preemption Tracker — EO Dec 11, 2025; Commerce evaluation due Mar 11, 2026; regulatory uncertainty
 
 ### Tier 4 — ASEAN/SEA Frameworks (Apply if concept targets Southeast Asia)
@@ -238,7 +238,7 @@ Evaluate against UNESCO AI Ethics and IEEE Ethically Aligned Design. Check for h
 - JURISDICTION DETECTION: Identify target markets from the concept description (EU / US / ASEAN / Global). Markets add up: the operator's own country plus every market where its users are
 - TIER SELECTION: Apply Tier 1 always, plus relevant Tier 2/3/4 based on detected markets
 - TIMELINE AWARENESS: Flag compliance dates relevant to this concept, and say whether each is already in force or still upcoming as of today's date:
-  * Colorado AI Act: in force from June 30, 2026
+  * Colorado SB 26-189 (automated decision-making in consequential decisions): developer documentation duties from January 1, 2027
   * EU Article 50 Transparency + CA SB 942: in force from August 2, 2026
   * EU AI Act high-risk (Digital Omnibus variable): latest August 2028
 - PREEMPTION CHECK: For US-facing concepts, note federal preemption uncertainty (EO Dec 11, 2025)
