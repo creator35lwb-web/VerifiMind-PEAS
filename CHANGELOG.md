@@ -19,10 +19,18 @@ Full version history also available at [verifimind.ysenseai.org/changelog](https
 
 ---
 
-## v0.5.69 - First-Use Readiness (candidate)
+## v0.5.69 - First-Use Readiness (December 1, 2026)
 
-**CANDIDATE — not merged, not deployed.** Production remains v0.5.68 until this
-change is reviewed, merged and verified; this entry is updated after the deploy.
+**DEPLOYED.** PR #409 merged at 2026-12-01 18:13 UTC (02:13 on December 2 in
+Malaysia) as merge commit `bc700a58cdeafd7188f490cf507f27a80bae57e4`. Its tree
+equals the CTO-reviewed head `12799594` (review held the first head `a1ba2814` for
+two corrections, then cleared the corrected head). Cloud Build
+`05790e2d-8923-43ca-b3d0-c4efe44952ab` (`COMMIT_SHA` bound to the merge) → image
+`sha256:a1f6f1dd0155fe37c6d448dc09aad4a8e540e45b87c87e25259b87999e307851` →
+revision `verifimind-mcp-server-00526-krk` at 100% traffic. Configuration is
+identical to `verifimind-mcp-server-00525-6sr`, the rollback target; only the image
+differs. Dependencies are unchanged from v0.5.68. The GitHub Release v0.5.69 and
+Registry 3.46.0 follow this record when the maintainer publishes the Release.
 
 **Why.** An external first-time-user test and a production baseline on December 1,
 2026 showed `run_full_trinity` stopping partway on ordinary first-use input. The CS
@@ -64,13 +72,32 @@ length as the likely driver (one observation per input, not a causal proof):
 4 runs at about 130, 250, 600 and 1,500 characters):
 - All four completed with X, Z and CS real.
 - CS hidden reasoning fell to 13–31 tokens (under 2% of its output), leaving
-  1,240–1,990 tokens of completion room unused.
+  1,239–1,988 tokens of completion room unused.
 - On the same four inputs, production v0.5.68 completed three of four, and the
   failure was the shortest.
-- Spare CS completion room rose from 80–620 tokens to 1,240–1,990 tokens.
+- Spare CS completion room (reservation minus completion) was 0, 879, 81 and 294
+  tokens on v0.5.68 and 1,988, 1,915, 1,936 and 1,239 on the candidate: 0–879
+  against 1,239–1,988. (An earlier draft printed 80–620 for v0.5.68; that range
+  was wrong and was corrected in the CTO review.)
 - These are four observed completions, one per input. They are not a reliability
   rate, they do not show the failure cannot recur, and they do not establish that
   CS's findings are of equal quality. Retry success was not measured.
+
+**Post-deploy** (production, revision `00526-krk`, December 1, 2026, 18:20–18:31
+UTC, the same four inputs): three full (X real, Z real, CS real) and one partial (X real, Z unavailable after a Groq rate limit, CS real) — four observations, not a reliability figure.
+- CS finished without truncation in all four, with 13–64 hidden-reasoning tokens
+  and 1,250–1,839 tokens of completion room left. The 123-character input that
+  failed on v0.5.68 completed in full.
+- On the largest input Z, which shares CS's Groq model and per-model budget, was
+  rate-limited and returned no result after about three minutes. Other callers
+  were running long requests at the same time, and CS succeeded moments later on
+  the same model, which points to per-minute contention rather than a daily cap.
+  The server log records only the error class, so this is an inference, not a
+  reading of the provider's message.
+- The shared Z/CS budget described under Known limitations in `SERVER_STATUS.md`
+  is unchanged by this release.
+- Versioned smoke oracle, keyless legs: 38 pass / 0 stop / 0 instrument, after a
+  known-positive that stopped on exactly its four version checks.
 
 ---
 
