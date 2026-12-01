@@ -117,6 +117,16 @@ GROQ_8K_TPM_COMPLETION_CAP = 4096
 GROQ_TPM_SAFETY_MARGIN = 512
 GROQ_MIN_COMPLETION_TOKENS = 1024
 GROQ_TOKEN_ESTIMATE_CHARS_PER_TOKEN = 4
+
+# v0.5.69 (first-use readiness): gpt-oss models spend part of the SAME completion
+# reservation on hidden reasoning. Measured on production v0.5.68 (2026-12-01),
+# hosted CS used 747-1,789 reasoning tokens against a ~3.3k-3.7k reservation,
+# and the run that truncated was the SHORTEST input, so the driver is reasoning
+# demand, not input length. Groq accepts `reasoning_effort` for these models; it
+# is sent only when a caller explicitly configures it, so every other model and
+# every BYOK path is unchanged.
+GROQ_REASONING_EFFORT_MODELS = frozenset({"openai/gpt-oss-120b", "openai/gpt-oss-20b"})
+GROQ_REASONING_EFFORT_VALUES = frozenset({"low", "medium", "high"})
 GROQ_MESSAGE_TOKEN_OVERHEAD = 8
 # v0.5.58 Cerebras currency repair (RNA S128): both previously advertised
 # Llama IDs returned 404 in a live BYOK probe.  These replacement IDs were
@@ -1378,10 +1388,15 @@ class GroqProvider(LLMProvider):
     def __init__(
         self,
         model: str = PROVIDER_DEFAULT_GROQ_MODEL,
-        api_key: Optional[str] = None
+        api_key: Optional[str] = None,
+        reasoning_effort: Optional[str] = None,
     ):
         self.model = model
         self.api_key = api_key or os.getenv("GROQ_API_KEY")
+        # v0.5.69: only a known value is kept; anything else means "not sent".
+        self.reasoning_effort = (
+            reasoning_effort if reasoning_effort in GROQ_REASONING_EFFORT_VALUES else None
+        )
 
         if not self.api_key:
             raise ValueError("Groq API key not provided. Set GROQ_API_KEY environment variable.")
@@ -1444,13 +1459,21 @@ class GroqProvider(LLMProvider):
 
         reported_output_tokens = None
         completion_diagnostics = None
+        # v0.5.69: sent via extra_body so it works on every supported groq SDK
+        # version, and only for models that accept it.
+        effort_kwargs = (
+            {"extra_body": {"reasoning_effort": self.reasoning_effort}}
+            if self.reasoning_effort and self.model in GROQ_REASONING_EFFORT_MODELS
+            else {}
+        )
         try:
             try:
                 response = await self.client.chat.completions.create(
                     model=self.model,
                     messages=messages,
                     temperature=temperature,
-                    max_tokens=max_tokens
+                    max_tokens=max_tokens,
+                    **effort_kwargs,
                 )
             except Exception as admission_error:
                 # D-115-1: exactly ONE retry, and only when the provider supplied
@@ -1472,7 +1495,8 @@ class GroqProvider(LLMProvider):
                     model=self.model,
                     messages=messages,
                     temperature=temperature,
-                    max_tokens=max_tokens
+                    max_tokens=max_tokens,
+                    **effort_kwargs,
                 )
 
             choice = response.choices[0]

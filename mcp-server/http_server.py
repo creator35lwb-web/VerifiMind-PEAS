@@ -130,7 +130,7 @@ mcp_server = create_http_server()
 mcp_app = mcp_server.http_app(path='/', transport='streamable-http', stateless_http=True)
 
 # Server version
-SERVER_VERSION = "0.5.68"
+SERVER_VERSION = "0.5.69"
 
 # MCP protocol version the server speaks (v0.5.49, AY/AZ ask from the MCP RC
 # assessment) — surfaced in /health so clients can check compatibility pre-connect.
@@ -209,6 +209,10 @@ async def health_handler(request):
         "status": "healthy",
         "server": "verifimind-genesis",
         "version": SERVER_VERSION,
+        # v0.5.69 (A-3): the Cloud Run revision (reserved K_REVISION), so a
+        # deploy that keeps the version string is still identifiable. Null
+        # outside Cloud Run.
+        "revision": os.getenv("K_REVISION", "").strip() or None,
         "health_version": 2,
         "inference_mode": _get_inference_mode(),
         "firestore": firestore_health(),

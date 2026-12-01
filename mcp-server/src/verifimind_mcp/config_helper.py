@@ -54,6 +54,20 @@ AGENT_PROVIDER_DEFAULTS = {
     }
 }
 
+# v0.5.69 (first-use readiness): the hosted CS seat runs gpt-oss with LOW
+# reasoning effort. Measured on production v0.5.68, CS's hidden reasoning varied
+# from 747 to 1,789 tokens inside a ~3.3k-3.7k completion reservation (Groq's
+# 8k-TPM admission), so ordinary first-use requests truncated at random. Z keeps
+# the provider default, and BYOK providers are built elsewhere and are unchanged.
+HOSTED_GROQ_REASONING_EFFORT = {"CS": "low"}
+
+
+def _hosted_groq_provider(groq_cls, agent_id: str):
+    """Build the hosted Groq provider for one Trinity seat."""
+    effort = HOSTED_GROQ_REASONING_EFFORT.get(agent_id)
+    return groq_cls(reasoning_effort=effort) if effort else groq_cls()
+
+
 # ============================================================================
 # BYOK v0.4.5 — Per-Tool-Call Ephemeral Provider
 # ============================================================================
@@ -257,7 +271,8 @@ def get_agent_provider(agent_id: str, ctx: Any = None):
         try:
             from .llm import GroqProvider
             return mark_hosted_failover(
-                GroqProvider(), agent_id, "groq", configured_fallback)
+                _hosted_groq_provider(GroqProvider, agent_id), agent_id, "groq",
+                configured_fallback)
         except Exception as e:
             logger.warning(
                 "Agent %s: Groq construction failed exception_type=%s",
@@ -284,7 +299,8 @@ def get_agent_provider(agent_id: str, ctx: Any = None):
         try:
             from .llm import GroqProvider
             return mark_hosted_failover(
-                GroqProvider(), agent_id, "groq", configured_fallback)
+                _hosted_groq_provider(GroqProvider, agent_id), agent_id, "groq",
+                configured_fallback)
         except Exception as e:
             logger.warning(
                 "Agent %s: Groq construction failed exception_type=%s",
