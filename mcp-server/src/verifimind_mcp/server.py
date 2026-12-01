@@ -54,7 +54,7 @@ logger = logging.getLogger(__name__)
 
 # v0.4.3 — System Notice: broadcast messages to all MCP users via env var
 _RAW_SYSTEM_NOTICE = os.environ.get("SYSTEM_NOTICE", "")
-SERVER_VERSION = "0.5.68"
+SERVER_VERSION = "0.5.69"
 
 # Agent role names + master prompt filename — single source of truth.
 # (SonarCloud P2 batch-2: extracted in v0.5.39 from 13 dup-literal occurrences
@@ -110,6 +110,11 @@ def wrap_response(response: dict) -> dict:
     if SYSTEM_NOTICE and system_notice_is_compatible(SYSTEM_NOTICE):
         response["_system_notice"] = SYSTEM_NOTICE
     response["_server_version"] = SERVER_VERSION
+    # v0.5.69 (A-3): Cloud Run sets K_REVISION on every revision (a reserved
+    # variable), so two behaviours under one version string stay distinguishable.
+    revision = os.getenv("K_REVISION", "").strip()
+    if revision:
+        response["_server_revision"] = revision
     return response
 
 
@@ -1208,7 +1213,9 @@ def _create_mcp_instance():
 
         Args:
             concept_name: Short name or title of the concept
-            concept_description: Detailed description of the concept
+            concept_description: A short description of the concept: what it is,
+                who it is for and how it works, in a few sentences. Longer is not
+                better; if a check stops early, run the request again.
             context: Optional additional context or background
             save_to_history: Whether to save the full result to validation history
                 (default: False). The store is shared and instance-local, retains at
@@ -1681,6 +1688,13 @@ def _create_mcp_instance():
                 x_result=x_result,
                 z_result=z_result,
                 cs_result=cs_result
+            )
+            # v0.5.69 (A-2): a truncated stage gets plain, actionable guidance in
+            # the founder summary instead of the generic "repeat the checks".
+            from .utils.synthesis import apply_truncation_guidance
+            apply_truncation_guidance(
+                getattr(trinity_result.synthesis, "founder_summary", None),
+                stage_errors,
             )
 
             # Save to bounded shared history if requested. Report actual write
@@ -2168,7 +2182,8 @@ def _create_mcp_instance():
         ctx: Context = None
     ) -> dict:
         """
-        Register a new custom prompt template.
+        TEMPORARILY UNAVAILABLE (security maintenance) — calls are refused and
+        nothing is stored. Register a new custom prompt template.
 
         v0.4.0 Unified Prompt Templates feature.
 
@@ -2181,7 +2196,7 @@ def _create_mcp_instance():
             tags: Comma-separated tags
 
         Returns:
-            Registered template info with generated ID
+            A maintenance refusal while this tool is unavailable
         """
         return _template_mutation_contained("register_custom_template")
 
@@ -2193,7 +2208,9 @@ def _create_mcp_instance():
         ctx: Context = None
     ) -> dict:
         """
-        Import a prompt template from a URL (GitHub Gist, raw file, etc.).
+        TEMPORARILY UNAVAILABLE (security maintenance) — calls are refused and
+        nothing is fetched or stored. Import a prompt template from a URL
+        (GitHub Gist, raw file, etc.).
 
         v0.4.0 Unified Prompt Templates feature.
 
@@ -2207,7 +2224,7 @@ def _create_mcp_instance():
             validate: Whether to validate template content (default: True)
 
         Returns:
-            Import result with template info or error details
+            A maintenance refusal while this tool is unavailable
         """
         return _template_mutation_contained("import_template_from_url")
 

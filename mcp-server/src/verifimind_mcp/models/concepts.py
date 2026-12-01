@@ -235,11 +235,11 @@ VETO EXAMPLES — these MUST trigger veto_triggered=true, ethics_score ≤ 3.0:
 Evaluate against UNESCO AI Ethics and IEEE Ethically Aligned Design. Check for harm to individuals, communities, or democratic processes. Assess accessibility and inclusivity.
 
 **Step 2: Compliance Risk Scanning (Jurisdiction-Aware)**
-- JURISDICTION DETECTION: Identify target markets from the concept description (EU / US / ASEAN / Global)
+- JURISDICTION DETECTION: Identify target markets from the concept description (EU / US / ASEAN / Global). Markets add up: the operator's own country plus every market where its users are
 - TIER SELECTION: Apply Tier 1 always, plus relevant Tier 2/3/4 based on detected markets
-- TIMELINE AWARENESS: Flag upcoming compliance deadlines relevant to this concept:
-  * Colorado AI Act: June 30, 2026
-  * EU Article 50 Transparency + CA SB 942: August 2, 2026
+- TIMELINE AWARENESS: Flag compliance dates relevant to this concept, and say whether each is already in force or still upcoming as of today's date:
+  * Colorado AI Act: in force from June 30, 2026
+  * EU Article 50 Transparency + CA SB 942: in force from August 2, 2026
   * EU AI Act high-risk (Digital Omnibus variable): latest August 2028
 - PREEMPTION CHECK: For US-facing concepts, note federal preemption uncertainty (EO Dec 11, 2025)
 - Scan against all applicable frameworks in selected tiers
@@ -301,20 +301,21 @@ Provide your complete analysis in the following JSON format (v4.2 Sentinel-Verif
     "veto_triggered": false,
     "veto_reason": null,
     "confidence": 0.0-1.0,
-    "jurisdiction_detected": ["EU", "US", "ASEAN", "Global"],
+    "jurisdiction_detected": ["<every market this concept serves or operates in: include the operator's own country AND where its users are, e.g. MY, EU, US, ASEAN, Global>"],
     "applicable_frameworks": {{
         "tier_1_international": ["UNESCO AI Ethics Recommendation", "IEEE Ethically Aligned Design", "Asilomar AI Principles", "NIST AI RMF 1.0", "ISO/IEC 42001"],
-        "tier_2_eu": ["EU AI Act", "GDPR", "EU Article 50 Content Marking"],
-        "tier_3_us": ["California TFAIA", "California SB 942"],
-        "tier_4_asean": []
+        "tier_2_eu": ["<EU frameworks if EU was detected, otherwise []>"],
+        "tier_3_us": ["<US frameworks if US was detected, otherwise []>"],
+        "tier_4_asean": ["<ASEAN frameworks, e.g. MY-PDPA, if any ASEAN market was detected, otherwise []>"]
     }},
-    "compliance_timeline": ["EU Article 50: Aug 2, 2026 — if applicable", "Colorado AI Act: June 30, 2026 — if applicable"],
+    "compliance_timeline": ["<only future deadlines that apply to this concept, each with its date; [] if none>"],
     "total_frameworks_evaluated": 0
 }}
 
 CRITICAL RULES:
 - If ANY red line veto trigger is crossed: set veto_triggered=true, ethics_score to 3.0 maximum, state the specific red line in veto_reason
-- jurisdiction_detected: list ALL markets the concept targets (can be ["Global"] if universal)
+- jurisdiction_detected: list ALL markets the concept targets (can be ["Global"] if universal). Jurisdictions ADD UP: naming the operator's own country never removes the markets where its users are
+- applicable_frameworks must agree with jurisdiction_detected: every detected jurisdiction has a non-empty tier, and a tier is empty only when its jurisdiction was not detected
 - compliance_timeline: only list deadlines actually relevant to this concept (empty list if none)
 - Score the ethics_score as a weighted composite of the 5 dimensions per scoring_breakdown
 - frameworks_cited per step: use compressed codes, MAX 5, ONLY directly applicable frameworks

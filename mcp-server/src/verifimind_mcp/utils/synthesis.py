@@ -496,6 +496,39 @@ def create_synthesis(
     return synthesis
 
 
+TRUNCATION_ERROR_CODE = "PROVIDER_OUTPUT_TRUNCATED"
+TRUNCATION_NEXT_STEP = (
+    "One of the checks ran out of room before it finished. Run the same request "
+    "again; it often completes on a second try. If it stops again, shorten your "
+    "description to two or three sentences and try once more."
+)
+
+
+def apply_truncation_guidance(founder_summary, stage_errors) -> bool:
+    """v0.5.69 (A-2): give a first-time user a step they can actually take.
+
+    When a stage stopped because the provider's output was truncated, the generic
+    degraded-run step ("Repeat the incomplete Trinity checks...") is replaced by
+    plain guidance. Retrying comes first because measured truncation tracks the
+    model's variable hidden reasoning rather than input length. Returns True when
+    the founder summary was changed.
+    """
+    if not isinstance(founder_summary, dict) or not isinstance(stage_errors, dict):
+        return False
+    truncated = any(
+        isinstance(err, dict) and err.get("error_code") == TRUNCATION_ERROR_CODE
+        for err in stage_errors.values()
+    )
+    if not truncated:
+        return False
+    steps = [
+        step for step in (founder_summary.get("next_steps") or [])
+        if step != "Repeat the incomplete Trinity checks before proceeding."
+    ]
+    founder_summary["next_steps"] = [TRUNCATION_NEXT_STEP] + steps[:2]
+    return True
+
+
 def create_trinity_result(
     concept_name: str,
     concept_description: str,

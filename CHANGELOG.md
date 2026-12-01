@@ -19,6 +19,56 @@ Full version history also available at [verifimind.ysenseai.org/changelog](https
 
 ---
 
+## v0.5.69 - First-Use Readiness (candidate)
+
+**CANDIDATE — not merged, not deployed.** Production remains v0.5.68 until this
+change is reviewed, merged and verified; this entry is updated after the deploy.
+
+**Why.** An external first-time-user test and a production baseline on December 1,
+2026 showed `run_full_trinity` failing at random on ordinary first-use input. The CS
+stage ran out of completion room, and the user was told to "repeat the incomplete
+Trinity checks". In the baseline, the shortest of four inputs (123 characters) was
+the one that failed. So the cause is CS's variable hidden reasoning, not input
+length:
+- **Hidden reasoning:** 747 to 1,789 tokens.
+- **Completion room:** about 3,300 to 3,700 tokens, under the Groq 8,000
+  tokens-per-minute admission limit for `openai/gpt-oss-120b`.
+
+**Changes**
+- **Hosted CS reasoning effort.** The hosted CS seat runs `openai/gpt-oss-120b` with
+  `reasoning_effort: low`.
+  - Z, X, every other model and every BYOK path are unchanged.
+  - The setting is sent only for gpt-oss models and only where configured.
+- **Plain recovery guidance.** When a stage stops because the provider's output was
+  truncated, the founder summary now says to run the request again, and to shorten
+  the description only if it stops again. This replaces "Repeat the incomplete
+  Trinity checks before proceeding."
+- **Revision identity.** Every tool response carries `_server_revision`, and
+  `/health` reports `revision`. Both come from the Cloud Run revision name, so two
+  behaviours under one version string can be told apart.
+- **Honest tool descriptions.**
+  - `run_full_trinity` asks for a short description in a few sentences, instead of
+    a "detailed" one.
+  - The two contained template tools (`register_custom_template`,
+    `import_template_from_url`) now say in their MCP descriptions that they are
+    temporarily unavailable and store nothing.
+- **Z prompt.** The example output is no longer internally contradictory (a
+  detected market with an empty framework tier). Jurisdictions are additive.
+  Compliance dates that have passed are labelled "in force from", not "upcoming".
+- **Version identity** 0.5.69; MCP Registry manifest 3.46.0.
+
+**Pre-merge measurement** (candidate tree on a local server with the hosted keys,
+4 runs at about 130, 250, 600 and 1,500 characters):
+- All four completed with X, Z and CS real.
+- CS hidden reasoning fell to 13–31 tokens (under 2% of its output), leaving
+  1,240–1,990 tokens of completion room unused.
+- On the same four inputs, production v0.5.68 completed three of four, and the
+  failure was the shortest.
+- Four runs show the failure mode removed at these sizes. They are not a
+  reliability rate, and they do not by themselves establish equal analysis quality.
+
+---
+
 ## v0.5.68 - Security Currency (November 5, 2026)
 
 **DEPLOYED.** PR #399 merged at 2026-11-05 09:14 UTC (17:14 in Malaysia, the
