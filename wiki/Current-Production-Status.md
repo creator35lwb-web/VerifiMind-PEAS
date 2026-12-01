@@ -1,39 +1,36 @@
 # Current Production Status
 
-> **Document boundary — mutable live reference.** This is a dated evidence snapshot, not a timeless description. If a live source disagrees with this page, treat the field as stale, preserve the discrepancy, and open a bounded truth correction.
+> **Document boundary — pointer page.** This page names where the current facts live and records only what changes rarely. It deliberately does not copy build IDs, revisions or smoke totals, because a copied number goes stale with the next deploy. If anything here disagrees with a live source, the live source wins; preserve the discrepancy and open a bounded truth correction.
 
-**Snapshot date:** 2026-08-10
-
-**Release event:** v0.5.58 deployed 2026-08-07
+**Last reviewed:** 2026-12-01
 
 **Production hostname:** [https://verifimind.ysenseai.org](https://verifimind.ysenseai.org)
 
-## Release identity
+## Where the current facts live
 
-| Field | Verified value |
+Use these in order, and preserve any disagreement between them:
+
+1. **[Live `/health`](https://verifimind.ysenseai.org/health)** — the running version, protocol, tool counts, hosted routes, failover state and service health, read at the moment you open it.
+2. **[`SERVER_STATUS.md`](https://github.com/creator35lwb-web/VerifiMind-PEAS/blob/main/SERVER_STATUS.md)** — the dated operational snapshot: the exact merge, Cloud Build, image digest, serving revision, rollback target and post-deploy verification for the current deployment, plus the deployment history.
+3. **[`CHANGELOG.md`](https://github.com/creator35lwb-web/VerifiMind-PEAS/blob/main/CHANGELOG.md)** and **[GitHub Releases](https://github.com/creator35lwb-web/VerifiMind-PEAS/releases)** — what each version changed, and the immutable release targets.
+4. **[Live `/setup`](https://verifimind.ysenseai.org/setup)** — client-facing setup and tool availability.
+5. **[Public Statements](Public-Statements)** — durable disclosures and their remaining risks.
+
+## At the last review (2026-12-01)
+
+These were checked against the live service on the review date. Treat them as a dated reading, not a guarantee.
+
+| Field | Value at review |
 |---|---|
-| Production version | **0.5.58** |
-| Source merge commit | [`3019f5c4889d8334063d4a2d9243e87d96fc93a8`](https://github.com/creator35lwb-web/VerifiMind-PEAS/commit/3019f5c4889d8334063d4a2d9243e87d96fc93a8) |
-| Pull request | [#324](https://github.com/creator35lwb-web/VerifiMind-PEAS/pull/324) |
-| GitHub Release | [v0.5.58](https://github.com/creator35lwb-web/VerifiMind-PEAS/releases/tag/v0.5.58), targeted at the source merge commit above |
-| Cloud Build | `be6ed621-c0b8-49a3-a9f3-7ba36e68c7ea` |
-| Serving revision | Not recorded in this public Wiki evidence set; do not infer one from the build ID |
-| Post-deploy smoke | **31 PASS / 0 STOP / 0 INSTRUMENT** |
-
-The GitHub Release title is “Harden Trinity Degradation and Provider Currency.” A release tag, build, and serving revision are separate identifiers even when they derive from the same source.
-
-## Protocol and tool contract
-
-| Field | Verified value |
-|---|---|
-| MCP transport endpoint | `https://verifimind.ysenseai.org/mcp/` |
-| MCP protocol | **2025-11-25** |
+| Production version | **0.5.68** ("Security Currency", [Release v0.5.68](https://github.com/creator35lwb-web/VerifiMind-PEAS/releases/tag/v0.5.68)), which since 1 December 2026 also includes [PR #406](https://github.com/creator35lwb-web/VerifiMind-PEAS/pull/406) |
+| MCP transport endpoint | `https://verifimind.ysenseai.org/mcp/` (Streamable HTTP, stateless) |
+| MCP protocol | **2026-07-28**; older handshake eras up to 2025-11-25 are still accepted |
+| MCP Registry package | **3.45.0** |
 | Tool inventory | **13 defined / 8 active / 5 temporarily unavailable** |
 | Runtime failover | **false** |
-| MCP Registry metadata version | **3.35.0** |
-| Registry publication | Successful at release SHA via [workflow run 31216980480](https://github.com/creator35lwb-web/VerifiMind-PEAS/actions/runs/31216980480) |
+| Authentication | An OAuth 2.1 layer is deployed **dark**: off by default, and every active tool works anonymously |
 
-`runtime failover: false` reports the deployed configuration. It does not mean failure handling is absent: v0.5.58 preserves successful seats and marks a run incomplete when another seat fails. It does mean documentation must not claim automatic runtime provider failover is enabled.
+`runtime failover: false` reports the deployed configuration. It does not mean failure handling is absent: an incomplete run keeps the stages that succeeded and is marked incomplete (see below). It does mean documentation must not claim that automatic runtime provider failover is enabled.
 
 ## Default Trinity routes
 
@@ -43,7 +40,7 @@ The GitHub Release title is “Harden Trinity Degradation and Provider Currency.
 | Z | Groq | `openai/gpt-oss-120b` |
 | CS | Groq | `openai/gpt-oss-120b` |
 
-These are default production routes for the v0.5.58 evidence snapshot. BYOK can select a supported request-scoped provider. Two seats using the same provider/model weakens failure-domain diversity and must not be described as three-provider independence.
+These are the hosted defaults at the last review; `/health` reports the current ones. BYOK can select a supported request-scoped provider. Two seats using the same provider and model weakens failure-domain diversity, and must not be described as three-provider independence.
 
 ## Tool availability
 
@@ -65,7 +62,7 @@ Built-in template reads:
 
 ### Temporarily unavailable: 5
 
-Custom-template writes/imports:
+Custom-template writes and imports:
 
 - `register_custom_template`
 - `import_template_from_url`
@@ -76,7 +73,19 @@ Contained coordination tools:
 - `coordination_handoff_read`
 - `coordination_team_status`
 
-The defined tool count includes unavailable tools so clients receive an explicit status instead of a silently changing schema.
+The defined tool count includes unavailable tools, so clients receive an explicit status instead of a silently changing schema. A call to an unavailable tool is refused and stores nothing.
+
+## How an incomplete run is reported
+
+When a Trinity stage does not complete, the result:
+
+- keeps the stages that succeeded and withholds the failed stage's reasoning;
+- marks the run incomplete and withholds the overall score and aggregate confidence;
+- caps the recommendation at `revise` (or `reject` when a real ethics stage found a red line), and requires human review;
+- shows **"Score unavailable"** in the plain-language founder summary (since 1 December 2026; earlier responses showed an internal 4.0 cap there); and
+- is not written to shared history.
+
+This describes failure reporting. It does not prove every provider failure mode, permanent availability, model independence, legal compliance or general decision-quality improvement.
 
 ## Trust and disclosure state
 
@@ -84,38 +93,11 @@ The defined tool count includes unavailable tools so clients receive an explicit
 |---|---|
 | [Public Statement 001](Statement-001-Trinity-Integrity) | **Live / current** |
 | `VM-IR-2026-07-28-COORD-01` | **CONTAINED, NOT CLOSED** |
-| Coordination tools | Unavailable pending owner-scoped authorization and separate restoration approval |
-| Custom-template registration/import | Unavailable pending owner-scoped storage and URL-fetch protections |
+| Coordination tools | Unavailable, pending owner-scoped authorization and a separate restoration approval |
+| Custom-template registration and import | Unavailable, pending owner-scoped storage and URL-fetch protections |
 
-Containment does not establish that no unauthorized access occurred and does not settle any separate legal-notification question. See [Trust and Safety](Trust-and-Safety) and [Public Statements](Public-Statements).
-
-## What v0.5.58 proves
-
-The release evidence demonstrates that:
-
-- a real provider-stage failure can preserve successful seats while withholding the failed seat;
-- the result is explicitly incomplete and routed for human review;
-- typed provider failures carry accurate retry and recovery semantics;
-- incomplete runs are not written to shared history;
-- summary text no longer converts identified ethics or security concerns into absolute “no concern” claims; and
-- the configured provider catalog passed the release’s currency checks.
-
-It does not prove every provider failure mode, permanent availability, model independence, legal compliance, or general decision-quality improvement.
-
-## Evidence sources
-
-Use these in order and preserve disagreements:
-
-1. [Live `/health`](https://verifimind.ysenseai.org/health) — runtime version, protocol, counts, providers, failover, and service health.
-2. [Live `/setup`](https://verifimind.ysenseai.org/setup) — client-facing setup and tool availability summary.
-3. [GitHub Release v0.5.58](https://github.com/creator35lwb-web/VerifiMind-PEAS/releases/tag/v0.5.58) — immutable release target.
-4. [PR #324](https://github.com/creator35lwb-web/VerifiMind-PEAS/pull/324) and source commit — merge provenance.
-5. Cloud Build and post-deploy smoke receipt — build and behavioral evidence.
-6. [MCP Registry workflow](https://github.com/creator35lwb-web/VerifiMind-PEAS/actions/runs/31216980480) and `server.json` — distribution metadata.
-7. [Public Statement 001](Statement-001-Trinity-Integrity) — durable disclosure and remaining risks.
-
-The absence of the exact serving-revision name from this public evidence set is a provenance gap, not permission to invent it.
+Containment does not establish that no unauthorized access occurred, and does not settle any separate legal-notification question. See [Trust and Safety](Trust-and-Safety) and [Public Statements](Public-Statements).
 
 ## Update rule
 
-Update this page after any production change to version, source SHA, build/revision, protocol, tool availability, provider/model routes, failover state, registry metadata, or incident status. Record the observation date and link exact evidence. Do not copy production facts into textbook pages.
+Update this page only when a rarely changing fact changes: the production **version**, the protocol era, tool availability, the default routes, the failover state, the authentication state, or an incident's status. Record the review date and link the evidence. Never copy build IDs, revisions or smoke totals here; they belong in `SERVER_STATUS.md`.
