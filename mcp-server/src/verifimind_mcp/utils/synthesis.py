@@ -233,7 +233,7 @@ def synthesize_recommendations(
 
 
 def build_founder_summary(
-    overall_score: float,
+    overall_score: Optional[float],
     recommendation: str,
     x_result: XAgentAnalysis,
     z_result: ZAgentAnalysis,
@@ -336,7 +336,7 @@ def build_founder_summary(
 
     return {
         "verdict": verdict_line,
-        "score_plain": f"{overall_score}/10",
+        "score_plain": "Score unavailable" if overall_score is None else f"{overall_score}/10",
         "what_works": whats_working[:3],
         "things_to_address": things_to_address[:3],
         "next_steps": next_steps[:3],
@@ -433,8 +433,9 @@ def create_synthesis(
             cs_result.confidence
         ) / 3, 2)
 
+    overall_score = None if degraded_agents else calculated_score
     founder_summary = build_founder_summary(
-        calculated_score,
+        overall_score,
         recommendation,
         x_result,
         z_result,
@@ -461,7 +462,7 @@ def create_synthesis(
         security_score=(
             cs_result.security_score if "CS" not in degraded_agents else None
         ),
-        overall_score=(calculated_score if not degraded_agents else None),
+        overall_score=overall_score,
         strengths=synthesize_strengths(
             x_result, z_result, cs_result, degraded_agents
         ),
