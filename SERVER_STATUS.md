@@ -78,11 +78,13 @@ in the deployments table.
   Z unavailable after a Groq rate limit, CS real). CS finished without truncation in all four, with
   13–64 hidden-reasoning tokens and 1,250–1,839 tokens of completion room left;
   the 123-character input that failed on v0.5.68 completed in full. Four runs
-  are four observations; a run is not a reliability figure. On the partial run,
-  other callers were running long requests at the same time and CS succeeded
-  moments later on the same model, which points to per-minute contention for the
-  shared Z/CS budget rather than a daily cap. The server log records only the
-  error class, so that is an inference.
+  are four observations; a run is not a reliability figure. The partial run's
+  limit type is not known. Other callers were running long requests at the same
+  time (per-minute contention), but Groq also lists a 200,000 tokens-per-day
+  limit for this model across the organization, and our own pre- and post-deploy
+  test runs that day (12 hosted Trinity runs, roughly 160,000–180,000 Groq
+  tokens, estimated) had used much of it. The server log records only the error
+  class, so it cannot tell the two apart.
 - The GitHub Actions update #392 (`.github/` only) merged afterwards and caused
   no build.
 

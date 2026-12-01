@@ -89,11 +89,11 @@ UTC, the same four inputs): three full (X real, Z real, CS real) and one partial
   and 1,250–1,839 tokens of completion room left. The 123-character input that
   failed on v0.5.68 completed in full.
 - On the largest input Z, which shares CS's Groq model and per-model budget, was
-  rate-limited and returned no result after about three minutes. Other callers
-  were running long requests at the same time, and CS succeeded moments later on
-  the same model, which points to per-minute contention rather than a daily cap.
-  The server log records only the error class, so this is an inference, not a
-  reading of the provider's message.
+  rate-limited and returned no result after about three minutes. Whether it hit
+  the per-minute or the per-day limit is not known: other callers were running
+  long requests at the same time, and our own 12 hosted test runs that day had
+  used much of the model's published 200,000 tokens-per-day budget (an estimate).
+  The server log records only the error class.
 - The shared Z/CS budget described under Known limitations in `SERVER_STATUS.md`
   is unchanged by this release.
 - Versioned smoke oracle, keyless legs: 38 pass / 0 stop / 0 instrument, after a
