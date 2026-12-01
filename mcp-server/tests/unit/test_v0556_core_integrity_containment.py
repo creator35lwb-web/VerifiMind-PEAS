@@ -80,6 +80,7 @@ def test_all_real_trinity_retains_decision_confidence():
 
     assert synthesis.recommendation == "proceed"
     assert synthesis.overall_score == 9.0
+    assert synthesis.founder_summary["score_plain"] == "9.0/10"
     assert synthesis.confidence == 0.94
     assert synthesis.confidence_valid is True
     assert synthesis.analysis_incomplete is False
@@ -97,6 +98,7 @@ def test_trusted_z_veto_rejects_when_a_sibling_stage_is_degraded(degraded_agent)
     assert synthesis.recommendation == "reject"
     assert synthesis.veto_triggered is True
     assert synthesis.overall_score is None
+    assert synthesis.founder_summary["score_plain"] == "Score unavailable"
     assert synthesis.analysis_incomplete is True
     assert "STOPPED:" in synthesis.founder_summary["verdict"]
 
@@ -126,6 +128,7 @@ def test_any_non_real_required_stage_fails_closed(agent_id, quality):
 
     assert synthesis.recommendation == "revise"
     assert synthesis.overall_score is None
+    assert synthesis.founder_summary["score_plain"] == "Score unavailable"
     assert synthesis.confidence is None
     assert synthesis.confidence_valid is False
     assert synthesis.analysis_incomplete is True
@@ -207,6 +210,7 @@ async def test_mock_trinity_withholds_all_synthetic_decision_fields(app, caplog)
 
     assert payload["_overall_quality"] == "synthetic"
     assert payload["synthesis"]["overall_score"] is None
+    assert payload["synthesis"]["founder_summary"]["score_plain"] == "Score unavailable"
     assert payload["synthesis"]["confidence"] is None
     assert payload["synthesis"]["analysis_incomplete"] is True
     assert payload["x_analysis"]["innovation_score"] is None
