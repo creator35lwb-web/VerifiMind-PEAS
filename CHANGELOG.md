@@ -44,8 +44,8 @@ Google's terms call for its paid services when serving users there.
   - Google's unpaid-tier data use, its human review, and its request not to
     submit sensitive, confidential or personal information;
   - Groq's bar on training without the customer's permission, and its logging
-    of inputs and outputs for up to 30 days for reliability and abuse
-    investigation;
+    of inputs and outputs for up to 30 days (longer only where the law
+    requires) for reliability and abuse investigation;
   - the dated provider terms these statements rest on;
   - the user's choices: leave the material out, use BYOK, or self-host;
   - the region notice.

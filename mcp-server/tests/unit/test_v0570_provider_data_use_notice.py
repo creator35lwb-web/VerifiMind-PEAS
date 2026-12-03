@@ -74,7 +74,9 @@ def test_section7_states_groq_training_bar_and_logging_window():
         "does not permit Groq to use inputs or outputs to train or fine-tune models "
         "without the customer's explicit permission or instruction"
     ) in section7
-    assert "for up to 30 days" in section7
+    # Groq's own wording carries a legal-retention exception; the notice must not
+    # state the 30-day window more favourably than Groq does.
+    assert "for up to 30 days unless the law requires longer" in section7
 
 
 def test_section7_names_the_terms_it_relies_on_and_the_user_choices():
@@ -108,8 +110,9 @@ def test_malay_mirror_carries_the_same_disclosures():
         "pengulas manusia boleh membaca, menganotasi dan memproses",
         "maklumat sensitif, sulit atau peribadi tidak dihantar",
         "melatih atau menala halus model",
-        "sehingga 30 hari",
+        "sehingga 30 hari melainkan undang-undang memerlukan tempoh lebih lama",
         "KAWASAN EKONOMI EROPAH (EEA), SWITZERLAND ATAU UNITED KINGDOM",
+        "di bawah perkhidmatan berbayar, Google tidak menggunakan arahan atau respons",
         "tidak menyekat akses mengikut rantau",
     ):
         assert phrase in malay_processors, phrase

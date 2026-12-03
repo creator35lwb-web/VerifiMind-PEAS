@@ -170,8 +170,9 @@ unpaid services.
 Groq's services agreement does not permit Groq to use inputs or outputs to
 train or fine-tune models without the customer's explicit permission or
 instruction. Groq states that it does not retain inference inputs or outputs
-by default, but may log them temporarily, for up to 30 days, to troubleshoot
-errors that degrade platform reliability or to investigate suspected abuse.
+by default, but may log them temporarily, for up to 30 days unless the law
+requires longer, to troubleshoot errors that degrade platform reliability or
+to investigate suspected abuse.
 
 These are the providers' own published terms (Google's Gemini API Additional
 Terms of Service, effective March 23, 2026; the Groq Services Agreement, last
@@ -369,9 +370,10 @@ tanpa bayarannya.
 Perjanjian perkhidmatan Groq tidak membenarkan Groq menggunakan input atau
 output untuk melatih atau menala halus model tanpa kebenaran atau arahan jelas
 pelanggan. Groq menyatakan bahawa ia tidak menyimpan input atau output inferens
-secara lalai, tetapi boleh merekodkannya buat sementara waktu, sehingga 30 hari,
-untuk menyelesaikan ralat yang menjejaskan kebolehpercayaan platform atau untuk
-menyiasat syak penyalahgunaan.
+secara lalai, tetapi boleh merekodkannya buat sementara waktu, sehingga 30 hari
+melainkan undang-undang memerlukan tempoh lebih lama, untuk menyelesaikan ralat
+yang menjejaskan kebolehpercayaan platform atau untuk menyiasat syak
+penyalahgunaan.
 
 Ini ialah terma yang diterbitkan oleh penyedia sendiri (Terma Perkhidmatan
 Tambahan API Gemini Google, berkuat kuasa 23 Mac 2026; Perjanjian Perkhidmatan
@@ -381,15 +383,16 @@ dikendalikan sedemikian, jangan masukkannya dalam arahan, gunakan BYOK dengan
 akaun dan tetapan penyedia pilihan anda, atau mengehos sendiri.
 
 PENGGUNA DI KAWASAN EKONOMI EROPAH (EEA), SWITZERLAND ATAU UNITED KINGDOM
-Terma Google mewajibkan pembangun menggunakan perkhidmatan berbayarnya, yang
-tidak menggunakan arahan atau respons untuk menambah baik produk Google, apabila
-menyediakan aplikasi kepada pengguna di rantau ini. Perkhidmatan hos menggunakan
-tahap tanpa bayaran Google dan tidak menyekat akses mengikut rantau: permintaan
-sampai melalui ejen AI dan klien di pelbagai platform, dan alamat asal sesuatu
-permintaan selalunya milik platform tersebut, bukan anda. Jika anda berada di
-salah satu rantau ini, pengendalian tahap tanpa bayaran di atas terpakai pada
-ejen X dalam larian hos anda. Untuk mengelakkannya, gunakan BYOK dengan akaun
-penyedia anda sendiri, atau mengehos sendiri.
+Terma Google mewajibkan pembangun menggunakan perkhidmatan berbayarnya apabila
+menyediakan aplikasi kepada pengguna di rantau ini; di bawah perkhidmatan
+berbayar, Google tidak menggunakan arahan atau respons untuk menambah baik
+produknya. Perkhidmatan hos menggunakan tahap tanpa bayaran Google dan tidak
+menyekat akses mengikut rantau: permintaan sampai melalui ejen AI dan klien di
+pelbagai platform, dan alamat asal sesuatu permintaan selalunya milik platform
+tersebut, bukan anda. Jika anda berada di salah satu rantau ini, pengendalian
+tahap tanpa bayaran di atas terpakai pada ejen X dalam larian hos anda. Untuk
+mengelakkannya, gunakan BYOK dengan akaun penyedia anda sendiri, atau mengehos
+sendiri.
 
 Jika anda memilih BYOK, arahan dan kunci API sementara dihantar kepada penyedia
 pilihan anda (Google Gemini, Groq, OpenAI, Anthropic, Cerebras atau Mistral;
