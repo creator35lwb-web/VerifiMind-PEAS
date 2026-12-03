@@ -10,14 +10,14 @@ from verifimind_mcp.policies.activation_notice import (
     sentence_case as _sentence,
 )
 
-PRIVACY_POLICY_VERSION = "2.7"
+PRIVACY_POLICY_VERSION = "2.8"
 # RELEASE-IDENTITY EDIT POINT: the publication day of this revision (the merge
 # that deploys it). The "Published and effective" lines below render from it.
-PRIVACY_POLICY_EFFECTIVE_DATE = "2026-10-15"
+PRIVACY_POLICY_EFFECTIVE_DATE = "2026-12-03"
 
 PRIVACY_POLICY = f"""
-VerifiMind-PEAS — Privacy Policy and Personal Data Protection Notice v2.7
-Published and effective: {_human_en(PRIVACY_POLICY_EFFECTIVE_DATE)} (previous: v2.6, September 22, 2026)
+VerifiMind-PEAS — Privacy Policy and Personal Data Protection Notice v2.8
+Published and effective: {_human_en(PRIVACY_POLICY_EFFECTIVE_DATE)} (previous: v2.7, October 15, 2026)
 
 1. WHO WE ARE
 The hosted service at verifimind.ysenseai.org is operated by Alton Lee Wei Bin
@@ -154,6 +154,43 @@ needed to generate the requested analysis. Z and CS may use Gemini as a
 construction-time fallback when Groq cannot be configured; in-flight provider
 failover is currently disabled.
 
+HOW THE HOSTED PROVIDERS' OWN TERMS TREAT YOUR CONTENT
+On the hosted keys, Gemini runs the X stage (consult_agent_x and the X step of
+run_full_trinity) and Groq runs Z and CS, with the Gemini fallback described
+above. The hosted service uses Google's unpaid (free) Gemini API tier. Under
+Google's terms for unpaid services, Google uses the content submitted and the
+responses generated to provide, improve, and develop Google products and
+services and machine-learning technologies, and human reviewers may read,
+annotate, and process the inputs and outputs. Google says it disconnects this
+data from our Google account, API key, and Cloud project before review; that
+does not remove anything you write in the prompt itself. Google asks that
+sensitive, confidential, or personal information not be submitted to its
+unpaid services.
+
+Groq's services agreement does not permit Groq to use inputs or outputs to
+train or fine-tune models without the customer's explicit permission or
+instruction. Groq states that it does not retain inference inputs or outputs
+by default, but may log them temporarily, for up to 30 days, to troubleshoot
+errors that degrade platform reliability or to investigate suspected abuse.
+
+These are the providers' own published terms (Google's Gemini API Additional
+Terms of Service, effective March 23, 2026; the Groq Services Agreement, last
+modified June 22, 2026, and Groq's data documentation). The providers may
+change them; we do not control them. If you do not want your content handled
+this way, leave it out of the prompt, use BYOK with a provider account and
+settings you choose, or self-host.
+
+USERS IN THE EUROPEAN ECONOMIC AREA, SWITZERLAND, OR THE UNITED KINGDOM
+Google's terms require developers to use its paid services, under which Google
+does not use prompts or responses to improve its products, when making an
+application available to users in these regions. The hosted service uses
+Google's unpaid tier and does not restrict access by region: requests reach it
+through AI agents and clients on many platforms, and the address a request
+comes from often belongs to that platform rather than to you. If you are in one
+of these regions, the unpaid-tier handling described above applies to the X
+stage of your hosted runs. To avoid it, use BYOK with your own provider
+account, or self-host.
+
 If you choose BYOK, your prompt and ephemeral API key are sent to the provider you
 select (Google Gemini, Groq, OpenAI, Anthropic, Cerebras, or Mistral; Ollama may run
 locally). Provider processing, location, and retention are also governed by the
@@ -195,6 +232,17 @@ General public discussion:
 github.com/creator35lwb-web/VerifiMind-PEAS/discussions
 
 11. CHANGES
+This v2.8 notice adds the Section 7 description of how the hosted inference
+providers' own terms treat submitted content, including Google's use of content
+sent to its unpaid tier to improve its products and machine-learning
+technologies and human review of that content, and a notice for users in the
+European Economic Area, Switzerland, and the United Kingdom. Earlier versions
+named Google Gemini and Groq as hosted providers but did not describe this;
+v2.8 corrects that omission. It does not change what is processed, by whom, or
+where. It is effective on publication because it describes existing processing
+and does not introduce a fee, remove a user right, or shorten an entitlement.
+
+Previous revision (v2.7, October 15, 2026):
 This v2.7 notice replaces the fixed effective date of October 20, 2026 that
 v2.6 announced for the registration requirement and its associated processing
 in Sections 3 and 5: they will instead take effect on {_TBA_EN}, and not
@@ -206,7 +254,7 @@ future material adverse changes at least 14 days before they take effect. The
 current notice is always available at verifimind.ysenseai.org/privacy.
 
 12. NOTIS PERLINDUNGAN DATA PERIBADI — BAHASA MALAYSIA
-Versi 2.7 — Diterbitkan dan berkuat kuasa pada {_human_ms(PRIVACY_POLICY_EFFECTIVE_DATE)}
+Versi 2.8 — Diterbitkan dan berkuat kuasa pada {_human_ms(PRIVACY_POLICY_EFFECTIVE_DATE)}
 
 SIAPA KAMI
 Perkhidmatan di verifimind.ysenseai.org dikendalikan oleh Alton Lee Wei Bin
@@ -304,6 +352,45 @@ konsep, konteks pilihan dan output ejen terdahulu yang diperlukan. Z dan CS bole
 menggunakan Gemini sebagai sandaran semasa pembinaan jika Groq tidak dapat
 dikonfigurasi; pertukaran penyedia semasa permintaan sedang berjalan tidak aktif.
 
+CARA TERMA PENYEDIA HOS MENGENDALIKAN KANDUNGAN ANDA
+Dengan kunci hos, Gemini menjalankan ejen X (consult_agent_x dan langkah X dalam
+run_full_trinity) dan Groq menjalankan Z serta CS, dengan sandaran Gemini yang
+diterangkan di atas. Perkhidmatan hos menggunakan tahap tanpa bayaran (percuma)
+API Gemini Google. Di bawah terma Google bagi perkhidmatan tanpa bayaran, Google
+menggunakan kandungan yang dihantar dan respons yang dijana untuk menyediakan,
+menambah baik dan membangunkan produk, perkhidmatan dan teknologi pembelajaran
+mesin Google, dan pengulas manusia boleh membaca, menganotasi dan memproses
+input serta output tersebut. Google menyatakan bahawa ia memutuskan kaitan data
+ini dengan akaun Google, kunci API dan projek Cloud kami sebelum disemak; ini
+tidak membuang apa-apa yang anda tulis dalam arahan itu sendiri. Google meminta
+agar maklumat sensitif, sulit atau peribadi tidak dihantar kepada perkhidmatan
+tanpa bayarannya.
+
+Perjanjian perkhidmatan Groq tidak membenarkan Groq menggunakan input atau
+output untuk melatih atau menala halus model tanpa kebenaran atau arahan jelas
+pelanggan. Groq menyatakan bahawa ia tidak menyimpan input atau output inferens
+secara lalai, tetapi boleh merekodkannya buat sementara waktu, sehingga 30 hari,
+untuk menyelesaikan ralat yang menjejaskan kebolehpercayaan platform atau untuk
+menyiasat syak penyalahgunaan.
+
+Ini ialah terma yang diterbitkan oleh penyedia sendiri (Terma Perkhidmatan
+Tambahan API Gemini Google, berkuat kuasa 23 Mac 2026; Perjanjian Perkhidmatan
+Groq, dikemas kini 22 Jun 2026, dan dokumentasi data Groq). Penyedia boleh
+mengubahnya; kami tidak mengawalnya. Jika anda tidak mahu kandungan anda
+dikendalikan sedemikian, jangan masukkannya dalam arahan, gunakan BYOK dengan
+akaun dan tetapan penyedia pilihan anda, atau mengehos sendiri.
+
+PENGGUNA DI KAWASAN EKONOMI EROPAH (EEA), SWITZERLAND ATAU UNITED KINGDOM
+Terma Google mewajibkan pembangun menggunakan perkhidmatan berbayarnya, yang
+tidak menggunakan arahan atau respons untuk menambah baik produk Google, apabila
+menyediakan aplikasi kepada pengguna di rantau ini. Perkhidmatan hos menggunakan
+tahap tanpa bayaran Google dan tidak menyekat akses mengikut rantau: permintaan
+sampai melalui ejen AI dan klien di pelbagai platform, dan alamat asal sesuatu
+permintaan selalunya milik platform tersebut, bukan anda. Jika anda berada di
+salah satu rantau ini, pengendalian tahap tanpa bayaran di atas terpakai pada
+ejen X dalam larian hos anda. Untuk mengelakkannya, gunakan BYOK dengan akaun
+penyedia anda sendiri, atau mengehos sendiri.
+
 Jika anda memilih BYOK, arahan dan kunci API sementara dihantar kepada penyedia
 pilihan anda (Google Gemini, Groq, OpenAI, Anthropic, Cerebras atau Mistral;
 Ollama boleh berjalan secara tempatan). Pemprosesan, lokasi dan tempoh simpanan
@@ -331,7 +418,21 @@ penerima dan mesej pengesahan sahaja.
 KESELAMATAN, KUKI DAN PERUBAHAN
 Kami menggunakan akses infrastruktur terhad dan peminimuman data, tetapi tiada
 perkhidmatan hos dapat menjamin keselamatan mutlak. Kami tidak menggunakan kuki
-penjejakan. Versi 2.7 menggantikan tarikh kuat kuasa tetap 20 Oktober 2026 yang
+penjejakan.
+
+Versi 2.8 menambah penerangan tentang cara terma penyedia inferens hos sendiri
+mengendalikan kandungan yang dihantar, termasuk penggunaan kandungan yang
+dihantar kepada tahap tanpa bayaran Google untuk menambah baik produk dan
+teknologi pembelajaran mesinnya serta semakan manusia ke atas kandungan itu, dan
+notis bagi pengguna di EEA, Switzerland dan United Kingdom. Versi terdahulu
+menamakan Google Gemini dan Groq sebagai penyedia hos tetapi tidak menerangkan
+perkara ini; v2.8 membetulkan ketinggalan itu. Ia tidak mengubah apa yang
+diproses, oleh siapa atau di mana. Ia berkuat kuasa semasa diterbitkan kerana ia
+menerangkan pemprosesan sedia ada dan tidak memperkenalkan yuran, menghapuskan
+hak pengguna atau memendekkan kelayakan.
+
+Semakan terdahulu (v2.7, 15 Oktober 2026):
+Versi 2.7 menggantikan tarikh kuat kuasa tetap 20 Oktober 2026 yang
 diumumkan oleh v2.6 bagi keperluan pendaftaran dan pemprosesan berkaitannya: ia
 akan berkuat kuasa pada {_TBA_MS}, dan tidak sebelum itu. Sehingga itu, lapan
 alat aktif masih boleh digunakan secara tanpa nama. Tiada perubahan lain dalam

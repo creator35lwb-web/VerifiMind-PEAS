@@ -6,14 +6,14 @@ from verifimind_mcp.policies.activation_notice import (
     _human_en,
 )
 
-TERMS_VERSION = "2.6"
+TERMS_VERSION = "2.7"
 # RELEASE-IDENTITY EDIT POINT: the publication day of this revision (the merge
 # that deploys it). The "Published and effective" line below renders from it.
-TERMS_EFFECTIVE_DATE = "2026-10-15"
+TERMS_EFFECTIVE_DATE = "2026-12-03"
 
 TERMS_AND_CONDITIONS = f"""
-VerifiMind-PEAS — Terms & Conditions v2.6
-Published and effective: {_human_en(TERMS_EFFECTIVE_DATE)} (previous: v2.5, September 22, 2026)
+VerifiMind-PEAS — Terms & Conditions v2.7
+Published and effective: {_human_en(TERMS_EFFECTIVE_DATE)} (previous: v2.6, October 15, 2026)
 
 1. SERVICE DESCRIPTION
 VerifiMind-PEAS is an open-source multi-model AI validation framework. Eight
@@ -22,8 +22,8 @@ tools and two custom-template mutation tools are discoverable but temporarily
 unavailable while owner-scoped controls and URL-fetch protections are rebuilt.
 
 2. ACCEPTANCE
-By registering or using the hosted service, you accept these Terms v2.6 and the
-Privacy Policy v2.7 at verifimind.ysenseai.org/privacy.
+By registering or using the hosted service, you accept these Terms v2.7 and the
+Privacy Policy v2.8 at verifimind.ysenseai.org/privacy.
 
 3. ACCESS, TIERS, AND THE ANNOUNCED REGISTRATION REQUIREMENT
 Anonymous, Scholar, Early Adopter, and PILOT users may currently use the same 8
@@ -106,7 +106,8 @@ register again at any time.
 Model outputs may be incomplete or incorrect. You are responsible for human
 review and for decisions made using those outputs. Validation prompts and chained
 agent context are sent to the hosted or BYOK AI provider selected for the call;
-see Privacy Policy v2.7 for the current providers and processing details.
+see Privacy Policy v2.8 for the current providers, how each hosted provider's
+own terms treat submitted content, and other processing details.
 
 11. LIMITATION OF LIABILITY
 To the maximum extent permitted by applicable law, VerifiMind-PEAS and its
@@ -128,6 +129,14 @@ creator35lwb@gmail.com). Do not post personal data in a public GitHub Discussion
 General questions may use:
 github.com/creator35lwb-web/VerifiMind-PEAS/discussions
 
+This v2.7 revision updates the Privacy Policy references in Sections 2 and 10
+from v2.7 to v2.8, which adds how the hosted inference providers' own terms
+treat submitted content and a notice for users in the European Economic Area,
+Switzerland, and the United Kingdom. Every other provision is unchanged. This
+revision is effective on publication because it does not introduce a fee,
+remove a user right, or shorten an entitlement.
+
+Previous revision (v2.6, October 15, 2026):
 This v2.6 revision replaces the fixed effective date of October 20, 2026 that
 Terms v2.5 announced for the Section 3 registration requirement: it will
 instead take effect on {_TBA_EN}, and not before. Until then, anonymous

@@ -19,6 +19,66 @@ Full version history also available at [verifimind.ysenseai.org/changelog](https
 
 ---
 
+## v0.5.70 - Provider Data-Use Notice (candidate)
+
+**CANDIDATE, NOT DEPLOYED.** Branch `release/v0570-provider-data-use-notice`,
+based on public `main` `dd96566`. Merging deploys, because Cloud Build runs on
+`mcp-server/**` changes. Both policies' publication dates are set provisionally
+to December 3, 2026. As in v0.5.65, an identity commit on the merge day sets
+both to that day.
+
+**Why.** The hosted X stage of every run, and Z and CS whenever Groq cannot be
+configured, calls Google's Gemini API with a key whose Google Cloud project has
+no active billing account. Google's terms for unpaid services therefore apply:
+Google uses submitted content and generated responses to provide, improve and
+develop its products and machine-learning technologies, and human reviewers may
+read them. Privacy Policy v2.7 named Gemini and Groq as hosted providers but said
+none of this. On December 2, 2026 the maintainer decided to disclose it. Users
+in the European Economic Area, Switzerland and the United Kingdom get a notice
+rather than a restriction: the hosted service uses the unpaid tier although
+Google's terms call for its paid services when serving users there.
+
+- **Privacy Policy v2.8**, in English and Bahasa Malaysia (Section 7 and its
+  mirror), now states:
+  - which hosted stage uses which provider;
+  - Google's unpaid-tier data use, its human review, and its request not to
+    submit sensitive, confidential or personal information;
+  - Groq's bar on training without the customer's permission, and its logging
+    of inputs and outputs for up to 30 days for reliability and abuse
+    investigation;
+  - the dated provider terms these statements rest on;
+  - the user's choices: leave the material out, use BYOK, or self-host;
+  - the region notice.
+
+  Each Changes section names the correction and keeps the v2.7 note as history.
+  No processing changes.
+- **Terms v2.7** updates only the Privacy Policy references in Sections 2 and
+  10, from v2.7 to v2.8. The v2.6 note stays as history.
+- **Tests:** `test_v0570_provider_data_use_notice.py`, 10 cases, checks that:
+  - the disclosure sits in the operative Section 7 and its Malay mirror, not
+    only in a Changes note;
+  - the notice's routing claims match `AGENT_PROVIDER_DEFAULTS`, so a release
+    that moves a hosted stage to another provider fails until the notice is
+    rewritten;
+  - Terms cite only the served Privacy Policy version;
+  - the browser page renders the disclosure.
+
+  Known-positive: on the v2.7 and v2.6 texts, 9 of the 10 fail. The tenth, the
+  routing binding, checks configuration rather than text. Local runs on the
+  candidate: unit 1,728 passed and 2 skipped; registration 84 passed;
+  integration 7 passed and 11 skipped. The public docs contract passes 342
+  checks.
+- **No behaviour change.** Routing, providers, models, the registration gate
+  (default-off), the HTTP authorization boundary, legacy-UUID containment and
+  the pinned dependency set are untouched.
+- **Identity:** `SERVER_VERSION` 0.5.70 on both constants; Registry manifest
+  3.47.0, which only a GitHub Release after deploy publishes.
+- **Not in this release:**
+  - An age statement. Google's terms require that a service using the API is
+    not directed to, or likely to be used by, people under 18. The wording is
+    open with the CTO and the maintainer.
+  - Any change to which provider runs Z.
+
 ## v0.5.69 - First-Use Readiness (December 1, 2026)
 
 **DEPLOYED.** PR #409 merged at 2026-12-01 18:13 UTC (02:13 on December 2 in
