@@ -4,7 +4,8 @@ Privacy Policy v2.8 discloses how the hosted inference providers' own terms trea
 submitted content: the hosted Gemini key is on Google's unpaid tier, whose terms let
 Google use content to improve its products and let human reviewers read it; Groq's
 terms bar training without permission and allow up to 30 days of reliability/abuse
-logging. It also gives users in the EEA, Switzerland and the UK notice that the
+logging by default, which the hosted Groq account has turned off with Zero Data
+Retention since 2026-12-03. It also gives users in the EEA, Switzerland and the UK notice that the
 hosted service uses that unpaid tier and does not restrict access by region.
 
 These tests bind three things:
@@ -77,6 +78,24 @@ def test_section7_states_groq_training_bar_and_logging_window():
     # Groq's own wording carries a legal-retention exception; the notice must not
     # state the 30-day window more favourably than Groq does.
     assert "for up to 30 days unless the law requires longer" in section7
+    # Zero Data Retention is a console setting outside this code (turned on by the
+    # maintainer on 2026-12-03; Global and Inference ZDR both shown "Enabled").
+    # Nothing here can detect it being switched off: if it ever is, change this
+    # notice first.
+    assert (
+        "Since December 3, 2026, Groq's Zero Data Retention setting has been on for "
+        "the Groq account the hosted service uses"
+    ) in section7
+    assert (
+        "Groq states that it does not retain inputs or outputs for system "
+        "reliability or abuse monitoring"
+    ) in section7
+    assert (
+        "Groq's agreement still allows processing needed to provide the service or "
+        "to comply with the law"
+    ) in section7
+    for overclaim in ("Groq does not retain any", "never stores", "no data is retained"):
+        assert overclaim not in section7
 
 
 def test_section7_names_the_terms_it_relies_on_and_the_user_choices():
@@ -95,7 +114,8 @@ def test_region_notice_is_explicit_and_does_not_claim_a_restriction():
     )
     assert "does not restrict access by region" in section7
     assert "use BYOK with your own provider account, or self-host" in section7
-    # Notice only (Alton, 2026-12-02): the policy must not claim a block it does not apply.
+    # Notice only (maintainer decision, 2026-12-02): the policy must not claim a block
+    # it does not apply.
     for overclaim in ("not available in the European", "blocked in", "we restrict access"):
         assert overclaim not in section7
 
@@ -111,6 +131,8 @@ def test_malay_mirror_carries_the_same_disclosures():
         "maklumat sensitif, sulit atau peribadi tidak dihantar",
         "melatih atau menala halus model",
         "sehingga 30 hari melainkan undang-undang memerlukan tempoh lebih lama",
+        "Sejak 3 Disember 2026, tetapan Pengekalan Data Sifar (Zero Data Retention) Groq",
+        "masih membenarkan pemprosesan yang perlu untuk menyediakan perkhidmatan",
         "KAWASAN EKONOMI EROPAH (EEA), SWITZERLAND ATAU UNITED KINGDOM",
         "di bawah perkhidmatan berbayar, Google tidak menggunakan arahan atau respons",
         "tidak menyekat akses mengikut rantau",
@@ -121,6 +143,7 @@ def test_malay_mirror_carries_the_same_disclosures():
 def test_changes_sections_name_the_correction_and_keep_v27_history():
     _, changes_en, _, malay_changes = _privacy_parts()
     assert "v2.8 corrects that omission" in changes_en
+    assert "It also records that Groq's Zero Data Retention setting has been on" in changes_en
     assert "It does not change what is processed, by whom, or where" in changes_en
     assert "Previous revision (v2.7, October 15, 2026):" in changes_en
     assert "v2.8 membetulkan ketinggalan itu" in malay_changes
@@ -140,7 +163,8 @@ def test_terms_cite_the_served_privacy_version_only():
     terms = _flat(TERMS_AND_CONDITIONS)
     body, changes = terms.split("14. CONTACT AND CHANGES", 1)
     cited = re.findall(r"Privacy Policy v(\d+\.\d+)", body)
-    assert cited and set(cited) == {PRIVACY_POLICY_VERSION}
+    assert cited
+    assert set(cited) == {PRIVACY_POLICY_VERSION}
     assert f"you accept these Terms v{TERMS_VERSION} and the Privacy Policy v{PRIVACY_POLICY_VERSION}" in body
     assert "how each hosted provider's own terms treat submitted content" in body
     assert "Previous revision (v2.6, October 15, 2026):" in changes

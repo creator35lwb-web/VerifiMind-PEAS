@@ -169,10 +169,14 @@ unpaid services.
 
 Groq's services agreement does not permit Groq to use inputs or outputs to
 train or fine-tune models without the customer's explicit permission or
-instruction. Groq states that it does not retain inference inputs or outputs
-by default, but may log them temporarily, for up to 30 days unless the law
-requires longer, to troubleshoot errors that degrade platform reliability or
-to investigate suspected abuse.
+instruction. By default, Groq may log inference inputs and outputs
+temporarily, for up to 30 days unless the law requires longer, to troubleshoot
+errors that degrade platform reliability or to investigate suspected abuse.
+Since December 3, 2026, Groq's Zero Data Retention setting has been on for the
+Groq account the hosted service uses. With it on, Groq states that it does not
+retain inputs or outputs for system reliability or abuse monitoring. Groq's
+agreement still allows processing needed to provide the service or to comply
+with the law.
 
 These are the providers' own published terms (Google's Gemini API Additional
 Terms of Service, effective March 23, 2026; the Groq Services Agreement, last
@@ -239,9 +243,11 @@ sent to its unpaid tier to improve its products and machine-learning
 technologies and human review of that content, and a notice for users in the
 European Economic Area, Switzerland, and the United Kingdom. Earlier versions
 named Google Gemini and Groq as hosted providers but did not describe this;
-v2.8 corrects that omission. It does not change what is processed, by whom, or
-where. It is effective on publication because it describes existing processing
-and does not introduce a fee, remove a user right, or shorten an entitlement.
+v2.8 corrects that omission. It also records that Groq's Zero Data Retention
+setting has been on for the hosted service's Groq account since December 3,
+2026. It does not change what is processed, by whom, or where. It is effective
+on publication because it describes existing processing and does not introduce
+a fee, remove a user right, or shorten an entitlement.
 
 Previous revision (v2.7, October 15, 2026):
 This v2.7 notice replaces the fixed effective date of October 20, 2026 that
@@ -369,11 +375,15 @@ tanpa bayarannya.
 
 Perjanjian perkhidmatan Groq tidak membenarkan Groq menggunakan input atau
 output untuk melatih atau menala halus model tanpa kebenaran atau arahan jelas
-pelanggan. Groq menyatakan bahawa ia tidak menyimpan input atau output inferens
-secara lalai, tetapi boleh merekodkannya buat sementara waktu, sehingga 30 hari
-melainkan undang-undang memerlukan tempoh lebih lama, untuk menyelesaikan ralat
-yang menjejaskan kebolehpercayaan platform atau untuk menyiasat syak
-penyalahgunaan.
+pelanggan. Secara lalai, Groq boleh merekodkan input dan output inferens buat
+sementara waktu, sehingga 30 hari melainkan undang-undang memerlukan tempoh
+lebih lama, untuk menyelesaikan ralat yang menjejaskan kebolehpercayaan platform
+atau untuk menyiasat syak penyalahgunaan. Sejak 3 Disember 2026, tetapan
+Pengekalan Data Sifar (Zero Data Retention) Groq telah diaktifkan bagi akaun
+Groq yang digunakan oleh perkhidmatan hos. Dengan tetapan ini, Groq menyatakan
+bahawa ia tidak menyimpan input atau output untuk pemantauan kebolehpercayaan
+sistem atau penyalahgunaan. Perjanjian Groq masih membenarkan pemprosesan yang
+perlu untuk menyediakan perkhidmatan atau untuk mematuhi undang-undang.
 
 Ini ialah terma yang diterbitkan oleh penyedia sendiri (Terma Perkhidmatan
 Tambahan API Gemini Google, berkuat kuasa 23 Mac 2026; Perjanjian Perkhidmatan
@@ -429,10 +439,12 @@ dihantar kepada tahap tanpa bayaran Google untuk menambah baik produk dan
 teknologi pembelajaran mesinnya serta semakan manusia ke atas kandungan itu, dan
 notis bagi pengguna di EEA, Switzerland dan United Kingdom. Versi terdahulu
 menamakan Google Gemini dan Groq sebagai penyedia hos tetapi tidak menerangkan
-perkara ini; v2.8 membetulkan ketinggalan itu. Ia tidak mengubah apa yang
-diproses, oleh siapa atau di mana. Ia berkuat kuasa semasa diterbitkan kerana ia
-menerangkan pemprosesan sedia ada dan tidak memperkenalkan yuran, menghapuskan
-hak pengguna atau memendekkan kelayakan.
+perkara ini; v2.8 membetulkan ketinggalan itu. Ia juga merekodkan bahawa
+tetapan Pengekalan Data Sifar Groq telah diaktifkan bagi akaun Groq perkhidmatan
+hos sejak 3 Disember 2026. Ia tidak mengubah apa yang diproses, oleh siapa atau
+di mana. Ia berkuat kuasa semasa diterbitkan kerana ia menerangkan pemprosesan
+sedia ada dan tidak memperkenalkan yuran, menghapuskan hak pengguna atau
+memendekkan kelayakan.
 
 Semakan terdahulu (v2.7, 15 Oktober 2026):
 Versi 2.7 menggantikan tarikh kuat kuasa tetap 20 Oktober 2026 yang

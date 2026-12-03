@@ -43,9 +43,11 @@ Google's terms call for its paid services when serving users there.
   - which hosted stage uses which provider;
   - Google's unpaid-tier data use, its human review, and its request not to
     submit sensitive, confidential or personal information;
-  - Groq's bar on training without the customer's permission, and its logging
-    of inputs and outputs for up to 30 days (longer only where the law
-    requires) for reliability and abuse investigation;
+  - Groq's bar on training without the customer's permission; its default
+    logging of inputs and outputs for up to 30 days (longer only where the law
+    requires) for reliability and abuse investigation; and that Groq's Zero
+    Data Retention setting, which turns that logging off, has been on for the
+    hosted service's Groq account since December 3, 2026;
   - the dated provider terms these statements rest on;
   - the user's choices: leave the material out, use BYOK, or self-host;
   - the region notice.
@@ -71,6 +73,12 @@ Google's terms call for its paid services when serving users there.
 - **No behaviour change.** Routing, providers, models, the registration gate
   (default-off), the HTTP authorization boundary, legacy-UUID containment and
   the pinned dependency set are untouched.
+- **Provider setting outside the code.** On December 3, 2026 the maintainer
+  turned on Groq's Zero Data Retention for the Groq organization that holds the
+  hosted key. The console showed both the global and the inference settings as
+  enabled. Groq applies it to the whole organization. Nothing in this repository
+  can detect the setting being switched off, so if it ever is, the notice must
+  change first.
 - **Identity:** `SERVER_VERSION` 0.5.70 on both constants; Registry manifest
   3.47.0, which only a GitHub Release after deploy publishes.
 - **Not in this release:**
