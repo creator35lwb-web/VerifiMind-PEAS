@@ -7,7 +7,7 @@
 
   Three specialized agents — Innovation, Ethics, Security — review your concept before you build it. Multi-vendor (Gemini · Claude · GPT · Groq · Cerebras · Mistral · Ollama). Free, open-source, MCP-native.
 
-  [![Version](https://img.shields.io/badge/version-v0.5.69-blue.svg)](CHANGELOG.md)
+  [![Version](https://img.shields.io/badge/version-v0.5.70-blue.svg)](CHANGELOG.md)
   [![License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
   [![Status](https://img.shields.io/badge/status-Operational-success.svg)](SERVER_STATUS.md)
   [![MCP Registry](https://img.shields.io/badge/MCP%20Registry-Listed-purple)](https://registry.modelcontextprotocol.io/?q=verifimind)
@@ -53,7 +53,7 @@ claude mcp add -s user verifimind -- npx -y mcp-remote https://verifimind.ysense
 }
 ```
 
-**Accounts:** registration and UUID-linked account features (including the personal usage dashboard) are temporarily unavailable during security maintenance. You do not need an account today — every active tool works anonymously at the standard rate limit. **Advance notice:** under the published [Terms](https://verifimind.ysenseai.org/terms) (v2.6) and [Privacy Policy](https://verifimind.ysenseai.org/privacy) (v2.7), both effective October 15, 2026, the four execution tools (`consult_agent_x`, `consult_agent_z`, `consult_agent_cs`, `run_full_trinity`) will require a free registered account from a date that will be announced on those pages at least 14 days in advance, and not before; no date has been announced. Tool discovery and the template-read tools stay open without registration, and the tools remain free.
+**Accounts:** registration and UUID-linked account features (including the personal usage dashboard) are temporarily unavailable during security maintenance. You do not need an account today — every active tool works anonymously at the standard rate limit. **Advance notice:** under the published [Terms](https://verifimind.ysenseai.org/terms) (v2.7) and [Privacy Policy](https://verifimind.ysenseai.org/privacy) (v2.8), both effective December 4, 2026, the four execution tools (`consult_agent_x`, `consult_agent_z`, `consult_agent_cs`, `run_full_trinity`) will require a free registered account from a date that will be announced on those pages at least 14 days in advance, and not before; no date has been announced. Tool discovery and the template-read tools stay open without registration, and the tools remain free.
 
 ---
 
@@ -178,15 +178,15 @@ Our contribution: **productization quality**, **MCP integration path**, **multi-
 
 ## Status & Metrics
 
-- **Server:** `v0.5.69` — [verifimind.ysenseai.org](https://verifimind.ysenseai.org) · [/health](https://verifimind.ysenseai.org/health)
+- **Server:** `v0.5.70` — [verifimind.ysenseai.org](https://verifimind.ysenseai.org) · [/health](https://verifimind.ysenseai.org/health)
 - **Landing Page:** [verifimind.io](https://verifimind.io)
-- **Release:** merge [`bc700a5`](https://github.com/creator35lwb-web/VerifiMind-PEAS/commit/bc700a58cdeafd7188f490cf507f27a80bae57e4) · Cloud Build `05790e2d-8923-43ca-b3d0-c4efe44952ab` · revision `verifimind-mcp-server-00526-krk` · **first-use readiness: hosted CS on `openai/gpt-oss-120b` with low reasoning effort, plain retry guidance when a stage runs out of room, and the serving revision in every response and in `/health`; dependencies unchanged from v0.5.68** · post-deploy Trinity, four anonymous runs as observed, one per input size (about 130, 250, 600 and 1,500 characters): three full (X real, Z real, CS real) and one partial (X real, Z unavailable after a Groq rate limit, CS real) — four observations, not a reliability figure (the Z/CS limitation in `SERVER_STATUS.md` is the standing condition)
+- **Release:** merge [`def3db5`](https://github.com/creator35lwb-web/VerifiMind-PEAS/commit/def3db58c8a2e4a287be289577d35b19219811e3) · Cloud Build `e5ba5302-2f9d-4dc8-97c5-b964daf19935` · revision `verifimind-mcp-server-00527-6md` · **provider data-use notice: Privacy Policy v2.8 and Terms v2.7 (December 4, 2026) state how the hosted providers use what you send (hosted X on Google's unpaid Gemini tier, Z and CS on Groq) and that BYOK applies stage by stage; policy text only, no routing, model or prompt change; dependencies unchanged from v0.5.69** · the live policy pages match the reviewed code byte for byte; no post-deploy Trinity run was made for v0.5.70. The most recent runs, four on v0.5.69, were three full and one partial (Z rate-limited): four observations, not a reliability figure (the Z/CS limitation in `SERVER_STATUS.md` is the standing condition)
 - **Authentication (v0.5.63):** a native OAuth 2.1 authorization server is deployed **dark** — credential issuance and MCP enforcement are both off, so every tool that was anonymous stays anonymous
 - **Tools:** 13 defined / 8 active / 5 temporarily unavailable (all remain free)
 - **Providers:** 6 remote BYOK catalogues (Gemini · Anthropic · OpenAI · Groq · Cerebras · Mistral) plus caller-managed local Ollama
-- **Hosted routing:** X = Gemini `gemini-3.5-flash-lite`; Z/CS = Groq `openai/gpt-oss-120b`
+- **Hosted routing:** X = Gemini `gemini-3.5-flash-lite`; Z/CS = Groq `openai/gpt-oss-120b` — how each provider handles what you send: [Privacy Policy](https://verifimind.ysenseai.org/privacy), Section 7
 - **Runtime provider failover:** disabled (`runtime_failover_enabled: false`)
-- **MCP Registry package:** `3.46.0` — published by the [v0.5.69 GitHub Release](https://github.com/creator35lwb-web/VerifiMind-PEAS/releases/tag/v0.5.69) on December 1, 2026 (19:13 UTC), from the deployed merge `bc700a58` itself; API-verified live and marked latest, its record matching the tagged `server.json`. The previous package, `3.45.0`, was published by the v0.5.68 Release; the `3.44.0` manifest prepared for v0.5.67 was never published
+- **MCP Registry package:** `3.47.0` — published by the [v0.5.70 GitHub Release](https://github.com/creator35lwb-web/VerifiMind-PEAS/releases/tag/v0.5.70) on December 4, 2026 (10:04 UTC), from the deployed merge `def3db58` itself; API-verified live and marked latest, its record matching the tagged `server.json`. The previous package, `3.46.0`, was published by the v0.5.69 Release; the `3.44.0` manifest prepared for v0.5.67 was never published
 
 For live release history, see [`/changelog`](https://verifimind.ysenseai.org/changelog). We deliberately do not display unaudited "total users" numbers because bot, scanner, and development traffic can distort them. Exact deployment provenance and the full dated operational snapshot are documented in [SERVER_STATUS.md](SERVER_STATUS.md).
 
@@ -349,4 +349,4 @@ External Model Council review (Claude Opus 4.7 + GPT-5.5 + Gemini 3.1 Pro, May 9
 
 ---
 
-**Last Updated:** December 2, 2026 · **Version:** v0.5.69 · **MCP Registry:** 3.46.0 · **MACP:** v2.5 "Loop Engineering" ([DOI](https://doi.org/10.5281/zenodo.21345820))
+**Last Updated:** December 4, 2026 · **Version:** v0.5.70 · **MCP Registry:** 3.47.0 · **MACP:** v2.5 "Loop Engineering" ([DOI](https://doi.org/10.5281/zenodo.21345820))

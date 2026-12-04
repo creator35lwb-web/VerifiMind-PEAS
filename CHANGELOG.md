@@ -19,13 +19,22 @@ Full version history also available at [verifimind.ysenseai.org/changelog](https
 
 ---
 
-## v0.5.70 - Provider Data-Use Notice (candidate)
+## v0.5.70 - Provider Data-Use Notice (December 4, 2026)
 
-**CANDIDATE, NOT DEPLOYED.** Branch `release/v0570-provider-data-use-notice`,
-based on public `main` `dd96566`. Merging deploys, because Cloud Build runs on
-`mcp-server/**` changes. Both policies' publication dates are set provisionally
-to December 4, 2026. As in v0.5.65, an identity commit on the merge day sets
-both to that day.
+**DEPLOYED.** PR #412 merged at 2026-12-04 05:44 UTC (13:44 in Malaysia) as merge
+commit `def3db58c8a2e4a287be289577d35b19219811e3`. Its tree equals the
+CTO-reviewed head `3f1137f7` (the review returned the earlier head `968c6abd` for
+one bilingual correction, then cleared the corrected head). Cloud Build
+`e5ba5302-2f9d-4dc8-97c5-b964daf19935` (`COMMIT_SHA` bound to the merge) → image
+`sha256:f206b1f55bb2f0a0d6e6b19b21d72391e9afa8e408dfe06ba399f71f09c3bbf6` →
+revision `verifimind-mcp-server-00527-6md` at 100% traffic. Configuration is
+identical to `verifimind-mcp-server-00526-krk`, the rollback target; only the
+image differs. Dependencies are unchanged from v0.5.69. Both policies are
+published and effective December 4, 2026, the day of the merge, so no further
+identity commit was needed. The maintainer published
+[GitHub Release v0.5.70](https://github.com/creator35lwb-web/VerifiMind-PEAS/releases/tag/v0.5.70) on
+December 4, 2026 at 10:04 UTC, tagged on the deployed merge itself; its registry
+workflow published Registry 3.47.0.
 
 **Why.** The hosted X stage of every run, and Z and CS whenever Groq cannot be
 configured, calls Google's Gemini API with a key whose Google Cloud project has
@@ -99,12 +108,31 @@ Google's terms call for its paid services when serving users there.
   can detect the setting being switched off, so if it ever is, the notice must
   change first.
 - **Identity:** `SERVER_VERSION` 0.5.70 on both constants; Registry manifest
-  3.47.0, which only a GitHub Release after deploy publishes.
+  3.47.0, published by the v0.5.70 GitHub Release.
 - **Not in this release:**
   - An age statement. Google's terms require that a service using the API is
     not directed to, or likely to be used by, people under 18. The wording is
     open with the CTO and the maintainer.
   - Any change to which provider runs Z.
+
+**Post-deploy** (production, revision `00527-6md`, December 4, 2026, 09:20–09:53
+UTC):
+- `/health` reports 0.5.70 and this revision. The live `/privacy` and `/terms`
+  pages, in HTML and in JSON, are byte-identical to the pages rendered from the
+  merged tree; two independent reads agree. The Privacy Policy carries the
+  per-stage BYOK wording in English and Malay, and none of the superseded advice.
+- Versioned smoke oracle, keyless legs: 45 pass / 0 stop / 0 instrument, after a
+  known-positive that stopped on exactly its four version checks. Its
+  policy-text checks were re-pinned first: the previous checks looked for
+  version strings that the new pages still carry in their version history, so
+  they could no longer tell the releases apart. The re-pinned checks anchor on
+  each page's version and date line, and they stop on the v0.5.69 and
+  `968c6abd` texts.
+- Trinity: no post-deploy Trinity run was made for v0.5.70, because the release
+  changes policy text only. The four v0.5.69 runs below remain the most recent
+  observations.
+
+---
 
 ## v0.5.69 - First-Use Readiness (December 1, 2026)
 
