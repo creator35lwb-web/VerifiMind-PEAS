@@ -49,25 +49,44 @@ Google's terms call for its paid services when serving users there.
     Data Retention setting, which turns that logging off, has been on for the
     hosted service's Groq account since December 3, 2026;
   - the dated provider terms these statements rest on;
-  - the user's choices: leave the material out, use BYOK, or self-host;
-  - the region notice.
+  - the user's choices: leave the material out, or choose a provider and plan
+    with suitable data terms for every stage used, including any fallback.
+    BYOK applies stage by stage: in `run_full_trinity` a key for one stage
+    leaves the other two on the hosted defaults, the general `api_key` covers
+    all three, and a cloud provider named without a key stays hosted. The same
+    choice applies to self-hosting;
+  - the region notice, which names hosted X and the possible Z/CS fallback.
 
   Each Changes section names the correction and keeps the v2.7 note as history.
   No processing changes.
+- **CTO review correction.** The review of head `968c6abd` found that the advice
+  "use BYOK, or self-host" promised more than a key for one Trinity stage
+  delivers. The other stages stay on the hosted defaults, which include
+  Google's unpaid tier for X, and a self-hosted install on an unpaid Gemini key
+  is under the same unpaid terms. The corrected English and Malay text says
+  that BYOK applies stage by stage, and the region notice names every hosted
+  stage that can reach the unpaid tier.
 - **Terms v2.7** updates only the Privacy Policy references in Sections 2 and
   10, from v2.7 to v2.8. The v2.6 note stays as history.
-- **Tests:** `test_v0570_provider_data_use_notice.py`, 10 cases, checks that:
+- **Tests:** `test_v0570_provider_data_use_notice.py`, 15 cases, checks that:
   - the disclosure sits in the operative Section 7 and its Malay mirror, not
     only in a Changes note;
   - the notice's routing claims match `AGENT_PROVIDER_DEFAULTS`, so a release
     that moves a hosted stage to another provider fails until the notice is
     rewritten;
+  - the notice's BYOK claims match per-stage provider resolution in
+    `run_full_trinity`: a key for one stage, the general key, and a cloud
+    provider named without a key, with providers stubbed offline;
   - Terms cite only the served Privacy Policy version;
-  - the browser page renders the disclosure.
+  - the browser page renders the disclosure in both languages.
 
-  Known-positive: on the v2.7 and v2.6 texts, 9 of the 10 fail. The tenth, the
-  routing binding, checks configuration rather than text. Local runs on the
-  candidate: unit 1,728 passed and 2 skipped; registration 84 passed;
+  Known-positives: on the v2.7 and v2.6 texts, 10 of the 15 fail; the other
+  five check code and configuration rather than text. On the `968c6abd` text,
+  the four tests that carry the per-stage wording fail. Three code mutations
+  each fail their binding test: a stage key leaking to the other stages, the
+  general key not reaching each stage, and a keyless cloud provider leaving the
+  hosted default. Local runs on the candidate, in an environment matching the
+  pinned set: unit 1,733 passed and 2 skipped; registration 84 passed;
   integration 7 passed and 11 skipped. The public docs contract passes 342
   checks.
 - **No behaviour change.** Routing, providers, models, the registration gate

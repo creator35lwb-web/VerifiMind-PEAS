@@ -1,26 +1,38 @@
 """v0.5.70 "Provider Data-Use Notice" regression coverage.
 
 Privacy Policy v2.8 discloses how the hosted inference providers' own terms treat
-submitted content: the hosted Gemini key is on Google's unpaid tier, whose terms let
-Google use content to improve its products and let human reviewers read it; Groq's
-terms bar training without permission and allow up to 30 days of reliability/abuse
-logging by default, which the hosted Groq account has turned off with Zero Data
-Retention since 2026-12-03. It also gives users in the EEA, Switzerland and the UK notice that the
-hosted service uses that unpaid tier and does not restrict access by region.
+submitted content: the hosted Gemini key is on Google's unpaid tier, whose terms
+let Google use content to improve its products and let human reviewers read it;
+Groq's terms bar training without permission and allow up to 30 days of
+reliability/abuse logging by default, which the hosted Groq account has turned
+off with Zero Data Retention since 2026-12-03. It gives users in the EEA,
+Switzerland and the UK notice that the hosted service uses that unpaid tier and
+does not restrict access by region. It also tells users that BYOK applies stage
+by stage: a key for one Trinity stage leaves the other two on the hosted
+defaults.
 
-These tests bind three things:
+These tests bind four things:
   * the disclosure sits in the operative Section 7 (and its Malay mirror), not only
     in a Changes note;
   * the notice's routing claims ("Gemini runs X; Groq runs Z and CS with a Gemini
     fallback") match the hosted routing configuration, so a release that moves a
     stage to another provider cannot ship without rewriting the notice;
+  * the notice's BYOK claims match per-stage provider resolution in
+    run_full_trinity, so the advice cannot again promise more than a key for one
+    stage delivers (CTO review of head 968c6abd, 2026-12-03);
   * Terms cite the Privacy Policy version that is actually served.
 """
 
 import re
 from html import escape
 
-from verifimind_mcp.config_helper import AGENT_PROVIDER_DEFAULTS
+import pytest
+
+from verifimind_mcp.config_helper import (
+    AGENT_PROVIDER_DEFAULTS,
+    VALID_BYOK_PROVIDERS,
+    create_ephemeral_provider,
+)
 from verifimind_mcp.pages import get_privacy_page
 from verifimind_mcp.policies import (
     PRIVACY_POLICY,
@@ -28,6 +40,8 @@ from verifimind_mcp.policies import (
     TERMS_AND_CONDITIONS,
     TERMS_VERSION,
 )
+
+from .mcp_tool_harness import call
 
 
 def _flat(text):
@@ -47,6 +61,20 @@ def _privacy_parts():
         "HAK DAN SALURAN PERMINTAAN PERIBADI", 1
     )[0]
     return section7, changes_en, malay_processors, malay_changes
+
+
+def _choice_and_region_paragraphs():
+    """The user-choice paragraph and the regional paragraph, English then Malay."""
+    section7, _, malay_processors, _ = _privacy_parts()
+    choices_en, region_en = section7.split(
+        "These are the providers' own published terms", 1
+    )[1].split("USERS IN THE EUROPEAN ECONOMIC AREA, SWITZERLAND, OR THE UNITED KINGDOM", 1)
+    region_en = region_en.split("If you choose BYOK", 1)[0]
+    choices_ms, region_ms = malay_processors.split(
+        "Ini ialah terma yang diterbitkan oleh penyedia sendiri", 1
+    )[1].split("PENGGUNA DI KAWASAN EKONOMI EROPAH (EEA), SWITZERLAND ATAU UNITED KINGDOM", 1)
+    region_ms = region_ms.split("Jika anda memilih BYOK", 1)[0]
+    return choices_en, region_en, choices_ms, region_ms
 
 
 def test_versions_are_the_v0570_pair():
@@ -98,22 +126,82 @@ def test_section7_states_groq_training_bar_and_logging_window():
         assert overclaim not in section7
 
 
-def test_section7_names_the_terms_it_relies_on_and_the_user_choices():
+def test_section7_names_the_terms_it_relies_on():
     section7, _, _, _ = _privacy_parts()
     assert "Gemini API Additional Terms of Service, effective March 23, 2026" in section7
     assert "Groq Services Agreement, last modified June 22, 2026" in section7
     assert "we do not control them" in section7
-    assert "use BYOK with a provider account and settings you choose" in section7
+
+
+# CTO review of head 968c6abd (2026-12-03): "use BYOK, or self-host" promised more
+# than a key for one Trinity stage delivers. The other stages stay on the hosted
+# defaults, and a self-hosted unpaid Gemini key is under Google's unpaid terms too.
+_SUPERSEDED_ADVICE = (
+    "use BYOK with a provider account and settings you choose, or self-host",
+    "use BYOK with your own provider account, or self-host",
+    "gunakan BYOK dengan akaun dan tetapan penyedia pilihan anda, atau mengehos sendiri",
+    "gunakan BYOK dengan akaun penyedia anda sendiri, atau mengehos sendiri",
+)
+
+
+def test_user_choices_say_byok_applies_stage_by_stage():
+    choices_en, _, choices_ms, _ = _choice_and_region_paragraphs()
+    for phrase in (
+        "leave it out of the prompt, or choose a provider and plan with suitable "
+        "data terms for every stage you use, including any fallback",
+        "BYOK applies stage by stage: a stage runs on your provider account only "
+        "when it receives your own API key",
+        "In run_full_trinity, a key passed as the general api_key covers all three "
+        "stages",
+        "a key supplied for just one stage (x_api_key, z_api_key or cs_api_key) "
+        "leaves the other two on the hosted defaults above",
+        "hosted X uses Google's unpaid tier, and hosted Z or CS can use it through "
+        "the fallback",
+        "Naming a cloud provider without its API key leaves that stage on the "
+        "hosted default",
+        "If you self-host, the same choice applies to the provider keys and plans "
+        "you configure, including for the Gemini fallback",
+    ):
+        assert phrase in choices_en, phrase
+    for phrase in (
+        "jangan masukkannya dalam arahan, atau pilih penyedia dan pelan dengan terma "
+        "data yang sesuai bagi setiap ejen yang anda gunakan, termasuk sebarang "
+        "sandaran",
+        "BYOK terpakai mengikut ejen: sesuatu ejen hanya berjalan pada akaun "
+        "penyedia anda apabila ia menerima kunci API anda sendiri",
+        "Dalam run_full_trinity, kunci yang dihantar sebagai api_key umum meliputi "
+        "ketiga-tiga ejen",
+        "kunci untuk satu ejen sahaja (x_api_key, z_api_key atau cs_api_key) "
+        "membiarkan dua ejen lain pada tetapan lalai hos di atas",
+        "ejen X hos menggunakan tahap tanpa bayaran Google, dan ejen Z atau CS hos "
+        "boleh menggunakannya melalui sandaran",
+        "Menamakan penyedia awan tanpa kunci API-nya membiarkan ejen itu pada "
+        "tetapan lalai hos",
+        "Jika anda mengehos sendiri, pilihan yang sama terpakai pada kunci dan pelan "
+        "penyedia yang anda konfigurasikan, termasuk bagi sandaran Gemini",
+    ):
+        assert phrase in choices_ms, phrase
+    privacy = _flat(PRIVACY_POLICY)
+    for superseded in _SUPERSEDED_ADVICE:
+        assert superseded not in privacy, superseded
 
 
 def test_region_notice_is_explicit_and_does_not_claim_a_restriction():
     section7, _, _, _ = _privacy_parts()
+    _, region_en, _, _ = _choice_and_region_paragraphs()
     assert "USERS IN THE EUROPEAN ECONOMIC AREA, SWITZERLAND, OR THE UNITED KINGDOM" in section7
+    assert "Google's terms require developers to use its paid services" in region_en
+    assert "does not restrict access by region" in region_en
+    # Name every hosted stage that can reach the unpaid tier, not only X.
     assert (
-        "Google's terms require developers to use its paid services" in section7
-    )
-    assert "does not restrict access by region" in section7
-    assert "use BYOK with your own provider account, or self-host" in section7
+        "applies to the X stage of your hosted runs, and to Z or CS if they fall "
+        "back to Gemini"
+    ) in region_en
+    assert (
+        "choose a provider and plan with suitable data terms for every stage you "
+        "use, including any fallback, as described above"
+    ) in region_en
+    assert "The same applies if you self-host" in region_en
     # Notice only (maintainer decision, 2026-12-02): the policy must not claim a block
     # it does not apply.
     for overclaim in ("not available in the European", "blocked in", "we restrict access"):
@@ -122,6 +210,7 @@ def test_region_notice_is_explicit_and_does_not_claim_a_restriction():
 
 def test_malay_mirror_carries_the_same_disclosures():
     _, _, malay_processors, _ = _privacy_parts()
+    _, _, _, region_ms = _choice_and_region_paragraphs()
     for phrase in (
         "CARA TERMA PENYEDIA HOS MENGENDALIKAN KANDUNGAN ANDA",
         "Gemini menjalankan ejen X",
@@ -138,6 +227,14 @@ def test_malay_mirror_carries_the_same_disclosures():
         "tidak menyekat akses mengikut rantau",
     ):
         assert phrase in malay_processors, phrase
+    for phrase in (
+        "terpakai pada ejen X dalam larian hos anda, dan pada Z atau CS jika ia "
+        "menggunakan sandaran Gemini",
+        "bagi setiap ejen yang anda gunakan, termasuk sebarang sandaran, seperti "
+        "yang diterangkan di atas",
+        "Perkara yang sama terpakai jika anda mengehos sendiri",
+    ):
+        assert phrase in region_ms, phrase
 
 
 def test_changes_sections_name_the_correction_and_keep_v27_history():
@@ -159,6 +256,72 @@ def test_notice_routing_claims_match_the_hosted_routing_config():
         assert AGENT_PROVIDER_DEFAULTS[agent]["fallback"] == "gemini"
 
 
+# The cloud providers BYOK accepts. Ollama and the test provider "mock" need no key.
+_CLOUD_BYOK_PROVIDERS = ("gemini", "groq", "openai", "anthropic", "cerebras", "mistral")
+
+
+def test_naming_a_cloud_provider_without_its_key_keeps_the_hosted_default():
+    # Notice: "Naming a cloud provider without its API key leaves that stage on the
+    # hosted default." None tells the caller to use the server default.
+    assert set(_CLOUD_BYOK_PROVIDERS) == VALID_BYOK_PROVIDERS - {"ollama", "mock"}
+    for provider in _CLOUD_BYOK_PROVIDERS:
+        assert create_ephemeral_provider(provider, None, "X") is None, provider
+
+
+class _StubProvider:
+    """Stands in for a provider: no network and no generation."""
+
+    def __init__(self, api_key=None, model=None, name="caller-stub"):
+        self.name = name
+
+    def get_model_name(self):
+        return self.name
+
+
+@pytest.fixture(scope="module")
+def app():
+    from verifimind_mcp import server as server_mod
+    return server_mod.create_http_server()
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize(
+    ("byok_args", "hosted_stages"),
+    [
+        # "a key supplied for just one stage ... leaves the other two on the
+        # hosted defaults above"
+        ({"z_api_key": "gsk_caller_stage_key"}, ["X", "CS"]),
+        # "a key passed as the general api_key covers all three stages"
+        ({"api_key": "gsk_caller_general_key"}, []),
+        # "Naming a cloud provider without its API key leaves that stage on the
+        # hosted default"
+        ({"x_provider": "openai"}, ["X", "Z", "CS"]),
+    ],
+    ids=["one-stage-key", "general-key", "provider-without-key"],
+)
+async def test_notice_byok_claims_match_trinity_per_stage_resolution(
+    app, monkeypatch, byok_args, hosted_stages
+):
+    from verifimind_mcp import config_helper
+    from verifimind_mcp import llm as llm_module
+
+    hosted = []
+
+    def _record_hosted(agent_id, _ctx=None):
+        hosted.append(agent_id)
+        return _StubProvider(name="hosted-default")
+
+    # A gsk_ key resolves to Groq; the stub keeps the call offline.
+    monkeypatch.setattr(llm_module, "GroqProvider", _StubProvider)
+    monkeypatch.setattr(config_helper, "get_agent_provider", _record_hosted)
+    await call(app, "run_full_trinity", {
+        "concept_name": "byok-per-stage-notice-probe",
+        "concept_description": "Checks which stages fall back to the hosted defaults.",
+        **byok_args,
+    })
+    assert hosted == hosted_stages
+
+
 def test_terms_cite_the_served_privacy_version_only():
     terms = _flat(TERMS_AND_CONDITIONS)
     body, changes = terms.split("14. CONTACT AND CHANGES", 1)
@@ -171,6 +334,15 @@ def test_terms_cite_the_served_privacy_version_only():
 
 
 def test_browser_privacy_page_renders_the_disclosure():
-    page = get_privacy_page()
-    assert escape("human reviewers may read, annotate, and process the inputs and outputs") in _flat(page)
-    assert escape("pengulas manusia boleh membaca, menganotasi dan memproses") in _flat(page)
+    page = _flat(get_privacy_page())
+    for phrase in (
+        "human reviewers may read, annotate, and process the inputs and outputs",
+        "pengulas manusia boleh membaca, menganotasi dan memproses",
+        "BYOK applies stage by stage: a stage runs on your provider account only "
+        "when it receives your own API key",
+        "BYOK terpakai mengikut ejen: sesuatu ejen hanya berjalan pada akaun "
+        "penyedia anda apabila ia menerima kunci API anda sendiri",
+        "and to Z or CS if they fall back to Gemini",
+        "dan pada Z atau CS jika ia menggunakan sandaran Gemini",
+    ):
+        assert escape(phrase) in page, phrase

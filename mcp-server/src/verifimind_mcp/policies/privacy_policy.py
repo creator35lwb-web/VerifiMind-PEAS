@@ -182,8 +182,16 @@ These are the providers' own published terms (Google's Gemini API Additional
 Terms of Service, effective March 23, 2026; the Groq Services Agreement, last
 modified June 22, 2026, and Groq's data documentation). The providers may
 change them; we do not control them. If you do not want your content handled
-this way, leave it out of the prompt, use BYOK with a provider account and
-settings you choose, or self-host.
+this way, leave it out of the prompt, or choose a provider and plan with
+suitable data terms for every stage you use, including any fallback. BYOK
+applies stage by stage: a stage runs on your provider account only when it
+receives your own API key. In run_full_trinity, a key passed as the general
+api_key covers all three stages, but a key supplied for just one stage
+(x_api_key, z_api_key or cs_api_key) leaves the other two on the hosted
+defaults above: hosted X uses Google's unpaid tier, and hosted Z or CS can use
+it through the fallback. Naming a cloud provider without its API key leaves
+that stage on the hosted default. If you self-host, the same choice applies to
+the provider keys and plans you configure, including for the Gemini fallback.
 
 USERS IN THE EUROPEAN ECONOMIC AREA, SWITZERLAND, OR THE UNITED KINGDOM
 Google's terms require developers to use its paid services, under which Google
@@ -193,8 +201,10 @@ Google's unpaid tier and does not restrict access by region: requests reach it
 through AI agents and clients on many platforms, and the address a request
 comes from often belongs to that platform rather than to you. If you are in one
 of these regions, the unpaid-tier handling described above applies to the X
-stage of your hosted runs. To avoid it, use BYOK with your own provider
-account, or self-host.
+stage of your hosted runs, and to Z or CS if they fall back to Gemini. To avoid
+it, choose a provider and plan with suitable data terms for every stage you
+use, including any fallback, as described above. The same applies if you
+self-host.
 
 If you choose BYOK, your prompt and ephemeral API key are sent to the provider you
 select (Google Gemini, Groq, OpenAI, Anthropic, Cerebras, or Mistral; Ollama may run
@@ -389,8 +399,18 @@ Ini ialah terma yang diterbitkan oleh penyedia sendiri (Terma Perkhidmatan
 Tambahan API Gemini Google, berkuat kuasa 23 Mac 2026; Perjanjian Perkhidmatan
 Groq, dikemas kini 22 Jun 2026, dan dokumentasi data Groq). Penyedia boleh
 mengubahnya; kami tidak mengawalnya. Jika anda tidak mahu kandungan anda
-dikendalikan sedemikian, jangan masukkannya dalam arahan, gunakan BYOK dengan
-akaun dan tetapan penyedia pilihan anda, atau mengehos sendiri.
+dikendalikan sedemikian, jangan masukkannya dalam arahan, atau pilih penyedia
+dan pelan dengan terma data yang sesuai bagi setiap ejen yang anda gunakan,
+termasuk sebarang sandaran. BYOK terpakai mengikut ejen: sesuatu ejen hanya
+berjalan pada akaun penyedia anda apabila ia menerima kunci API anda sendiri.
+Dalam run_full_trinity, kunci yang dihantar sebagai api_key umum meliputi
+ketiga-tiga ejen, tetapi kunci untuk satu ejen sahaja (x_api_key, z_api_key
+atau cs_api_key) membiarkan dua ejen lain pada tetapan lalai hos di atas: ejen
+X hos menggunakan tahap tanpa bayaran Google, dan ejen Z atau CS hos boleh
+menggunakannya melalui sandaran. Menamakan penyedia awan tanpa kunci API-nya
+membiarkan ejen itu pada tetapan lalai hos. Jika anda mengehos sendiri,
+pilihan yang sama terpakai pada kunci dan pelan penyedia yang anda
+konfigurasikan, termasuk bagi sandaran Gemini.
 
 PENGGUNA DI KAWASAN EKONOMI EROPAH (EEA), SWITZERLAND ATAU UNITED KINGDOM
 Terma Google mewajibkan pembangun menggunakan perkhidmatan berbayarnya apabila
@@ -400,9 +420,11 @@ produknya. Perkhidmatan hos menggunakan tahap tanpa bayaran Google dan tidak
 menyekat akses mengikut rantau: permintaan sampai melalui ejen AI dan klien di
 pelbagai platform, dan alamat asal sesuatu permintaan selalunya milik platform
 tersebut, bukan anda. Jika anda berada di salah satu rantau ini, pengendalian
-tahap tanpa bayaran di atas terpakai pada ejen X dalam larian hos anda. Untuk
-mengelakkannya, gunakan BYOK dengan akaun penyedia anda sendiri, atau mengehos
-sendiri.
+tahap tanpa bayaran di atas terpakai pada ejen X dalam larian hos anda, dan
+pada Z atau CS jika ia menggunakan sandaran Gemini. Untuk mengelakkannya, pilih
+penyedia dan pelan dengan terma data yang sesuai bagi setiap ejen yang anda
+gunakan, termasuk sebarang sandaran, seperti yang diterangkan di atas. Perkara
+yang sama terpakai jika anda mengehos sendiri.
 
 Jika anda memilih BYOK, arahan dan kunci API sementara dihantar kepada penyedia
 pilihan anda (Google Gemini, Groq, OpenAI, Anthropic, Cerebras atau Mistral;
