@@ -24,7 +24,7 @@ Full version history also available at [verifimind.ysenseai.org/changelog](https
 **CANDIDATE, NOT DEPLOYED.** Branch `release/v0570-provider-data-use-notice`,
 based on public `main` `dd96566`. Merging deploys, because Cloud Build runs on
 `mcp-server/**` changes. Both policies' publication dates are set provisionally
-to December 3, 2026. As in v0.5.65, an identity commit on the merge day sets
+to December 4, 2026. As in v0.5.65, an identity commit on the merge day sets
 both to that day.
 
 **Why.** The hosted X stage of every run, and Z and CS whenever Groq cannot be
