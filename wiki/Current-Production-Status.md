@@ -2,7 +2,7 @@
 
 > **Document boundary — pointer page.** This page names where the current facts live and records only what changes rarely. It deliberately does not copy build IDs, revisions or smoke totals, because a copied number goes stale with the next deploy. If anything here disagrees with a live source, the live source wins; preserve the discrepancy and open a bounded truth correction.
 
-**Last reviewed:** 2026-12-02
+**Last reviewed:** 2026-12-04
 
 **Production hostname:** [https://verifimind.ysenseai.org](https://verifimind.ysenseai.org)
 
@@ -16,16 +16,16 @@ Use these in order, and preserve any disagreement between them:
 4. **[Live `/setup`](https://verifimind.ysenseai.org/setup)** — client-facing setup and tool availability.
 5. **[Public Statements](Public-Statements)** — durable disclosures and their remaining risks.
 
-## At the last review (2026-12-02)
+## At the last review (2026-12-04)
 
 These were checked against the live service on the review date. Treat them as a dated reading, not a guarantee.
 
 | Field | Value at review |
 |---|---|
-| Production version | **0.5.69** ("First-Use Readiness", deployed 1 December 2026 UTC from [PR #409](https://github.com/creator35lwb-web/VerifiMind-PEAS/pull/409)); [Release v0.5.69](https://github.com/creator35lwb-web/VerifiMind-PEAS/releases/tag/v0.5.69). `/health` now also reports the serving revision name |
+| Production version | **0.5.70** ("Provider Data-Use Notice", deployed 4 December 2026 UTC from [PR #412](https://github.com/creator35lwb-web/VerifiMind-PEAS/pull/412)); [Release v0.5.70](https://github.com/creator35lwb-web/VerifiMind-PEAS/releases/tag/v0.5.70). Privacy Policy v2.8 and Terms v2.7 state how the hosted providers use what you send, and that BYOK applies stage by stage. `/health` also reports the serving revision name |
 | MCP transport endpoint | `https://verifimind.ysenseai.org/mcp/` (Streamable HTTP, stateless) |
 | MCP protocol | **2026-07-28**; older handshake eras up to 2025-11-25 are still accepted |
-| MCP Registry package | **3.46.0** |
+| MCP Registry package | **3.47.0** |
 | Tool inventory | **13 defined / 8 active / 5 temporarily unavailable** |
 | Runtime failover | **false** |
 | Authentication | An OAuth 2.1 layer is deployed **dark**: off by default, and every active tool works anonymously |
