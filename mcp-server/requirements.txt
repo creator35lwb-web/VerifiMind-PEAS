@@ -56,6 +56,6 @@ cryptography==50.0.2
 # TEST-ONLY EXTRAS — the ONLY permitted difference from pyproject.toml.
 # Anything added below is never installed into the production image.
 # ---------------------------------------------------------------------------
-pytest>=9.1.1
+pytest>=9.2.0
 pytest-asyncio>=1.4.0
 pytest-cov>=7.1.0
