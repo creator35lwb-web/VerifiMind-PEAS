@@ -19,7 +19,7 @@ fastmcp==4.1.2
 starlette==1.8.0
 
 # Data Validation
-pydantic==2.14.2
+pydantic==2.14.4
 
 # HTTP Client
 httpx==0.28.1
