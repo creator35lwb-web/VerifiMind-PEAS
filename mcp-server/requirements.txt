@@ -14,12 +14,12 @@
 # Core MCP — PINNED exactly (2026-07-06): trigger deploys re-resolve deps, and the
 # 2026-07-28 MCP spec RC will land in SDKs soon; SDK bumps must be deliberate PRs.
 # Versions = what prod serves and the full suite passes on.
-mcp==2.2.0
-fastmcp==4.1.2
+mcp==2.3.0
+fastmcp==4.2.8
 starlette==1.8.0
 
 # Data Validation
-pydantic==2.14.2
+pydantic==2.14.4
 
 # HTTP Client
 httpx==0.28.1
@@ -35,7 +35,7 @@ mistralai>=1.0.0
 python-dotenv>=1.2.2
 
 # Server Framework
-fastapi==0.143.3
+fastapi==0.165.1
 uvicorn[standard]==0.54.0
 
 
@@ -48,7 +48,7 @@ standardwebhooks>=1.0.0
 
 # OAuth 2.1 authorization core (D-ALTON-2026-09-01-AUTHLIB) — must match
 # pyproject.toml EXACTLY. joserfc>=1.7.3 carries the issuer-validation fix.
-Authlib==1.9.4
+Authlib==1.9.11
 joserfc==1.7.7
 cryptography==50.0.2
 
@@ -56,6 +56,6 @@ cryptography==50.0.2
 # TEST-ONLY EXTRAS — the ONLY permitted difference from pyproject.toml.
 # Anything added below is never installed into the production image.
 # ---------------------------------------------------------------------------
-pytest>=9.1.1
+pytest>=9.2.0
 pytest-asyncio>=1.4.0
 pytest-cov>=7.1.0
