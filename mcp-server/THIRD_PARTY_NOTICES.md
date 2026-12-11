@@ -12,11 +12,11 @@ section is not a substitute for the reproduced text. This is a technical
 redistribution and attribution record; it is not legal advice and makes no
 legal-certification claim.
 
-## Provenance method (2026-09-02; cryptography re-bound to 50.0.2 on 2026-10-18; Authlib and joserfc re-bound to 1.9.4 and 1.7.7 on 2026-11-05)
+## Provenance method (2026-09-02; cryptography re-bound to 50.0.2 on 2026-10-18; Authlib and joserfc re-bound to 1.9.4 and 1.7.7 on 2026-11-05; Authlib re-bound to 1.9.11 on 2026-12-11)
 
 | Step | Evidence |
 |---|---|
-| Pins | `Authlib==1.9.4`, `joserfc==1.7.7`, `cryptography==50.0.2` in `pyproject.toml` (the deployment dependency authority) and `requirements.txt`; parity is enforced locally by `tests/unit/test_dependency_manifest_parity.py` and inside the built production image by the `Production Image Dependency Parity` CI job. |
+| Pins | `Authlib==1.9.11`, `joserfc==1.7.7`, `cryptography==50.0.2` in `pyproject.toml` (the deployment dependency authority) and `requirements.txt`; parity is enforced locally by `tests/unit/test_dependency_manifest_parity.py` and inside the built production image by the `Production Image Dependency Parity` CI job. |
 | Artifacts | Every wheel and sdist listed below was downloaded from PyPI and its SHA-256 verified equal to the digest PyPI publishes for that file. |
 | License files | Every license file inside every listed artifact was extracted and verified byte-identical to the copy pip installs at `<dist>.dist-info/licenses/`. The blocks below are those exact bytes. `tests/unit/test_third_party_notices.py` re-verifies each block byte-for-byte against the installed pinned distribution in CI. |
 | Publisher provenance | PyPI attestation bundles (PEP 740) were retrieved from `https://pypi.org/integrity/<name>/<version>/<file>/provenance` for the artifacts named in each section; each bundle names the GitHub Trusted Publisher repository and workflow recorded there. |
@@ -25,23 +25,23 @@ legal-certification claim.
 Each reproduced file is fenced by `LICENSE-FILE` markers carrying its installed
 path and the SHA-256 of the reproduced bytes.
 
-## Authlib 1.9.4 — BSD-3-Clause
+## Authlib 1.9.11 — BSD-3-Clause
 
 OAuth 2.1 authorization-server protocol core (D-ALTON-2026-09-01-AUTHLIB).
 
 - Homepage: https://authlib.org/ · Documentation: https://docs.authlib.org/
-- Source: https://github.com/authlib/authlib (tag `v1.9.4`,
-  commit `9dffddfaea643835b92caefe05f1548f57bd1433`)
-- PyPI: https://pypi.org/project/Authlib/1.9.4/ — both artifacts below carry a
+- Source: https://github.com/authlib/authlib (tag `v1.9.11`,
+  commit `9e8ec0f504b02c5f27f599f83da5438409176369`)
+- PyPI: https://pypi.org/project/Authlib/1.9.11/ — both artifacts below carry a
   PyPI attestation bundle (Trusted Publisher: GitHub `authlib/authlib`,
   workflow `pypi.yml`)
 - Package METADATA: `License: BSD-3-Clause` · `License-File: LICENSE` ·
   `Author-email` name: Hsiaoming Yang
-- Release artifacts (PyPI, uploaded 2026-11-04):
-  - `authlib-1.9.4-py2.py3-none-any.whl` — SHA-256
-    `1b092ea87ba11cf3bd06d38ec993d82bc6255995fcd85ee436cbbba1d050b2fc`
-  - `authlib-1.9.4.tar.gz` — SHA-256
-    `f55a25f561f1f157ceca64da9df776f469f23715ac89ee338aa2f83dc9774e13`
+- Release artifacts (PyPI, uploaded 2026-12-02):
+  - `authlib-1.9.11-py2.py3-none-any.whl` — SHA-256
+    `d1948a155562ffe4090ff68f3475d1708f141fc3774ae7d45ccfb3fdaa8fa5b0`
+  - `authlib-1.9.11.tar.gz` — SHA-256
+    `be5949a75d1b6c561098f2d4c79bba58ccfd162efdf94848331378c75de99636`
 - License file `LICENSE` — 1514 bytes — SHA-256 `8e1b48518de9c6cd00cb48c7fe5b8023fd90d5552ca12ebe7362a0df30ddbe45`
   (identical in the wheel, the sdist, and the installed distribution)
 
@@ -51,7 +51,7 @@ Authlib maintainers.
 
 ### `LICENSE` — verbatim
 
-<!-- LICENSE-FILE: authlib-1.9.4.dist-info/licenses/LICENSE sha256=8e1b48518de9c6cd00cb48c7fe5b8023fd90d5552ca12ebe7362a0df30ddbe45 -->
+<!-- LICENSE-FILE: authlib-1.9.11.dist-info/licenses/LICENSE sha256=8e1b48518de9c6cd00cb48c7fe5b8023fd90d5552ca12ebe7362a0df30ddbe45 -->
 ```text
 BSD 3-Clause License
 

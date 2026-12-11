@@ -19,6 +19,40 @@ Full version history also available at [verifimind.ysenseai.org/changelog](https
 
 ---
 
+## v0.5.71 - Dependency Currency (candidate, not merged, not deployed)
+
+**CANDIDATE.** One tested set that supersedes Dependabot PRs #414–#418. Nothing
+here is live; production remains v0.5.70 on `verifimind-mcp-server-00527-6md`
+until a reviewed merge and its own deploy receipt.
+
+**Changes (exact pins in `mcp-server/pyproject.toml`, mirrored in `requirements.txt`):**
+
+| Package | From | To | Note |
+|---|---|---|---|
+| Authlib | 1.9.4 | 1.9.11 | Security currency for the dark OAuth core. 1.9.11 is the newest release; it does not clear every published advisory (see below). |
+| fastmcp | 4.1.2 | 4.2.8 | Newest 4.2 patch (Dependabot proposed 4.2.6). Requires the MCP SDK move below. |
+| mcp | 2.2.0 | 2.3.0 | Required by fastmcp 4.2.x. The SDK's HTTP client changes from `httpx` to `httpx2` (pydantic organisation); our own direct `httpx==0.28.1` pin is unchanged. |
+| fastapi | 0.143.3 | 0.165.1 | Large minor jump; starlette stays at 1.8.0. |
+| pydantic | 2.14.2 | 2.14.4 | Patch. |
+| pytest (test-only) | >=9.1.1 | >=9.2.0 | Never installed in the production image. |
+
+- Server version 0.5.70 → 0.5.71; `server.json` Registry version 3.47.0 → 3.48.0.
+- `THIRD_PARTY_NOTICES.md`: Authlib re-bound to 1.9.11. Both PyPI artifacts
+  verified against their published SHA-256 and attestation bundles (Trusted
+  Publisher `authlib/authlib`, `pypi.yml`); the `LICENSE` bytes are unchanged.
+
+**Evidence (local, Python 3.13):** unit, registration and integration suites —
+1,824 passed, 13 skipped, 0 failed. A local server on the candidate pins answered
+`/health` (0.5.71, mock inference, no provider keys) and a real streamable-HTTP MCP
+session listed all 13 tools and called two non-inference tools. No provider call
+was made. Hosted CI (Python 3.11 and the production-image parity job) is the next gate.
+
+**Non-claims:** no deployment, no Trinity run, no reliability claim. Authlib
+advisory GHSA-2c3j-qwxw-7hg9 still names versions up to and including 1.9.11;
+OAuth remains dark, so that path is not served.
+
+---
+
 ## v0.5.70 - Provider Data-Use Notice (December 4, 2026)
 
 **DEPLOYED.** PR #412 merged at 2026-12-04 05:44 UTC (13:44 in Malaysia) as merge
