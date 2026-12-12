@@ -19,17 +19,28 @@ Full version history also available at [verifimind.ysenseai.org/changelog](https
 
 ---
 
-## v0.5.71 - Dependency Currency (candidate, not merged, not deployed)
+## v0.5.71 - Dependency Currency (December 11, 2026)
 
-**CANDIDATE.** One tested set that supersedes Dependabot PRs #414–#418. Nothing
-here is live; production remains v0.5.70 on `verifimind-mcp-server-00527-6md`
-until a reviewed merge and its own deploy receipt.
+**DEPLOYED.** PR #419 merged at 2026-12-11 12:17 UTC (20:17 in Malaysia) as merge
+commit `f6e60d8329cb1bab5f9d5e7331f3deee9463aea2`. Its tree equals the
+CTO-reviewed head `cf0f6a07`. Cloud Build `1724e66f-3a66-4df9-8d64-061c1d6d26b8`
+(`COMMIT_SHA` bound to the merge) → image
+`sha256:9a55a1bf6dea3c1d19030e84c2c7df0d4eaa8ca0cab4c11bb9f34d16ab5a0224` →
+revision `verifimind-mcp-server-00528-8t6` at 100% traffic. Configuration is
+identical to `verifimind-mcp-server-00527-6md`, the rollback target; only the
+image differs. The maintainer published
+[GitHub Release v0.5.71](https://github.com/creator35lwb-web/VerifiMind-PEAS/releases/tag/v0.5.71) on
+December 12, 2026 at 00:01 UTC, tagged on the deployed merge itself; its registry
+workflow published Registry 3.48.0.
+
+One tested set of dependency updates replaces Dependabot PRs #414–#418, so
+production changed once instead of five times.
 
 **Changes (exact pins in `mcp-server/pyproject.toml`, mirrored in `requirements.txt`):**
 
 | Package | From | To | Note |
 |---|---|---|---|
-| Authlib | 1.9.4 | 1.9.11 | Security currency for the dark OAuth core. 1.9.11 is the newest release; it does not clear every published advisory (see below). |
+| Authlib | 1.9.4 | 1.9.11 | Security currency for the dark OAuth core; 1.9.11 is the newest release. See the advisory note below. |
 | fastmcp | 4.1.2 | 4.2.8 | Newest 4.2 patch (Dependabot proposed 4.2.6). Requires the MCP SDK move below. |
 | mcp | 2.2.0 | 2.3.0 | Required by fastmcp 4.2.x. The SDK's HTTP client changes from `httpx` to `httpx2` (pydantic organisation); our own direct `httpx==0.28.1` pin is unchanged. |
 | fastapi | 0.143.3 | 0.165.1 | Large minor jump; starlette stays at 1.8.0. |
@@ -40,16 +51,37 @@ until a reviewed merge and its own deploy receipt.
 - `THIRD_PARTY_NOTICES.md`: Authlib re-bound to 1.9.11. Both PyPI artifacts
   verified against their published SHA-256 and attestation bundles (Trusted
   Publisher `authlib/authlib`, `pypi.yml`); the `LICENSE` bytes are unchanged.
+- **Authlib advisory note.** The CTO review read the ten published Authlib
+  advisories whose ranges include the old pin 1.9.4; nine exclude 1.9.11. The
+  tenth, GHSA-2c3j-qwxw-7hg9 (medium, December 2, 2026), names 1.9.11 in both its
+  affected range and its patched field, and its narrative ends the affected line
+  at 1.9.10. It concerns Authlib acting as an OAuth client; the review identified
+  no use of that client flow on the inspected hosted authorization-server path,
+  and OAuth remains dark. The metadata discrepancy stays open for the review that
+  precedes any activation.
 
-**Evidence (local, Python 3.13):** unit, registration and integration suites —
-1,824 passed, 13 skipped, 0 failed. A local server on the candidate pins answered
-`/health` (0.5.71, mock inference, no provider keys) and a real streamable-HTTP MCP
-session listed all 13 tools and called two non-inference tools. No provider call
-was made. Hosted CI (Python 3.11 and the production-image parity job) is the next gate.
+**Evidence before the merge (local, Python 3.13):** unit, registration and
+integration suites — 1,824 passed, 13 skipped, 0 failed. A local server on the
+candidate pins answered `/health` (0.5.71, mock inference, no provider keys) and a
+real streamable-HTTP MCP session listed all 13 tools and called two non-inference
+tools. No provider call was made. Hosted checks: nine of nine on the reviewed
+head, 14 of 14 on the merge.
 
-**Non-claims:** no deployment, no Trinity run, no reliability claim. Authlib
-advisory GHSA-2c3j-qwxw-7hg9 still names versions up to and including 1.9.11;
-OAuth remains dark, so that path is not served.
+**Post-deploy** (production, revision `00528-8t6`, December 11, 2026):
+- `/health` reports 0.5.71 and this revision. From 12:22 UTC the CTO ran 18
+  read-only public checks, all passing; `/oauth/authorize` answers `503`, as it
+  should while authentication is dark.
+- Binding, re-checked independently at 23:32 UTC: the build ran from the exact
+  merge, the serving revision runs the build's image digest, and its
+  configuration matches `00527-6md` without printing any value; the same
+  comparison flags the known notice change between `00524-wvn` and `00523-pwq`.
+- Versioned smoke oracle, keyless legs (23:38–23:42 UTC): 45 pass / 0 stop / 0
+  instrument, after a known-positive that, told to expect 0.5.70, stopped on
+  exactly its four version checks. Its protocol legs pass in both eras after the
+  MCP SDK move.
+- Trinity: no post-deploy Trinity run was made for v0.5.71, because the release
+  changes pinned dependencies only, with no routing, provider, model or prompt
+  change. The four v0.5.69 runs remain the most recent post-deploy observations.
 
 ---
 
