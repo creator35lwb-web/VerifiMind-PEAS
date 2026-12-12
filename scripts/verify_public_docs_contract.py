@@ -63,6 +63,15 @@ V0570_PER_STAGE_BYOK = "BYOK applies stage by stage"
 V0570_SUPERSEDED_ADVICE = r"use BYOK with (?:a|your own) provider account(?: and settings you choose)?, or self-host"
 V0570_POLICY_LINKS = "[Terms](https://verifimind.ysenseai.org/terms) (v2.7) and [Privacy Policy](https://verifimind.ysenseai.org/privacy) (v2.8)"
 V0570_SUPERSEDED_POLICY_LINKS = r"\[Terms\]\([^)]*\) \(v2\.6\) and \[Privacy Policy\]\([^)]*\) \(v2\.7\)"
+# v0.5.71 (dependency currency) changed pinned dependencies only, so no
+# post-deploy Trinity run was made; the four v0.5.69 runs stay the most recent
+# post-deploy observations. Release v0.5.71 published Registry 3.48.0 before
+# this conversion was written. Advisory GHSA-2c3j-qwxw-7hg9 names the served
+# Authlib 1.9.11 in both its affected range and its patched field; the record
+# keeps naming it until the review before any OAuth activation settles it.
+REL_V0571 = "https://github.com/creator35lwb-web/VerifiMind-PEAS/releases/tag/v0.5.71"
+V0571_NO_TRINITY_RUN = "no post-deploy Trinity run was made for v0.5.71"
+V0571_OPEN_ADVISORY = "GHSA-2c3j-qwxw-7hg9"
 # Privacy v2.7 / Terms v2.6 replaced the fixed October 20, 2026 date with a
 # standing notice promise; the old date must not be presented as current.
 REPLACED_DATE_AS_CURRENT = r"from \*\*October 20, 2026\*\*|from 20 Oct 2026"
@@ -78,6 +87,8 @@ PENDING_RELEASE_CLAIM = (
     r"|3\.46\.0 follow|3\.46\.0 is published by the v0\.5\.69|until then 3\.45\.0|maintainer publishes after this"
     # v0.5.70: the Release was published before this conversion, so no "follows" wording may appear.
     r"|3\.47\.0 follow|3\.47\.0 is published by the v0\.5\.70|until then 3\.46\.0"
+    # v0.5.71: the Release was published before this conversion as well.
+    r"|3\.48\.0 follow|3\.48\.0 is published by the v0\.5\.71|until then 3\.47\.0"
 )
 RELIABILITY_CLAIM = r"clean smoke|smoke(?: is| was)? clean|Trinity (?:is|remains|now) reliable|reliability (?:is )?(?:proven|established)"
 failures: list[str] = []
@@ -144,11 +155,11 @@ def wiki_link_failure(page: str, raw_target: str) -> str | None:
 
 
 # Concise public front door and release-bound truth.
-require(README_PATH, "version-v0.5.70", "v0.5.70 badge")
-require(README_PATH, "def3db58c8a2e4a287be289577d35b19219811e3", "exact v0.5.70 merge")
-require(README_PATH, "e5ba5302-2f9d-4dc8-97c5-b964daf19935", "exact v0.5.70 build")
-require(README_PATH, "verifimind-mcp-server-00527-6md", "exact v0.5.70 release revision")
-require(README_PATH, V0570_NO_TRINITY_RUN, "v0.5.70 no-run statement")
+require(README_PATH, "version-v0.5.71", "v0.5.71 badge")
+require(README_PATH, "f6e60d8329cb1bab5f9d5e7331f3deee9463aea2", "exact v0.5.71 merge")
+require(README_PATH, "1724e66f-3a66-4df9-8d64-061c1d6d26b8", "exact v0.5.71 build")
+require(README_PATH, "verifimind-mcp-server-00528-8t6", "exact v0.5.71 release revision")
+require(README_PATH, V0571_NO_TRINITY_RUN, "v0.5.71 no-run statement")
 require(README_PATH, V0569_RUNS_QUALIFIER, "four-run qualifier on the most recent runs")
 require(README_PATH, V0570_PER_STAGE_BYOK, "per-stage BYOK wording")
 require(README_PATH, V0570_POLICY_LINKS, "current policy versions")
@@ -157,11 +168,11 @@ forbid(README_PATH, V0570_SUPERSEDED_ADVICE, "BYOK advice withdrawn in the v0.5.
 forbid(README_PATH, RELIABILITY_CLAIM, "reliability generalised from a smoke run")
 forbid(README_PATH, REPLACED_DATE_AS_CURRENT, "replaced registration date presented as current")
 require(README_PATH, STANDING_NOTICE_PROMISE, "standing registration-notice promise")
-# 3.47.0 was published by the v0.5.70 GitHub Release on 2026-12-04 (10:04 UTC),
+# 3.48.0 was published by the v0.5.71 GitHub Release on 2026-12-12 (00:01 UTC),
 # from the deployed merge itself; 3.44.0 was never published. Prior packages
 # (3.44.0 included) and every interim "pending" or "publishes" wording are
 # forbidden below.
-require(README_PATH, "MCP Registry package:** `3.47.0` — published by the [v0.5.70 GitHub Release](https://github.com/creator35lwb-web/VerifiMind-PEAS/releases/tag/v0.5.70)", "live Registry identity bound to its Release link")
+require(README_PATH, "MCP Registry package:** `3.48.0` — published by the [v0.5.71 GitHub Release](https://github.com/creator35lwb-web/VerifiMind-PEAS/releases/tag/v0.5.71)", "live Registry identity bound to its Release link")
 forbid(README_PATH, PENDING_RELEASE_CLAIM, "Release/Registry still described as pending")
 forbid(SERVER_STATUS_PATH, PENDING_RELEASE_CLAIM, "Release/Registry still described as pending")
 require(README_PATH, "13 defined / 8 active / 5 temporarily unavailable", "availability taxonomy")
@@ -174,7 +185,7 @@ forbid(README_PATH, r"creator35lwb-web/verifimind-genesis-mcp", "private Hub lin
 forbid(README_PATH, r"\*\*Providers:\*\*\s*7\b", "conflated remote/local provider count")
 forbid(
     README_PATH,
-    r"ba02fd02|82444203-10d0|b434979e|e3ca9551-0292|00496-g7s|07b422f1|6b1216e9-94dc|00508-dj8|2685d4c7|50896a37-f06e|00513-klm|00514-dnc|ba9b20a6|da4c87ec-d836|00515-q9f|00516-48g|2903bb8d|019112d5-b6b8|00517-l2d|00518-pkp|5401b7a8-cb46|00523-pwq|00524-wvn|00525-6sr|1b4b72a9|b16fdf67-a01b|05790e2d-8923|00526-krk|MCP Registry package:\*\* `3\.(3[89]|4[0-6])\.0`",
+    r"ba02fd02|82444203-10d0|b434979e|e3ca9551-0292|00496-g7s|07b422f1|6b1216e9-94dc|00508-dj8|2685d4c7|50896a37-f06e|00513-klm|00514-dnc|ba9b20a6|da4c87ec-d836|00515-q9f|00516-48g|2903bb8d|019112d5-b6b8|00517-l2d|00518-pkp|5401b7a8-cb46|00523-pwq|00524-wvn|00525-6sr|1b4b72a9|b16fdf67-a01b|05790e2d-8923|00526-krk|def3db58|e5ba5302-2f9d|00527-6md|MCP Registry package:\*\* `3\.(3[89]|4[0-7])\.0`",
     "prior release receipts",
 )
 forbid(
@@ -194,6 +205,14 @@ changelog_sections = re.split(
     flags=re.IGNORECASE | re.MULTILINE,
 )
 changelog_current = next(
+    (
+        section
+        for section in changelog_sections
+        if re.match(r"^## v0\.5\.71\b", section, flags=re.IGNORECASE)
+    ),
+    "",
+)
+changelog_v0570 = next(
     (
         section
         for section in changelog_sections
@@ -244,9 +263,32 @@ changelog_previous = next(
 checks += 19
 checks += 10
 checks += 12
+checks += 13
 if not changelog_current:
-    failures.append("CHANGELOG.md: current section is not v0.5.70")
+    failures.append("CHANGELOG.md: current section is not v0.5.71")
 if re.search(r"release candidate|not merged|not deployed|\(candidate\)", changelog_current, re.IGNORECASE):
+    failures.append("CHANGELOG.md: v0.5.71 still described as a candidate")
+for needle, label in (
+    ("f6e60d8329cb1bab5f9d5e7331f3deee9463aea2", "exact v0.5.71 merge"),
+    ("1724e66f-3a66-4df9-8d64-061c1d6d26b8", "exact v0.5.71 build"),
+    ("sha256:9a55a1bf6dea3c1d19030e84c2c7df0d4eaa8ca0cab4c11bb9f34d16ab5a0224", "exact v0.5.71 image digest"),
+    ("verifimind-mcp-server-00528-8t6", "exact v0.5.71 release revision"),
+    ("cf0f6a07", "CTO-reviewed head"),
+    (V0571_NO_TRINITY_RUN, "no-run statement"),
+    (V0571_OPEN_ADVISORY, "open Authlib advisory"),
+    (REL_V0571, "link to the Release that published Registry 3.48.0"),
+):
+    if needle not in changelog_current:
+        failures.append(f"CHANGELOG.md: v0.5.71 omits the {label}")
+if re.search(RELIABILITY_CLAIM, changelog_current, re.IGNORECASE):
+    failures.append("CHANGELOG.md: v0.5.71 generalises into reliability")
+if re.search(r"^## v0\.5\.70\b", changelog_current, flags=re.IGNORECASE | re.MULTILINE):
+    failures.append("CHANGELOG.md: current section includes the prior release")
+if re.search(PENDING_RELEASE_CLAIM, changelog_current):
+    failures.append("CHANGELOG.md: v0.5.71 Release/Registry still described as pending")
+if not changelog_v0570:
+    failures.append("CHANGELOG.md: the v0.5.70 section is missing")
+if re.search(r"release candidate|not merged|not deployed|\(candidate\)", changelog_v0570, re.IGNORECASE):
     failures.append("CHANGELOG.md: v0.5.70 still described as a candidate")
 for needle, label in (
     ("def3db58c8a2e4a287be289577d35b19219811e3", "exact v0.5.70 merge"),
@@ -257,13 +299,13 @@ for needle, label in (
     (V0570_PER_STAGE_BYOK, "per-stage BYOK wording"),
     (REL_V0570, "link to the Release that published Registry 3.47.0"),
 ):
-    if needle not in changelog_current:
+    if needle not in changelog_v0570:
         failures.append(f"CHANGELOG.md: v0.5.70 omits the {label}")
-if re.search(RELIABILITY_CLAIM, changelog_current, re.IGNORECASE):
+if re.search(RELIABILITY_CLAIM, changelog_v0570, re.IGNORECASE):
     failures.append("CHANGELOG.md: v0.5.70 generalises into reliability")
-if re.search(r"^## v0\.5\.69\b", changelog_current, flags=re.IGNORECASE | re.MULTILINE):
-    failures.append("CHANGELOG.md: current section includes the prior release")
-if re.search(PENDING_RELEASE_CLAIM, changelog_current):
+if re.search(r"^## v0\.5\.69\b", changelog_v0570, flags=re.IGNORECASE | re.MULTILINE):
+    failures.append("CHANGELOG.md: the v0.5.70 section includes the prior release")
+if re.search(PENDING_RELEASE_CLAIM, changelog_v0570):
     failures.append("CHANGELOG.md: v0.5.70 Release/Registry still described as pending")
 if not changelog_v0569:
     failures.append("CHANGELOG.md: the v0.5.69 section is missing")
@@ -351,15 +393,20 @@ if re.search(
 ):
     failures.append("CHANGELOG.md: current section denies a provider-catalogue change with the v0.5.63 sentence shape")
 
-require(SERVER_STATUS_PATH, "| Application | **v0.5.70**", "current production version")
-require(SERVER_STATUS_PATH, "| MCP Registry package | **3.47.0** — published by the [v0.5.70 GitHub Release](https://github.com/creator35lwb-web/VerifiMind-PEAS/releases/tag/v0.5.70)", "live Registry identity bound to its Release link")
-forbid(SERVER_STATUS_PATH, r"\| MCP Registry package \| \*\*3\.(3\d|4[0-6])\.0\*\*", "prior Registry package as current")
+require(SERVER_STATUS_PATH, "| Application | **v0.5.71**", "current production version")
+require(SERVER_STATUS_PATH, "| MCP Registry package | **3.48.0** — published by the [v0.5.71 GitHub Release](https://github.com/creator35lwb-web/VerifiMind-PEAS/releases/tag/v0.5.71)", "live Registry identity bound to its Release link")
+forbid(SERVER_STATUS_PATH, r"\| MCP Registry package \| \*\*3\.(3\d|4[0-7])\.0\*\*", "prior Registry package as current")
 require(SERVER_STATUS_PATH, V0566_ONE_RUN, "one-run qualifier")
 require(SERVER_STATUS_PATH, V0568_RUN_AS_OBSERVED, "v0.5.68 run recorded as observed")
 forbid(SERVER_STATUS_PATH, RELIABILITY_CLAIM, "reliability generalised from a smoke run")
 require(SERVER_STATUS_PATH, "Serving revision", "serving-revision provenance field")
-require(SERVER_STATUS_PATH, "**`verifimind-mcp-server-00527-6md`**", "current serving revision")
-forbid(SERVER_STATUS_PATH, r"\*\*`verifimind-mcp-server-00526-krk`\*\*|\*\*`verifimind-mcp-server-00525-6sr`\*\*|\*\*`verifimind-mcp-server-00524-wvn`\*\*", "superseded revision still marked as serving")
+require(SERVER_STATUS_PATH, "**`verifimind-mcp-server-00528-8t6`**", "current serving revision")
+forbid(SERVER_STATUS_PATH, r"\*\*`verifimind-mcp-server-00527-6md`\*\*|\*\*`verifimind-mcp-server-00526-krk`\*\*|\*\*`verifimind-mcp-server-00525-6sr`\*\*|\*\*`verifimind-mcp-server-00524-wvn`\*\*", "superseded revision still marked as serving")
+require(SERVER_STATUS_PATH, "`verifimind-mcp-server-00527-6md`", "v0.5.71 rollback revision")
+require(SERVER_STATUS_PATH, "1724e66f-3a66-4df9-8d64-061c1d6d26b8", "exact v0.5.71 build")
+require(SERVER_STATUS_PATH, "sha256:9a55a1bf6dea3c1d19030e84c2c7df0d4eaa8ca0cab4c11bb9f34d16ab5a0224", "exact v0.5.71 image digest")
+require(SERVER_STATUS_PATH, V0571_NO_TRINITY_RUN, "v0.5.71 no-run statement")
+require(SERVER_STATUS_PATH, V0571_OPEN_ADVISORY, "open Authlib advisory")
 require(SERVER_STATUS_PATH, "`verifimind-mcp-server-00526-krk`", "v0.5.70 rollback revision")
 require(SERVER_STATUS_PATH, "e5ba5302-2f9d-4dc8-97c5-b964daf19935", "exact v0.5.70 build")
 require(SERVER_STATUS_PATH, "sha256:f206b1f55bb2f0a0d6e6b19b21d72391e9afa8e408dfe06ba399f71f09c3bbf6", "exact v0.5.70 image digest")

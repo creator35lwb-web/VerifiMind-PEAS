@@ -7,7 +7,7 @@
 
   Three specialized agents — Innovation, Ethics, Security — review your concept before you build it. Multi-vendor (Gemini · Claude · GPT · Groq · Cerebras · Mistral · Ollama). Free, open-source, MCP-native.
 
-  [![Version](https://img.shields.io/badge/version-v0.5.70-blue.svg)](CHANGELOG.md)
+  [![Version](https://img.shields.io/badge/version-v0.5.71-blue.svg)](CHANGELOG.md)
   [![License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
   [![Status](https://img.shields.io/badge/status-Operational-success.svg)](SERVER_STATUS.md)
   [![MCP Registry](https://img.shields.io/badge/MCP%20Registry-Listed-purple)](https://registry.modelcontextprotocol.io/?q=verifimind)
@@ -178,15 +178,15 @@ Our contribution: **productization quality**, **MCP integration path**, **multi-
 
 ## Status & Metrics
 
-- **Server:** `v0.5.70` — [verifimind.ysenseai.org](https://verifimind.ysenseai.org) · [/health](https://verifimind.ysenseai.org/health)
+- **Server:** `v0.5.71` — [verifimind.ysenseai.org](https://verifimind.ysenseai.org) · [/health](https://verifimind.ysenseai.org/health)
 - **Landing Page:** [verifimind.io](https://verifimind.io)
-- **Release:** merge [`def3db5`](https://github.com/creator35lwb-web/VerifiMind-PEAS/commit/def3db58c8a2e4a287be289577d35b19219811e3) · Cloud Build `e5ba5302-2f9d-4dc8-97c5-b964daf19935` · revision `verifimind-mcp-server-00527-6md` · **provider data-use notice: Privacy Policy v2.8 and Terms v2.7 (December 4, 2026) state how the hosted providers use what you send (hosted X on Google's unpaid Gemini tier, Z and CS on Groq) and that BYOK applies stage by stage; policy text only, no routing, model or prompt change; dependencies unchanged from v0.5.69** · the live policy pages match the reviewed code byte for byte; no post-deploy Trinity run was made for v0.5.70. The most recent runs, four on v0.5.69, were three full and one partial (Z rate-limited): four observations, not a reliability figure (the Z/CS limitation in `SERVER_STATUS.md` is the standing condition)
+- **Release:** merge [`f6e60d8`](https://github.com/creator35lwb-web/VerifiMind-PEAS/commit/f6e60d8329cb1bab5f9d5e7331f3deee9463aea2) · Cloud Build `1724e66f-3a66-4df9-8d64-061c1d6d26b8` · revision `verifimind-mcp-server-00528-8t6` · **dependency currency: Authlib 1.9.11, FastMCP 4.2.8 on MCP SDK 2.3.0, FastAPI 0.165.1 and pydantic 2.14.4, tested as one set in place of five separate dependency updates; no routing, model, prompt, policy or authentication change** · no post-deploy Trinity run was made for v0.5.71. The most recent post-deploy runs, four on v0.5.69, were three full and one partial (Z rate-limited): four observations, not a reliability figure (the Z/CS limitation in `SERVER_STATUS.md` is the standing condition)
 - **Authentication (v0.5.63):** a native OAuth 2.1 authorization server is deployed **dark** — credential issuance and MCP enforcement are both off, so every tool that was anonymous stays anonymous
 - **Tools:** 13 defined / 8 active / 5 temporarily unavailable (all remain free)
 - **Providers:** 6 remote BYOK catalogues (Gemini · Anthropic · OpenAI · Groq · Cerebras · Mistral) plus caller-managed local Ollama
-- **Hosted routing:** X = Gemini `gemini-3.5-flash-lite`; Z/CS = Groq `openai/gpt-oss-120b` — how each provider handles what you send: [Privacy Policy](https://verifimind.ysenseai.org/privacy), Section 7
+- **Hosted routing:** X = Gemini `gemini-3.5-flash-lite`; Z/CS = Groq `openai/gpt-oss-120b` — how each provider handles what you send: [Privacy Policy](https://verifimind.ysenseai.org/privacy), Section 7. BYOK applies stage by stage: in `run_full_trinity` a key for one stage leaves the other two on the hosted defaults
 - **Runtime provider failover:** disabled (`runtime_failover_enabled: false`)
-- **MCP Registry package:** `3.47.0` — published by the [v0.5.70 GitHub Release](https://github.com/creator35lwb-web/VerifiMind-PEAS/releases/tag/v0.5.70) on December 4, 2026 (10:04 UTC), from the deployed merge `def3db58` itself; API-verified live and marked latest, its record matching the tagged `server.json`. The previous package, `3.46.0`, was published by the v0.5.69 Release; the `3.44.0` manifest prepared for v0.5.67 was never published
+- **MCP Registry package:** `3.48.0` — published by the [v0.5.71 GitHub Release](https://github.com/creator35lwb-web/VerifiMind-PEAS/releases/tag/v0.5.71) on December 12, 2026 (00:01 UTC), from the deployed merge `f6e60d83` itself; API-verified live and marked latest, its record matching the tagged `server.json`. The previous package, `3.47.0`, was published by the v0.5.70 Release; the `3.44.0` manifest prepared for v0.5.67 was never published
 
 For live release history, see [`/changelog`](https://verifimind.ysenseai.org/changelog). We deliberately do not display unaudited "total users" numbers because bot, scanner, and development traffic can distort them. Exact deployment provenance and the full dated operational snapshot are documented in [SERVER_STATUS.md](SERVER_STATUS.md).
 
@@ -349,4 +349,4 @@ External Model Council review (Claude Opus 4.7 + GPT-5.5 + Gemini 3.1 Pro, May 9
 
 ---
 
-**Last Updated:** December 4, 2026 · **Version:** v0.5.70 · **MCP Registry:** 3.47.0 · **MACP:** v2.5 "Loop Engineering" ([DOI](https://doi.org/10.5281/zenodo.21345820))
+**Last Updated:** December 12, 2026 · **Version:** v0.5.71 · **MCP Registry:** 3.48.0 · **MACP:** v2.5 "Loop Engineering" ([DOI](https://doi.org/10.5281/zenodo.21345820))
