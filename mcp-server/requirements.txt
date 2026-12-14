@@ -22,7 +22,7 @@ starlette==1.8.0
 pydantic==2.14.4
 
 # HTTP Client
-httpx==0.28.1
+httpx==0.29.0
 
 # LLM Providers
 openai>=1.0.0
