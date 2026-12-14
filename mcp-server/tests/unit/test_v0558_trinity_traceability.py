@@ -384,11 +384,11 @@ def test_all_six_remote_byok_catalogs_pass_the_currency_gate():
     }
     assert MODEL_CURRENCY_MAX_AGE_DAYS == 90
     # Green-fixture day: on/after the newest catalog verification date
-    # (groq, cerebras 2026-11-04) and inside every provider's 90-day window
-    # (earliest pin: openai 2026-09-20 -> stale from 2026-12-20).
-    assert provider_catalog_currency_issues(as_of=date(2026, 11, 4)) == {}
+    # (gemini, openai, anthropic, cerebras, mistral 2026-12-14) and inside every
+    # provider's 90-day window (earliest pin: groq 2026-11-04 -> stale from 2027-02-03).
+    assert provider_catalog_currency_issues(as_of=date(2026, 12, 14)) == {}
 
-    stale = provider_catalog_currency_issues(as_of=date(2027, 3, 1))
+    stale = provider_catalog_currency_issues(as_of=date(2027, 6, 1))
     assert set(stale) == set(REMOTE_BYOK_PROVIDER_IDS)
     assert all("verification_stale" in findings for findings in stale.values())
 

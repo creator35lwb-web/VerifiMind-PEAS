@@ -320,14 +320,14 @@ PROVIDER_CONFIGS: Dict[str, Dict[str, Any]] = {
         # constant note). gemini-3.6-flash added (GA frontier flash). 2.5-flash
         # retained for continuity; 3.5-flash is a THINKING model — callers with
         # tight output budgets should prefer the default. All live-verified 2026-07-22;
-        # re-verified 2026-09-23 (listing call: all five ids present).
+        # re-verified 2026-09-23 and 2026-12-14 (UTC, listing calls: all five ids present).
         "default_model": PROVIDER_DEFAULT_GEMINI_MODEL,
         "models": [PROVIDER_DEFAULT_GEMINI_MODEL, "gemini-3.6-flash", "gemini-3.5-flash", "gemini-2.5-flash", "gemini-3.1-pro-preview"],
         "api_key_env": "GEMINI_API_KEY",
         "base_url": "https://generativelanguage.googleapis.com/v1beta",
         "free_tier": True,
         "rate_limit": 15,  # requests per minute on free tier
-        "models_verified_at": "2026-09-23",
+        "models_verified_at": "2026-12-14",
     },
     "openai": {
         "name": "OpenAI",
@@ -336,13 +336,13 @@ PROVIDER_CONFIGS: Dict[str, Dict[str, Any]] = {
         "api_key_env": "OPENAI_API_KEY",
         "base_url": "https://api.openai.com/v1",
         "free_tier": False,
-        # Catalog presence re-verified live 2026-09-20 (UTC): all five ids are listed by
-        # GET /v1/models on a real key. This is a LISTING check - it re-establishes that
-        # the ids exist and none is retired. It does NOT re-exercise the gpt-5.x request
-        # contract noted in OpenAIProvider.generate, last verified 2026-06-22. The stamp is
-        # the UTC date of the check: a local date ahead of UTC reads as
-        # verification_date_in_future on UTC runners.
-        "models_verified_at": "2026-09-20",
+        # Catalog presence re-verified live 2026-09-20 and again 2026-12-14 (UTC): all
+        # five ids are listed by GET /v1/models on a real key. This is a LISTING check -
+        # it re-establishes that the ids exist and none is retired. It does NOT
+        # re-exercise the gpt-5.x request contract noted in OpenAIProvider.generate,
+        # last verified 2026-06-22. The stamp is the UTC date of the check: a local
+        # date ahead of UTC reads as verification_date_in_future on UTC runners.
+        "models_verified_at": "2026-12-14",
     },
     "anthropic": {
         "name": "Anthropic Claude",
@@ -356,8 +356,8 @@ PROVIDER_CONFIGS: Dict[str, Dict[str, Any]] = {
         "api_key_env": "ANTHROPIC_API_KEY",
         "base_url": "https://api.anthropic.com/v1",
         "free_tier": False,
-        # Re-verified 2026-09-23 (listing call: all six ids present).
-        "models_verified_at": "2026-09-23",
+        # Re-verified 2026-09-23 and 2026-12-14 (UTC, listing calls: all six ids present).
+        "models_verified_at": "2026-12-14",
     },
     "groq": {
         "name": "Groq",
@@ -389,6 +389,7 @@ PROVIDER_CONFIGS: Dict[str, Dict[str, Any]] = {
         # Re-verified 2026-11-04 (UTC, listing call on the verification
         # account): zai-glm-4.7 and gemma-4-31b are no longer in the live
         # listing, so they are retired here; gpt-oss-120b is present.
+        # Re-verified 2026-12-14 (UTC, listing call): gpt-oss-120b present.
         "models": [
             PROVIDER_DEFAULT_CEREBRAS_MODEL,
         ],
@@ -396,7 +397,7 @@ PROVIDER_CONFIGS: Dict[str, Dict[str, Any]] = {
         "base_url": "https://api.cerebras.ai/v1",
         "free_tier": True,
         "rate_limit": 60,  # free-tier limits vary by account; 20x GPU throughput
-        "models_verified_at": "2026-11-04",
+        "models_verified_at": "2026-12-14",
     },
     "mistral": {
         "name": "Mistral AI",
@@ -406,12 +407,13 @@ PROVIDER_CONFIGS: Dict[str, Dict[str, Any]] = {
         # Re-verified 2026-09-23 (listing call): mistral-large-latest is no longer in
         # the live listing (no large-class id remains), so it is retired here rather
         # than left to fail at the provider; the other three ids are present.
+        # Re-verified 2026-12-14 (UTC, listing call): all three ids present.
         "default_model": "mistral-medium-3.5",
         "models": ["mistral-medium-3.5", "mistral-medium-3", "mistral-small-latest"],
         "api_key_env": "MISTRAL_API_KEY",
         "base_url": "https://api.mistral.ai/v1",
         "free_tier": False,
-        "models_verified_at": "2026-09-23",
+        "models_verified_at": "2026-12-14",
     },
     "ollama": {
         "name": "Ollama (Local)",

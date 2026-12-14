@@ -19,6 +19,48 @@ Full version history also available at [verifimind.ysenseai.org/changelog](https
 
 ---
 
+## v0.5.72 - BYOK Catalogue Re-verification (candidate, not merged, not deployed)
+
+**CANDIDATE.** Nothing here is live. Production remains v0.5.71 on
+`verifimind-mcp-server-00528-8t6` until a reviewed merge and its own deploy
+receipt.
+
+**Why now.** Each BYOK provider's model list carries a verification date that
+counts as current for 90 days. OpenAI's date (2026-09-20) would lapse on
+2026-12-20, and the Gemini, Anthropic and Mistral dates (2026-09-23) on
+2026-12-23. From those days `/health` would report
+`byok_model_catalog.status: review_required`, and the unit test that reads the
+live contract would fail on any server pull request tested after them.
+
+**Re-verification on 2026-12-14 (UTC).** One model-listing call per provider on
+a real key: no inference and no token spend. Every catalogued id is listed.
+
+| Provider | Catalogued ids listed | Verification date |
+|---|---|---|
+| Gemini | 5 of 5 (default `gemini-3.5-flash-lite`) | 2026-09-23 → 2026-12-14 |
+| OpenAI | 5 of 5 (default `gpt-5.5`) | 2026-09-20 → 2026-12-14 |
+| Anthropic | 6 of 6 (default `claude-sonnet-4-6`) | 2026-09-23 → 2026-12-14 |
+| Mistral | 3 of 3 (default `mistral-medium-3.5`) | 2026-09-23 → 2026-12-14 |
+| Cerebras | 1 of 1 (default `gpt-oss-120b`) | 2026-11-04 → 2026-12-14 |
+| Groq | Not re-checked: the verification key was rejected | 2026-11-04, unchanged (current through 2027-02-02) |
+
+- No model id is added, removed or made default, and hosted free-tier routing
+  is unchanged. A listing call shows that an id exists; it does not re-test any
+  provider's request contract.
+- No dependency changes.
+- Server version 0.5.71 → 0.5.72; `server.json` Registry version 3.48.0 → 3.49.0.
+- The catalogue test's fixed dates move with the new verification dates: all
+  current on 2026-12-14, all six stale on 2027-06-01.
+
+**Evidence (local, Python 3.13, the pinned set installed as CI installs it):**
+unit 1,733 passed and 2 skipped (coverage 81.40%), registration 84 passed,
+integration 7 passed and 11 skipped: 1,824 passed, 0 failed. The public-docs
+contract (382 checks) and the security-CI contract pass. Before the change the
+catalogue check reads `review_required` from 2026-12-20; after it, every
+provider stays current until Groq's date lapses on 2027-02-03.
+
+---
+
 ## v0.5.71 - Dependency Currency (December 11, 2026)
 
 **DEPLOYED.** PR #419 merged at 2026-12-11 12:17 UTC (20:17 in Malaysia) as merge
