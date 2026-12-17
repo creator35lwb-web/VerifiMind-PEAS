@@ -79,8 +79,8 @@ def test_gemini_default_is_35_flash_lite():
 def test_gemini_menu_current():
     models = PROVIDER_CONFIGS["gemini"]["models"]
     assert "gemini-3.6-flash" in models
-    assert "gemini-3.5-flash" in models
-    assert "gemini-2.5-flash" in models       # retained for continuity
+    assert "gemini-3.5-flash" not in models   # Google answers with 3.6-flash (v0.5.72)
+    assert "gemini-2.5-flash" not in models   # Google answers with 3.5-flash-lite (v0.5.72)
     assert "gemini-2.0-flash" not in models   # the drift the audit caught
 
 

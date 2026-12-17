@@ -139,11 +139,22 @@ PROVIDER_DEFAULT_CEREBRAS_MODEL = "gpt-oss-120b"
 # after a provider retires an ID, which is exactly what happened to Cerebras.
 # `provider_catalog_currency_issues()` is projected into /health and guarded
 # by regression tests; after 90 days a deliberate re-verification is required.
+# A re-verification has two parts: every id is in the provider's live listing,
+# and the provider's own deprecation page does not show it as shut down,
+# redirected to another model, or due to shut down inside the 90-day window.
+# The listing alone is not enough: on 2026-12-17 it still showed five ids that
+# failed the second part.
 REMOTE_BYOK_PROVIDER_IDS = frozenset({
     "gemini", "openai", "anthropic", "groq", "cerebras", "mistral",
 })
 MODEL_CURRENCY_MAX_AGE_DAYS = 90
+# Ids that fail the second part, plus earlier ones absent from a live listing. The
+# catalogue check reports any that return. The catalogue is advisory: a BYOK caller
+# can still name any model, and the provider decides.
 RETIRED_MODEL_IDS_BY_PROVIDER = {
+    "gemini": frozenset({"gemini-2.5-flash", "gemini-3.5-flash"}),
+    "openai": frozenset({"gpt-4.1", "gpt-4.1-mini"}),
+    "mistral": frozenset({"mistral-medium-3"}),
     "groq": frozenset({
         "llama-3.3-70b-versatile",
         "llama-3.1-8b-instant",
@@ -317,32 +328,35 @@ PROVIDER_CONFIGS: Dict[str, Dict[str, Any]] = {
     "gemini": {
         "name": "Google Gemini",
         # v0.5.51: default -> gemini-3.5-flash-lite (GA, free-tier-verified; see
-        # constant note). gemini-3.6-flash added (GA frontier flash). 2.5-flash
-        # retained for continuity; 3.5-flash is a THINKING model — callers with
-        # tight output budgets should prefer the default. All live-verified 2026-07-22;
-        # re-verified 2026-09-23 and 2026-12-14 (UTC, listing calls: all five ids present).
+        # constant note). gemini-3.6-flash added (GA frontier flash). Live-verified
+        # 2026-07-22; re-verified 2026-09-23 and 2026-12-17 (UTC, listing calls).
+        # v0.5.72: gemini-2.5-flash and gemini-3.5-flash leave the list. Google still
+        # lists both but answers with gemini-3.5-flash-lite and gemini-3.6-flash, so
+        # offering them here would misname the model that replies.
         "default_model": PROVIDER_DEFAULT_GEMINI_MODEL,
-        "models": [PROVIDER_DEFAULT_GEMINI_MODEL, "gemini-3.6-flash", "gemini-3.5-flash", "gemini-2.5-flash", "gemini-3.1-pro-preview"],
+        "models": [PROVIDER_DEFAULT_GEMINI_MODEL, "gemini-3.6-flash", "gemini-3.1-pro-preview"],
         "api_key_env": "GEMINI_API_KEY",
         "base_url": "https://generativelanguage.googleapis.com/v1beta",
         "free_tier": True,
         "rate_limit": 15,  # requests per minute on free tier
-        "models_verified_at": "2026-12-14",
+        "models_verified_at": "2026-12-17",
     },
     "openai": {
         "name": "OpenAI",
         "default_model": PROVIDER_DEFAULT_OPENAI_MODEL,
-        "models": [PROVIDER_DEFAULT_OPENAI_MODEL, "gpt-5.4", "gpt-5.4-mini", "gpt-4.1", "gpt-4.1-mini"],
+        "models": [PROVIDER_DEFAULT_OPENAI_MODEL, "gpt-5.4", "gpt-5.4-mini"],
         "api_key_env": "OPENAI_API_KEY",
         "base_url": "https://api.openai.com/v1",
         "free_tier": False,
-        # Catalog presence re-verified live 2026-09-20 and again 2026-12-14 (UTC): all
-        # five ids are listed by GET /v1/models on a real key. This is a LISTING check -
-        # it re-establishes that the ids exist and none is retired. It does NOT
-        # re-exercise the gpt-5.x request contract noted in OpenAIProvider.generate,
-        # last verified 2026-06-22. The stamp is the UTC date of the check: a local
-        # date ahead of UTC reads as verification_date_in_future on UTC runners.
-        "models_verified_at": "2026-12-14",
+        # Catalog presence re-verified live 2026-09-20 and again 2026-12-17 (UTC): all
+        # three ids are listed by GET /v1/models on a real key, and OpenAI's deprecation
+        # page schedules none of them for shutdown. v0.5.72: gpt-4.1 and gpt-4.1-mini
+        # leave the list; OpenAI shuts both down on 2027-01-14 (notice 2026-10-14).
+        # These checks do NOT re-exercise the gpt-5.x request contract noted in
+        # OpenAIProvider.generate, last verified 2026-06-22. The stamp is the UTC date
+        # of the check: a local date ahead of UTC reads as verification_date_in_future
+        # on UTC runners.
+        "models_verified_at": "2026-12-17",
     },
     "anthropic": {
         "name": "Anthropic Claude",
@@ -356,8 +370,9 @@ PROVIDER_CONFIGS: Dict[str, Dict[str, Any]] = {
         "api_key_env": "ANTHROPIC_API_KEY",
         "base_url": "https://api.anthropic.com/v1",
         "free_tier": False,
-        # Re-verified 2026-09-23 and 2026-12-14 (UTC, listing calls: all six ids present).
-        "models_verified_at": "2026-12-14",
+        # Re-verified 2026-09-23 and 2026-12-17 (UTC, listing calls: all six ids present,
+        # and all six Active on Anthropic's deprecation page).
+        "models_verified_at": "2026-12-17",
     },
     "groq": {
         "name": "Groq",
@@ -389,7 +404,8 @@ PROVIDER_CONFIGS: Dict[str, Dict[str, Any]] = {
         # Re-verified 2026-11-04 (UTC, listing call on the verification
         # account): zai-glm-4.7 and gemma-4-31b are no longer in the live
         # listing, so they are retired here; gpt-oss-120b is present.
-        # Re-verified 2026-12-14 (UTC, listing call): gpt-oss-120b present.
+        # Re-verified 2026-12-17 (UTC, listing call): gpt-oss-120b present, and not on
+        # Cerebras's deprecation page.
         "models": [
             PROVIDER_DEFAULT_CEREBRAS_MODEL,
         ],
@@ -397,23 +413,28 @@ PROVIDER_CONFIGS: Dict[str, Dict[str, Any]] = {
         "base_url": "https://api.cerebras.ai/v1",
         "free_tier": True,
         "rate_limit": 60,  # free-tier limits vary by account; 20x GPU throughput
-        "models_verified_at": "2026-12-14",
+        "models_verified_at": "2026-12-17",
     },
     "mistral": {
         "name": "Mistral AI",
         # v0.5.53 model currency: mistral-medium-3.5 is the successor (live-verified
-        # 2026-07-22 on Alton's key, chat probe OK); medium-3 retained for continuity.
+        # 2026-07-22 on Alton's key, chat probe OK).
         # EU-sovereignty lane: Mistral = jurisdictional diversity for the Layer-2 thesis.
         # Re-verified 2026-09-23 (listing call): mistral-large-latest is no longer in
         # the live listing (no large-class id remains), so it is retired here rather
         # than left to fail at the provider; the other three ids are present.
-        # Re-verified 2026-12-14 (UTC, listing call): all three ids present.
+        # Re-verified 2026-12-17 (UTC, listing call): both ids below are present.
+        # v0.5.72: mistral-medium-3 leaves the list. Mistral retired that model on
+        # 2026-08-31, and its API now reports the name as an alias of medium 3.5.
+        # THE DEFAULT EXPIRES: Mistral's docs deprecate medium 3.5 from 2026-10-31 and
+        # retire it on 2027-04-30. Choose and live-test a new default before then. The
+        # replacement they name, Mistral Large 4, is not in this key's listing.
         "default_model": "mistral-medium-3.5",
-        "models": ["mistral-medium-3.5", "mistral-medium-3", "mistral-small-latest"],
+        "models": ["mistral-medium-3.5", "mistral-small-latest"],
         "api_key_env": "MISTRAL_API_KEY",
         "base_url": "https://api.mistral.ai/v1",
         "free_tier": False,
-        "models_verified_at": "2026-12-14",
+        "models_verified_at": "2026-12-17",
     },
     "ollama": {
         "name": "Ollama (Local)",
@@ -957,12 +978,12 @@ class GeminiProvider(LLMProvider):
     """
     Google Gemini provider implementation (google.genai SDK — v0.5.47 R-S51-G).
 
-    Supports Gemini 3.x (gemini-3.1-pro-preview, gemini-3.5-flash) and the 2.5 line.
+    Supports Gemini 3.x (for example gemini-3.6-flash and gemini-3.1-pro-preview).
     Uses prompt engineering for structured JSON output.
 
-    Default: gemini-3.5-flash-lite (v0.5.51 - GA, FREE tier, direct responder;
-    3.5-flash is a THINKING model, budget output accordingly). gemini-3.1-pro-preview
-    available as a BYOK/frontier option. Note: Gemini 1.5 models retired in 2026.
+    Default: gemini-3.5-flash-lite (v0.5.51 - GA, FREE tier, direct responder).
+    gemini-3.1-pro-preview available as a BYOK/frontier option. Note: Gemini 1.5
+    models retired in 2026.
     """
 
     def __init__(
