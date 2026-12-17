@@ -49,7 +49,10 @@ class TestProviderConfiguration:
         gemini_info = get_provider_info('gemini')
         assert gemini_info['name'] == 'Google Gemini'
         assert gemini_info['free_tier'] is True
-        assert 'gemini-2.5-flash' in gemini_info['models']
+        assert 'gemini-3.5-flash-lite' in gemini_info['models']
+        # Google answers requests for these two with other models (v0.5.72).
+        assert 'gemini-2.5-flash' not in gemini_info['models']
+        assert 'gemini-3.5-flash' not in gemini_info['models']
 
     def test_cerebras_provider_config(self):
         """Verify Cerebras provider is correctly configured."""
@@ -78,7 +81,9 @@ class TestProviderConfiguration:
         info = get_provider_info('openai')
         assert info['default_model'] == 'gpt-5.5'
         assert 'gpt-5.5' in info['models']
-        assert 'gpt-4.1' in info['models']
+        # OpenAI shuts both of these down on 2027-01-14 (v0.5.72).
+        assert 'gpt-4.1' not in info['models']
+        assert 'gpt-4.1-mini' not in info['models']
 
     def test_groq_deprecated_models_removed(self):
         """Verify deprecated Groq models removed (v0.5.49: llama-3.3/3.1 decommission Aug 16)."""

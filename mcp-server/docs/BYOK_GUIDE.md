@@ -150,18 +150,31 @@ The server runs on free-tier APIs by default — no key required:
 
 ## Model Freshness
 
-VerifiMind-PEAS tracks provider model deprecations monthly. If a provider
-retires a model, the BYOK Guide and `provider.py` will be updated within
-7 days of the deprecation announcement.
+We check each provider's live model list and its deprecation page at least every
+90 days. If a check gets older than that,
+[`/health`](https://verifimind.ysenseai.org/health) shows `review_required`.
+Last check: 17 December 2026.
 
-| Provider | Current Default | Stable Until |
-|----------|----------------|:------------:|
-| Groq | `openai/gpt-oss-120b` | No notice issued (predecessor `llama-3.3-70b-versatile` decommissions Aug 16, 2026 — migrated in v0.5.49) |
-| Gemini | `gemini-3.5-flash-lite` | No confirmed EOL (migrated in v0.5.51; `gemini-2.5-flash` retained on the menu) |
-| Anthropic | `claude-sonnet-4-6` | No confirmed EOL |
-| OpenAI | `gpt-5.5` | No confirmed EOL |
-| Cerebras | `llama-3.3-70b` | No notice issued (watch-item: Groq's llama-3.3 sunset may foreshadow Cerebras) |
-| Mistral | `mistral-medium-3.5` | No confirmed EOL (migrated in v0.5.53; `mistral-medium-3` retained on the menu) |
+| Provider | Default | What the provider says |
+|----------|---------|------------------------|
+| Groq | `openai/gpt-oss-120b` | [No retirement announced](https://console.groq.com/docs/deprecations). We last checked the live model list on 4 November 2026. |
+| Gemini | `gemini-3.5-flash-lite` | [No shutdown date announced](https://ai.google.dev/gemini-api/docs/deprecations) |
+| Anthropic | `claude-sonnet-4-6` | [Active, with no retirement before 17 February 2027](https://platform.claude.com/docs/en/about-claude/model-deprecations) |
+| OpenAI | `gpt-5.5` | [No shutdown announced](https://developers.openai.com/api/docs/deprecations) |
+| Cerebras | `gpt-oss-120b` | [No retirement announced](https://inference-docs.cerebras.ai/support/deprecation) |
+| Mistral | `mistral-medium-3.5` | [Deprecated; retires on 30 April 2027](https://docs.mistral.ai/getting-started/models/models_overview/). We will change this default before then. |
+
+To use a different model, name it after the provider, for example
+`llm_provider: "openai/gpt-5.4"`. The provider decides whether your key can use it.
+
+We no longer suggest these models:
+
+| Model | What happens if you ask for it |
+|-------|--------------------------------|
+| `gpt-4.1`, `gpt-4.1-mini` | OpenAI shuts them down on 14 January 2027 |
+| `gemini-2.5-flash` | Google answers with `gemini-3.5-flash-lite` |
+| `gemini-3.5-flash` | Google answers with `gemini-3.6-flash` |
+| `mistral-medium-3` | Mistral answers with `mistral-medium-3.5` |
 
 If you hit `model_not_found` errors, check our
 [changelog](https://verifimind.ysenseai.org/changelog) for the latest default models.

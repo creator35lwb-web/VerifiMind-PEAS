@@ -32,7 +32,7 @@ from verifimind_mcp.llm.provider import (
 
 def test_contract_version_matches_server_constant():
     from verifimind_mcp.server import SERVER_VERSION
-    assert get_public_contract()["version"] == SERVER_VERSION == "0.5.71"
+    assert get_public_contract()["version"] == SERVER_VERSION == "0.5.72"
 
 
 def test_contract_routing_covers_all_three_agents():
@@ -79,8 +79,8 @@ def test_gemini_default_is_35_flash_lite():
 def test_gemini_menu_current():
     models = PROVIDER_CONFIGS["gemini"]["models"]
     assert "gemini-3.6-flash" in models
-    assert "gemini-3.5-flash" in models
-    assert "gemini-2.5-flash" in models       # retained for continuity
+    assert "gemini-3.5-flash" not in models   # Google answers with 3.6-flash (v0.5.72)
+    assert "gemini-2.5-flash" not in models   # Google answers with 3.5-flash-lite (v0.5.72)
     assert "gemini-2.0-flash" not in models   # the drift the audit caught
 
 

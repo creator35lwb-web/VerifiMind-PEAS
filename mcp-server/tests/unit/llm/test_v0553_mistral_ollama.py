@@ -42,7 +42,7 @@ def test_mistral_default_is_medium_35():
 def test_mistral_menu_current():
     models = PROVIDER_CONFIGS["mistral"]["models"]
     assert "mistral-medium-3.5" in models
-    assert "mistral-medium-3" in models  # retained for continuity
+    assert "mistral-medium-3" not in models  # now only an alias of 3.5 (v0.5.72)
     assert models[0] == "mistral-medium-3.5"
 
 

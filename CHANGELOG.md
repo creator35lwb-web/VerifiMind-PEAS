@@ -19,6 +19,69 @@ Full version history also available at [verifimind.ysenseai.org/changelog](https
 
 ---
 
+## v0.5.72 - BYOK Catalogue Refresh (candidate, not merged, not deployed)
+
+**CANDIDATE.** Nothing here is live. Production remains v0.5.71 on
+`verifimind-mcp-server-00528-8t6` until a reviewed merge and its own deploy
+receipt.
+
+**Why now.** Each BYOK provider's model list carries a verification date that
+counts as current for 90 days. OpenAI's date (2026-09-20) would lapse on
+2026-12-20, and the Gemini, Anthropic and Mistral dates (2026-09-23) on
+2026-12-23. From those days `/health` would report
+`byok_model_catalog.status: review_required`, and the unit test that reads the
+live contract would fail on any server pull request tested after them.
+
+**Five model names leave the catalogue.** All five still appear in their
+provider's model listing, so the listing check this catalogue relied on did not
+catch them. The providers' own documentation, read on 2026-12-17, did.
+
+| Model | What the provider says |
+|---|---|
+| OpenAI `gpt-4.1`, `gpt-4.1-mini` | Shut down on 2027-01-14 (notice given 2026-10-14) |
+| Gemini `gemini-2.5-flash` | Requests are answered by `gemini-3.5-flash-lite` |
+| Gemini `gemini-3.5-flash` | Requests are answered by `gemini-3.6-flash` |
+| Mistral `mistral-medium-3` | The model retired on 2026-08-31; the API now lists the name as an alias of `mistral-medium-3.5` |
+
+The catalogue is advisory and is not shown on any live page: it feeds the
+`/health` currency status and the BYOK guide. A BYOK caller can still ask for any
+model with `provider/model`, and the provider decides. The hosted service uses
+none of the five.
+
+**Re-verification on 2026-12-17 (UTC).** Two checks per provider, with no
+inference and no token spend: one model-listing call on a real key, and the
+provider's deprecation page.
+
+| Provider | Names in the live list | Deprecation page | Verification date |
+|---|---|---|---|
+| Gemini | 3 of 3 (default `gemini-3.5-flash-lite`) | No shutdown date announced | 2026-09-23 → 2026-12-17 |
+| OpenAI | 3 of 3 (default `gpt-5.5`) | None scheduled for shutdown | 2026-09-20 → 2026-12-17 |
+| Anthropic | 6 of 6 (default `claude-sonnet-4-6`) | All Active | 2026-09-23 → 2026-12-17 |
+| Mistral | 2 of 2 (default `mistral-medium-3.5`) | Default deprecated, retires 2027-04-30 | 2026-09-23 → 2026-12-17 |
+| Cerebras | 1 of 1 (default `gpt-oss-120b`) | Not listed as deprecated | 2026-11-04 → 2026-12-17 |
+| Groq | Not re-checked: the verification key was rejected | Not listed as deprecated | 2026-11-04, unchanged (current through 2027-02-02) |
+
+- **Mistral's default needs a replacement before 2027-04-30.** It stays for now
+  because it works until then, and a new default needs its own live test.
+- **BYOK guide corrected.** The freshness table still named `llama-3.3-70b` for
+  Cerebras (noted in v0.5.68) and said no end date was confirmed for Mistral. The
+  guide also promised updates within 7 days of a provider's announcement. We did
+  not keep that promise, so it now states what the server enforces: a check at
+  least every 90 days.
+- No default model changes, no hosted routing change, and no dependency changes.
+- Server version 0.5.71 → 0.5.72; `server.json` Registry version 3.48.0 → 3.49.0.
+- Tests: the four that required the dropped names now require their absence, and
+  a new one proves the catalogue check fails if any of the five returns.
+
+**Evidence (local, Python 3.13, the pinned set installed as CI installs it):**
+unit 1,738 passed and 2 skipped (coverage 81.41%), registration 84 passed,
+integration 7 passed and 11 skipped: 1,829 passed, 0 failed. The public-docs
+contract (382 checks) and the security-CI contract pass. Before the change the
+catalogue check reads `review_required` from 2026-12-20; after it, every
+provider stays current until Groq's date lapses on 2027-02-03.
+
+---
+
 ## v0.5.71 - Dependency Currency (December 11, 2026)
 
 **DEPLOYED.** PR #419 merged at 2026-12-11 12:17 UTC (20:17 in Malaysia) as merge
