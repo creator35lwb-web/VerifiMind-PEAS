@@ -2165,9 +2165,13 @@ async def polar_webhook_handler(request):
 
 
 async def mcp_no_slash_redirect(request):
-    """GET|POST /mcp → 308 to /mcp/ — fixes #1 404 churn source (AY PIN 2026-04-21)."""
-    url = str(request.url).rstrip("/") + "/"
-    return RedirectResponse(url=url, status_code=308)
+    """GET|POST /mcp → 308 to /mcp/.
+
+    The target is a path, never an absolute address. Cloud Run ends TLS in front of the app,
+    so an address built from the request says http:// and sends HTTPS clients off HTTPS.
+    """
+    query = request.url.query
+    return RedirectResponse(url=f"/mcp/?{query}" if query else "/mcp/", status_code=308)
 
 
 async def mcp_head_handler(request):

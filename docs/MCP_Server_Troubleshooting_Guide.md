@@ -22,7 +22,7 @@
 3. [Common Errors & Solutions](#common-errors--solutions)
    - [202 Accepted (NOT an error)](#-202-accepted-not-an-error)
    - [307 Redirect on `/`](#-307-redirect-on-)
-   - [308 Permanent Redirect (most common SDK-client failure)](#-308-permanent-redirect-most-common-sdk-client-failure)
+   - [308 Permanent Redirect at `/mcp` (fixed in v0.5.73)](#-308-permanent-redirect-at-mcp-fixed-in-v0573)
    - [400 Bad Request / Parse Error](#-400-bad-request--parse-error)
    - [403 Forbidden / Tunnel Error / Blocklist](#-403-forbidden--tunnel-error--blocklist)
    - [404 Not Found](#-404-not-found)
@@ -46,7 +46,7 @@ Before configuring any client, verify the server is reachable from your network:
 # Test 1: Health check (should return JSON with "status": "healthy")
 curl https://verifimind.ysenseai.org/health
 
-# Test 2: MCP endpoint (MUST include trailing slash)
+# Test 2: MCP endpoint (with the trailing slash)
 curl -X POST https://verifimind.ysenseai.org/mcp/ \
   -H "Content-Type: application/json" \
   -H "Accept: application/json, text/event-stream" \
@@ -182,7 +182,7 @@ For any MCP client that supports direct HTTP configuration:
 ```
 
 **Critical requirements:**
-- URL **MUST** include trailing slash: `/mcp/` (not `/mcp`)
+- Use the URL with its trailing slash, `/mcp/`. From v0.5.73 `/mcp` also works, through one redirect.
 - Transport **MUST** be `streamable-http` (not `http-sse`, not `sse`)
 - POST requests must include headers:
   - `Content-Type: application/json`
@@ -264,50 +264,26 @@ location: https://verifimind.ysenseai.org/...
 
 ---
 
-### 🔁 308 Permanent Redirect (most common SDK-client failure)
+### 🔁 308 Permanent Redirect at `/mcp` (fixed in v0.5.73)
 
-**Symptoms:**
+**Symptoms before v0.5.73**, when connecting to `https://verifimind.ysenseai.org/mcp` without the final slash:
 ```
-HTTP/2 308 Permanent Redirect
-location: https://verifimind.ysenseai.org/mcp/
-```
-
-Or in `python-httpx`, `node`, `requests`, `axios`:
-```
-RemoteProtocolError: Server disconnected without sending a response
-ConnectionError after POST to /mcp
-Empty body / no JSON response
+HTTP/1.1 308 Permanent Redirect
+location: http://verifimind.ysenseai.org/mcp/
 ```
 
-**Root Cause**: This is the **#1 SDK-client failure mode**. POST request hit `/mcp` (no trailing slash). The server replies with `308 Permanent Redirect` to `/mcp/`. Per RFC 7538, programmatic HTTP clients **must NOT change the POST method** when following a 308 — but many SDKs either don't follow 308s on POST, or drop the body on redirect, causing silent failures.
-
-**Affected clients (observed in production logs):**
-- `python-httpx` (any version)
-- `node-fetch`, `axios` (depends on configuration)
-- Raw `requests` library (Python) with `allow_redirects=False`
-- Custom MCP clients that don't follow POST redirects
-
-**Solution**: Always configure your MCP client with the trailing slash:
+followed by one of these, depending on the client:
 ```
-✅ https://verifimind.ysenseai.org/mcp/
-❌ https://verifimind.ysenseai.org/mcp
+Redirect to http://verifimind.ysenseai.org/mcp/ not followed: it would downgrade this HTTPS endpoint to plain HTTP.
+HTTP 405 Method Not Allowed
 ```
 
-This is the **same fix as 307** but with permanent redirect semantics. The fastest test:
-```bash
-# This succeeds with 200
-curl -X POST https://verifimind.ysenseai.org/mcp/ \
-  -H "Content-Type: application/json" \
-  -H "Accept: application/json, text/event-stream" \
-  -d '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-03-26","capabilities":{},"clientInfo":{"name":"test","version":"1.0"}}}'
+**Root cause: our server, not your client.** The redirect pointed to `http://` instead of `https://`. The MCP Python SDK refuses that downgrade. Other clients followed it, were sent back to `https://` with a `302`, and lost their POST on the way. Earlier versions of this guide blamed the client libraries. That was wrong.
 
-# This returns 308 (and many SDKs fail here silently)
-curl -X POST https://verifimind.ysenseai.org/mcp \  # ← missing slash
-  -H "Content-Type: application/json" \
-  -d '{"jsonrpc":"2.0","id":1,"method":"initialize"}'
+**Now:** the redirect stays on `https://`, so any client that follows a `308` connects. The full address still works best, because it needs no redirect at all:
 ```
-
-> **Production data, May 17, 2026:** 14× 308 redirect hits in 24h, all from `python-httpx` or `node`. If you're building a custom MCP client, this is the bug your users will hit first.
+https://verifimind.ysenseai.org/mcp/
+```
 
 ---
 
