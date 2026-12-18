@@ -1,11 +1,15 @@
 # VerifiMind-PEAS Server Status
 
-**Last updated:** December 12, 2026
+**Last updated:** December 18, 2026
 
-**Evidence cutoff:** v0.5.71 deployment (revision `00528-8t6`) verified December 11,
-2026: the CTO's public checks from 12:22 UTC, then the binding check and smoke
-oracle at 23:32–23:42 UTC (07:32–07:42 on December 12 in Malaysia); Release v0.5.71
-and Registry 3.48.0 verified December 12, 2026 by 00:16 UTC. Earlier: v0.5.70
+**Evidence cutoff:** v0.5.72 deployment (revision `00529-csx`) verified December 17,
+2026: the CTO's binding check and smoke oracle (the oracle at 09:15–09:25 UTC,
+17:15–17:25 in Malaysia), then an independent binding re-check at about 18:15 UTC;
+Release v0.5.72 and Registry 3.49.0 verified December 18, 2026 by 01:08 UTC.
+Earlier: v0.5.71 deployment (revision `00528-8t6`) verified December 11, 2026: the
+CTO's public checks from 12:22 UTC, then the binding check and smoke oracle at
+23:32–23:42 UTC (07:32–07:42 on December 12 in Malaysia); Release v0.5.71 and
+Registry 3.48.0 verified December 12, 2026 by 00:16 UTC; v0.5.70
 deployment (revision `00527-6md`) verified December 4, 2026, 09:20–09:53 UTC
 (17:20–17:53 in Malaysia); Release v0.5.70 and Registry 3.47.0 verified by 10:10
 UTC; v0.5.69 deployment (revision `00526-krk`) verified
@@ -27,14 +31,14 @@ in the deployments table.
 
 | Surface | Verified state |
 |---|---|
-| Application | **v0.5.71** — dependency currency: Authlib 1.9.11, FastMCP 4.2.8 on MCP SDK 2.3.0, FastAPI 0.165.1 and pydantic 2.14.4, tested as one set in place of Dependabot PRs #414–#418. The MCP SDK's own HTTP client moves from `httpx` to `httpx2`; the server's direct `httpx` 0.28.1 pin is unchanged. Pinned set: Authlib 1.9.11 / joserfc 1.7.7 / pydantic 2.14.4 on FastMCP 4.2.8 / MCP SDK 2.3.0 / Starlette 1.8.0 / FastAPI 0.165.1 / uvicorn 0.54.0 / cryptography 50.0.2. No routing, provider, model, prompt, policy or authentication change: v0.5.70's provider data-use notice (see Policies) and v0.5.69's first-use changes (hosted CS `reasoning_effort: low`, plain retry guidance, the revision name in every tool response and in `/health`) are unchanged. Authlib advisory GHSA-2c3j-qwxw-7hg9 names 1.9.11 in both its affected range and its patched field; it concerns Authlib as an OAuth client, the CTO review identified no use of that flow on the inspected hosted path, and OAuth stays dark. Protocol era `2026-07-28` advertised and served |
-| Public merge | [`f6e60d8329cb1bab5f9d5e7331f3deee9463aea2`](https://github.com/creator35lwb-web/VerifiMind-PEAS/commit/f6e60d8329cb1bab5f9d5e7331f3deee9463aea2) (PR #419) |
-| Merged head | `cf0f6a07a8e056a37192615e9eb4e18badef98ef` (the CTO-reviewed head, cleared before the merge; the merge tree `be5c577d1b5f` equals the head's tree) |
-| Merge base | `7dc2ea735102b569d518b688a519c7c507719855` |
-| Cloud Build | `1724e66f-3a66-4df9-8d64-061c1d6d26b8` — **SUCCESS**, started 4 s after the merge, `COMMIT_SHA` bound to the merge; image `sha256:9a55a1bf6dea3c1d19030e84c2c7df0d4eaa8ca0cab4c11bb9f34d16ab5a0224`, the digest the serving revision runs |
-| Serving revision | **`verifimind-mcp-server-00528-8t6`** at 100% traffic, Ready (December 11, 2026, 12:19 UTC). Environment variables (names, values and secret references), resources, scale, concurrency, timeout, service account, ports and probes are identical to `00527-6md`; only the image differs. `/health` reports version 0.5.71 and this revision name |
-| Previous revision | `verifimind-mcp-server-00527-6md` — v0.5.70 (image `sha256:f206b1f55bb2f0a0d6e6b19b21d72391e9afa8e408dfe06ba399f71f09c3bbf6`), retained as the rollback target for v0.5.71; `verifimind-mcp-server-00526-krk` — v0.5.69 (image `sha256:a1f6f1dd0155fe37c6d448dc09aad4a8e540e45b87c87e25259b87999e307851`), retained; `verifimind-mcp-server-00525-6sr` — v0.5.68 with PR #406 (image `sha256:cdfc58c14a07f1626265c1ecf27744a92a71a30b876bcca0fc92355b2bedc316`), retained; `verifimind-mcp-server-00524-wvn` — configuration-only notice refresh on the v0.5.68 release image, retained; `verifimind-mcp-server-00523-pwq` — the v0.5.68 release revision, retained; `verifimind-mcp-server-00522-hnp` — v0.5.67 with #396 (image `sha256:1e5c9ce7ab80cac4e9d3e0dcb2df1f58a03f586525c574b9f4e8ccf64d99d63b`), retained |
-| MCP Registry package | **3.48.0** — published by the [v0.5.71 GitHub Release](https://github.com/creator35lwb-web/VerifiMind-PEAS/releases/tag/v0.5.71) on December 12, 2026 at 00:01 UTC (08:01 in Malaysia) through the registry workflow (run 48902638595); the tag resolves to the deployed merge `f6e60d83` itself; API-verified live and marked latest, and its record matches the tagged `server.json` in name, title, description, version, repository and remotes. The previous package, 3.47.0, was published by the [v0.5.70 GitHub Release](https://github.com/creator35lwb-web/VerifiMind-PEAS/releases/tag/v0.5.70) and is no longer marked latest; 3.46.0 was published by the [v0.5.69 GitHub Release](https://github.com/creator35lwb-web/VerifiMind-PEAS/releases/tag/v0.5.69); 3.45.0 was published by the [v0.5.68 GitHub Release](https://github.com/creator35lwb-web/VerifiMind-PEAS/releases/tag/v0.5.68), which also covers v0.5.67, whose 3.44.0 manifest was never published |
+| Application | **v0.5.72** — BYOK catalogue refresh: five model names that their providers are retiring or redirecting leave the advisory BYOK model list (OpenAI `gpt-4.1` and `gpt-4.1-mini`, Gemini `gemini-2.5-flash` and `gemini-3.5-flash`, Mistral `mistral-medium-3`), and Gemini, OpenAI, Anthropic, Mistral and Cerebras were re-verified on December 17, 2026 against both the provider's model listing and its deprecation notices. The BYOK guide's model-freshness table now names `gpt-oss-120b` for Cerebras. The hosted service uses none of the five names. No hosted routing, default-model, prompt, policy, dependency or authentication change: the pinned set is v0.5.71's (Authlib 1.9.11 / joserfc 1.7.7 / pydantic 2.14.4 on FastMCP 4.2.8 / MCP SDK 2.3.0 / Starlette 1.8.0 / FastAPI 0.165.1 / uvicorn 0.54.0 / cryptography 50.0.2), and v0.5.70's provider data-use notice (see Policies) and v0.5.69's first-use changes (hosted CS `reasoning_effort: low`, plain retry guidance, the revision name in every tool response and in `/health`) are unchanged. Authlib advisory GHSA-2c3j-qwxw-7hg9 names 1.9.11 in both its affected range and its patched field; it concerns Authlib as an OAuth client, the v0.5.71 CTO review identified no use of that flow on the inspected hosted path, and OAuth stays dark. Protocol era `2026-07-28` advertised and served |
+| Public merge | [`84e9d6d39488bc37441bc336be8fc956499b0cf7`](https://github.com/creator35lwb-web/VerifiMind-PEAS/commit/84e9d6d39488bc37441bc336be8fc956499b0cf7) (PR #421) |
+| Merged head | `4d8b2ea2aaf52e4ced97e46b5eb0407b1609ed4b` (the CTO-reviewed head, cleared before the merge; the merge tree `a70e5152aabf` equals the head's tree) |
+| Merge base | `4bc4ab263fd4cbd06c77d2769aa198fd81d8d21a` |
+| Cloud Build | `21a0772d-8623-4fad-adea-25437d092573` — **SUCCESS**, started 4 s after the merge, `COMMIT_SHA` bound to the merge; image `sha256:980c0b7bf41d3a174c437217098dd28932eb8e04c785403019d793af65cb9d3d`, the digest the serving revision runs |
+| Serving revision | **`verifimind-mcp-server-00529-csx`** at 100% traffic, Ready (December 17, 2026, 09:09 UTC). Environment variables (names, values and secret references), resources, scale, concurrency, timeout, service account, ports and probes are identical to `00528-8t6`; only the image differs. `/health` reports version 0.5.72 and this revision name |
+| Previous revision | `verifimind-mcp-server-00528-8t6` — v0.5.71 (image `sha256:9a55a1bf6dea3c1d19030e84c2c7df0d4eaa8ca0cab4c11bb9f34d16ab5a0224`), retained as the rollback target for v0.5.72; `verifimind-mcp-server-00527-6md` — v0.5.70 (image `sha256:f206b1f55bb2f0a0d6e6b19b21d72391e9afa8e408dfe06ba399f71f09c3bbf6`), retained; `verifimind-mcp-server-00526-krk` — v0.5.69 (image `sha256:a1f6f1dd0155fe37c6d448dc09aad4a8e540e45b87c87e25259b87999e307851`), retained; `verifimind-mcp-server-00525-6sr` — v0.5.68 with PR #406 (image `sha256:cdfc58c14a07f1626265c1ecf27744a92a71a30b876bcca0fc92355b2bedc316`), retained; `verifimind-mcp-server-00524-wvn` — configuration-only notice refresh on the v0.5.68 release image, retained; `verifimind-mcp-server-00523-pwq` — the v0.5.68 release revision, retained; `verifimind-mcp-server-00522-hnp` — v0.5.67 with #396 (image `sha256:1e5c9ce7ab80cac4e9d3e0dcb2df1f58a03f586525c574b9f4e8ccf64d99d63b`), retained |
+| MCP Registry package | **3.49.0** — published by the [v0.5.72 GitHub Release](https://github.com/creator35lwb-web/VerifiMind-PEAS/releases/tag/v0.5.72) on December 18, 2026 at 01:06 UTC (09:06 in Malaysia) through the registry workflow (run 50198286857); the tag resolves to the deployed merge `84e9d6d3` itself; API-verified live and marked latest, and its record matches the tagged `server.json` in name, title, description, version, repository and remotes. The previous package, 3.48.0, was published by the [v0.5.71 GitHub Release](https://github.com/creator35lwb-web/VerifiMind-PEAS/releases/tag/v0.5.71) and is no longer marked latest; 3.47.0 was published by the [v0.5.70 GitHub Release](https://github.com/creator35lwb-web/VerifiMind-PEAS/releases/tag/v0.5.70); 3.46.0 was published by the [v0.5.69 GitHub Release](https://github.com/creator35lwb-web/VerifiMind-PEAS/releases/tag/v0.5.69); 3.45.0 was published by the [v0.5.68 GitHub Release](https://github.com/creator35lwb-web/VerifiMind-PEAS/releases/tag/v0.5.68), which also covers v0.5.67, whose 3.44.0 manifest was never published |
 | Tool inventory | **13 defined / 8 active / 5 temporarily unavailable** |
 | MCP transport | Streamable HTTP, **stateless** (no session header); protocol `2026-07-28` advertised and served sessionless; the handshake eras up to `2025-11-25` remain supported on the same mount |
 | Firestore | Connected during verified post-deploy health checks |
@@ -42,13 +46,51 @@ in the deployments table.
 | Hosted X | Gemini `gemini-3.5-flash-lite` |
 | Hosted Z | Groq `openai/gpt-oss-120b` |
 | Hosted CS | Groq `openai/gpt-oss-120b`, `reasoning_effort: low` (since v0.5.69) |
-| BYOK model catalogue | `current` on `/health`. Cerebras and Groq re-verified November 4, 2026; the next 90-day windows lapse December 20 (OpenAI) and December 23 (Gemini, Anthropic, Mistral) |
+| BYOK model catalogue | `current` on `/health`. Gemini, OpenAI, Anthropic, Mistral and Cerebras re-verified December 17, 2026; Groq stays at November 4, 2026, because the evaluation key was rejected, so Groq's 90-day window is the first to lapse, on February 3, 2027, unless it is re-verified before then. Mistral's default, `mistral-medium-3.5`, retires on April 30, 2027 and needs a tested replacement before then |
 | Account service | Registration and UUID-linked account features are **temporarily unavailable during security maintenance** (since September 17, 2026) |
 | Ambient MCP notice | Delivered as `_system_notice` on every tool response since `verifimind-mcp-server-00524-wvn`: *"VerifiMind is live (MCP 2026-07-28): 8 active tools, 5 temporarily unavailable, all free. Registration for the four execution tools starts on a date announced at https://verifimind.ysenseai.org/terms at least 14 days in advance, not before. Account features remain in maintenance."* The text names no version, since every response also carries `_server_version`, so later deployments, which carry the configuration forward, cannot leave an old version in it. Its tool counts and protocol era are current; a change to either needs another refresh. The previous value still announced v0.5.66 |
 | OAuth 2.1 authorization server | Deployed **dark**: credential issuance off, MCP enforcement off. The two discovery documents are served; the OAuth endpoints answer `503` |
 | Policies | Terms v2.7 / Privacy v2.8, published and effective December 4, 2026. Section 7 of the Privacy Policy describes the hosted providers' data use and states that BYOK applies stage by stage (see Application). The registration requirement for the four execution tools takes effect on a date announced on the policy pages at least 14 days in advance, and not before (no date has been announced) |
 
 ## Release verification
+
+### v0.5.72 (December 17–18, 2026)
+
+- [Public PR #421](https://github.com/creator35lwb-web/VerifiMind-PEAS/pull/421) was merged by the
+  maintainer on 2026-12-17 at 09:07:29 UTC (17:07 in Malaysia). The merge tree
+  `a70e5152aabf` is identical to the reviewed head's tree.
+- Review: the CTO accepted the revised catalogue at head `4d8b2ea2` before the
+  merge. An earlier refresh had renewed the dates from model listings alone; the
+  providers' lifecycle notices showed five listed names retiring or redirected,
+  and the revision drops them. Nine of nine hosted checks passed on the head, and
+  eight of eight on the merge.
+- Build: Cloud Build `21a0772d-8623-4fad-adea-25437d092573` started 4 s after the
+  merge from the exact merge source (`COMMIT_SHA` bound) and succeeded at
+  09:10:02 UTC; image
+  `sha256:980c0b7bf41d3a174c437217098dd28932eb8e04c785403019d793af65cb9d3d`.
+  The serving revision `00529-csx` runs that digest at 100% traffic.
+- Configuration: `00529-csx` carries the same 11 environment-variable names and
+  values, secret references, resources, scale, concurrency, timeout, service
+  account, ports and probes as `00528-8t6`, compared without printing values; the
+  same comparison, run on `00524-wvn` and `00523-pwq`, detects their different
+  image and environment. An independent re-run at about 18:15 UTC gave identical
+  output.
+- Public checks: `/oauth/authorize` answers `503` while authentication is dark.
+  `/health` reports 0.5.72, this revision and the BYOK model catalogue `current`
+  with no issues (re-read December 18, 2026).
+- Versioned smoke oracle, keyless legs (09:15–09:25 UTC): **45 pass / 0 stop /
+  0 instrument** against production. The v0.5.70 oracle was reused unchanged,
+  because this release changes no contract it checks. The known-positive ran
+  first: told to expect 0.5.71, it stopped on exactly its four version checks.
+- Trinity: no post-deploy Trinity run was made for v0.5.72, because the release
+  changes only the BYOK model catalogue; the four v0.5.69 runs below remain the
+  most recent post-deploy observations.
+- Release and Registry: the maintainer published [GitHub Release v0.5.72](https://github.com/creator35lwb-web/VerifiMind-PEAS/releases/tag/v0.5.72)
+  on December 18, 2026 at 01:06:25 UTC. Its tag resolves to the deployed merge
+  `84e9d6d3` itself, and the release event caused no build. The registry
+  workflow (run 50198286857) ran from that commit and succeeded; Registry
+  3.49.0 is active and marked latest (published 01:06:40 UTC), and 3.48.0 is no
+  longer marked latest.
 
 ### v0.5.71 (December 11–12, 2026)
 
@@ -308,14 +350,15 @@ v0.5.67; the v0.5.68 Release covers both versions.
 | 2026-12-01 | `00526-krk` | [PR #409](https://github.com/creator35lwb-web/VerifiMind-PEAS/pull/409) → `bc700a58` | **v0.5.69** — first-use readiness: hosted CS reasoning effort low, plain retry guidance, revision identity, honest tool descriptions, Z prompt corrections; dependencies unchanged; Cloud Build `05790e2d-8923-43ca-b3d0-c4efe44952ab`; configuration identical to `00525-6sr`; oracle 38/0/0 (keyless legs); four Trinity runs, three full and one partial (Z rate-limited) |
 | 2026-12-04 | `00527-6md` | [PR #412](https://github.com/creator35lwb-web/VerifiMind-PEAS/pull/412) → `def3db58` | **v0.5.70** — provider data-use notice: Privacy Policy v2.8 and Terms v2.7 (Section 7 and its Malay mirror describe the hosted providers' data use; BYOK applies stage by stage); policy text only; dependencies unchanged; Cloud Build `e5ba5302-2f9d-4dc8-97c5-b964daf19935`; configuration identical to `00526-krk`; served policy pages byte-identical to the merged tree; oracle 45/0/0 (keyless legs); no Trinity run |
 | 2026-12-11 | `00528-8t6` | [PR #419](https://github.com/creator35lwb-web/VerifiMind-PEAS/pull/419) → `f6e60d83` | **v0.5.71** — dependency currency: Authlib `1.9.4 → 1.9.11`, fastmcp `4.1.2 → 4.2.8` with MCP SDK `2.2.0 → 2.3.0`, fastapi `0.143.3 → 0.165.1` and pydantic `2.14.2 → 2.14.4` as one tested set (both manifests), replacing Dependabot PRs #414–#418; Cloud Build `1724e66f-3a66-4df9-8d64-061c1d6d26b8`; configuration identical to `00527-6md`; oracle 45/0/0 (keyless legs); no Trinity run |
+| 2026-12-17 | `00529-csx` | [PR #421](https://github.com/creator35lwb-web/VerifiMind-PEAS/pull/421) → `84e9d6d3` | **v0.5.72** — BYOK catalogue refresh: five retiring or redirected model names leave the advisory BYOK model list; Gemini, OpenAI, Anthropic, Mistral and Cerebras re-verified; no routing, default-model or dependency change; Cloud Build `21a0772d-8623-4fad-adea-25437d092573`; configuration identical to `00528-8t6`; oracle 45/0/0 (keyless legs); no Trinity run |
 
 Each build ran from the exact `main` commit shown; `00504-c8d` was a
 configuration-only revision on the existing image. The application version
-stayed at 0.5.62 until `00508-dj8`, was 0.5.63 from `00508-dj8` through `00512-hgk`, was 0.5.64 from `00513-klm` through `00514-dnc`, was 0.5.65 from `00515-q9f` through `00516-48g`, was 0.5.66 from `00517-l2d` through `00518-pkp` (a configuration-only revision on the same image), was 0.5.67 from `00519-4c2` through `00522-hnp`, was 0.5.68 from `00523-pwq` through `00525-6sr` (`00524-wvn` is a configuration-only revision on the same image; `00525-6sr` carries PR #406 under the same version), was 0.5.69 on `00526-krk`, was 0.5.70 on `00527-6md`, and is 0.5.71 from `00528-8t6` on. PR #348
+stayed at 0.5.62 until `00508-dj8`, was 0.5.63 from `00508-dj8` through `00512-hgk`, was 0.5.64 from `00513-klm` through `00514-dnc`, was 0.5.65 from `00515-q9f` through `00516-48g`, was 0.5.66 from `00517-l2d` through `00518-pkp` (a configuration-only revision on the same image), was 0.5.67 from `00519-4c2` through `00522-hnp`, was 0.5.68 from `00523-pwq` through `00525-6sr` (`00524-wvn` is a configuration-only revision on the same image; `00525-6sr` carries PR #406 under the same version), was 0.5.69 on `00526-krk`, was 0.5.70 on `00527-6md`, was 0.5.71 on `00528-8t6`, and is 0.5.72 from `00529-csx` on. PR #348
 (`codeql-action` pins, `.github/` only) merged the same day and correctly
 caused no build. Since v0.5.66 the docs-only merges #383, #384, #394, #395, #397, #400, #405, #407,
-#408, #410, #411 and #413, the GitHub Actions updates #376 and #392 and the v0.5.68,
-v0.5.69, v0.5.70 and v0.5.71 Release tags also caused no build.
+#408, #410, #411, #413 and #420, the GitHub Actions updates #376 and #392 and the v0.5.68,
+v0.5.69, v0.5.70, v0.5.71 and v0.5.72 Release tags also caused no build.
 
 ## Availability
 
@@ -386,8 +429,9 @@ they happen.
   reservation: in four post-deploy runs CS finished every time with 1,250–1,839
   tokens to spare. It does not separate the Z and CS budgets, and on the largest
   of those four inputs Z was rate-limited while other callers were active. Four
-  runs are not a reliability figure. v0.5.70 changes policy text only and
-  v0.5.71 pinned dependencies only; both leave this limitation as it was. BYOK callers can avoid the
+  runs are not a reliability figure. v0.5.70 changed policy text only,
+  v0.5.71 pinned dependencies only and v0.5.72 the BYOK model list only; none of
+  them changes this limitation. BYOK callers can avoid the
   shared budget by routing the two stages to different providers
   (`z_provider` / `cs_provider`).
 - The OAuth 2.1 surfaces have not been through an isolated staging run, and in
@@ -403,10 +447,6 @@ they happen.
   as the final one, and a received but empty or inconsistent provider
   response can be reported as no response, or with an inconsistent reasoning
   share. The envelope is designed as observability only.
-- The model-freshness table in `mcp-server/docs/BYOK_GUIDE.md` still names
-  `llama-3.3-70b` as the Cerebras default; the guide's provider table and the
-  code use `gpt-oss-120b`. The row is corrected with the next runtime change,
-  because any change under `mcp-server/` deploys.
 - Runtime cross-provider failover remains disabled. The hosted routing shown
   above is construction-time routing, not request-time failover.
 - No "vulnerability clean" claim is made for this release. The dependency audit
