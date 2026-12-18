@@ -32,7 +32,7 @@ jobs:
           if [ -n "${{ github.event.inputs.custom_url }}" ]; then
             echo "MCP_URL=${{ github.event.inputs.custom_url }}" >> $GITHUB_OUTPUT
           else
-            echo "MCP_URL=https://verifimind.ysenseai.org/mcp" >> $GITHUB_OUTPUT
+            echo "MCP_URL=https://verifimind.ysenseai.org/mcp/" >> $GITHUB_OUTPUT
           fi
 
       - name: Generate Claude Code Config

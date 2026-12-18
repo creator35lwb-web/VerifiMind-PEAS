@@ -130,7 +130,7 @@ mcp_server = create_http_server()
 mcp_app = mcp_server.http_app(path='/', transport='streamable-http', stateless_http=True)
 
 # Server version
-SERVER_VERSION = "0.5.72"
+SERVER_VERSION = "0.5.73"
 
 # MCP protocol version the server speaks (v0.5.49, AY/AZ ask from the MCP RC
 # assessment) — surfaced in /health so clients can check compatibility pre-connect.
@@ -229,7 +229,7 @@ async def health_handler(request):
         "uptime_seconds": uptime_seconds,
         "server_started": _SERVER_START_ISO,
         "endpoints": {
-            "mcp": "/mcp",
+            "mcp": MCP_ENDPOINT_PATH,
             "config": MCP_CONFIG_PATH,
             "health": HEALTH_PATH,
             "setup": SETUP_PATH,
@@ -907,7 +907,7 @@ _FAVICON_B64 = (
 )
 FAVICON_BYTES = _b64.b64decode(_FAVICON_B64)
 
-HELP_URL = "https://github.com/creator35lwb-web/VerifiMind-PEAS#-common-mistakes-read-this-first"
+HELP_URL = "https://github.com/creator35lwb-web/VerifiMind-PEAS#connection-and-tool-troubleshooting"
 
 
 async def robots_handler(request):
@@ -2165,9 +2165,14 @@ async def polar_webhook_handler(request):
 
 
 async def mcp_no_slash_redirect(request):
-    """GET|POST /mcp → 308 to /mcp/ — fixes #1 404 churn source (AY PIN 2026-04-21)."""
-    url = str(request.url).rstrip("/") + "/"
-    return RedirectResponse(url=url, status_code=308)
+    """GET|POST|HEAD /mcp → 308 to /mcp/.
+
+    The target is a path, never an absolute address. Cloud Run ends TLS in front of the app,
+    so an address built from the request says http:// and sends HTTPS clients off HTTPS.
+    """
+    query = request.url.query
+    target = f"{MCP_ENDPOINT_PATH}?{query}" if query else MCP_ENDPOINT_PATH
+    return RedirectResponse(url=target, status_code=308)
 
 
 async def mcp_head_handler(request):

@@ -23,7 +23,7 @@ echo -e "${NC}"
 MCP_CONFIG='{
   "mcpServers": {
     "verifimind-genesis": {
-      "url": "https://verifimind.ysenseai.org/mcp",
+      "url": "https://verifimind.ysenseai.org/mcp/",
       "transport": "http-sse"
     }
   }
@@ -126,7 +126,7 @@ show_manual_instructions() {
     echo '{
   "mcp.servers": {
     "verifimind-genesis": {
-      "url": "https://verifimind.ysenseai.org/mcp",
+      "url": "https://verifimind.ysenseai.org/mcp/",
       "transport": "http-sse"
     }
   }

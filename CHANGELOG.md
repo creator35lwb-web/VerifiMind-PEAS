@@ -19,6 +19,44 @@ Full version history also available at [verifimind.ysenseai.org/changelog](https
 
 ---
 
+## v0.5.73 - HTTPS Redirect Fix (candidate, not merged, not deployed)
+
+**CANDIDATE.** Nothing here is live. Production remains v0.5.72 on
+`verifimind-mcp-server-00529-csx` until a reviewed merge and its own deploy
+receipt.
+
+**Connecting to the server.** Use `https://verifimind.ysenseai.org/mcp/` with
+the final slash for a direct connection. Starting with v0.5.19 on April 21,
+2026, our server redirected requests for `/mcp` to an HTTP address because
+it used the internal scheme behind the HTTPS proxy. In our tests the MCP
+Python SDK refused the downgrade. Node followed the redirect, received a
+`302` back to HTTPS and retried with `GET`, which returned `405`.
+
+**Security impact.** Clients that followed the old redirect could resend
+request headers and body over unencrypted HTTP. In the 30 days of logs
+reviewed (November 17 to December 17, 2026), we found no tool invocation
+within five seconds after a plain HTTP POST to the MCP endpoint. A request
+can fail before a tool runs, so the logs cannot rule out exposure of request
+contents. Earlier logs were unavailable.
+
+**Proposed fix.** The `308` redirect uses the relative path `/mcp/` and keeps
+the query string. Clients following it from HTTPS stay on HTTPS and keep
+the POST method and body. Clients that do not follow redirects still need
+the final slash.
+
+- The health response, configuration generator, setup script and Registry
+  workflow summary advertise the direct address.
+- Authentication, provider routing, models, prompts, rate limits and
+  dependencies are unchanged.
+- The candidate uses server version 0.5.73 and Registry manifest 3.50.0.
+
+**Verification.** The original proxy tests reproduced the issue on v0.5.72.
+With the fix, the MCP Python SDK 2.3.0 listed 13 tools and Node completed
+initialization against a local TLS proxy. Regression tests cover the direct
+endpoint, redirect target, POST body and query parameters.
+
+---
+
 ## v0.5.72 - BYOK Catalogue Refresh (December 17, 2026)
 
 **DEPLOYED.** PR #421 merged at 2026-12-17 09:07 UTC (17:07 in Malaysia) as merge

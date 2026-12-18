@@ -164,6 +164,17 @@ def wiki_link_failure(page: str, raw_target: str) -> str | None:
     return None
 
 
+# Clients that disable redirects need the canonical address in every setup example.
+MCP_URL = "https://verifimind.ysenseai.org/mcp/"
+for source in (
+    "server.json",
+    ".github/workflows/generate-mcp-config.yml",
+    ".github/workflows/publish-mcp-registry.yml",
+    "scripts/setup-mcp.sh",
+):
+    require(source, MCP_URL, "direct MCP endpoint")
+    forbid(source, r"https?://verifimind\.ysenseai\.org/mcp(?=[\s\"']|$)", "MCP URL missing final slash")
+
 # Concise public front door and release-bound truth.
 require(README_PATH, "version-v0.5.72", "v0.5.72 badge")
 require(README_PATH, "84e9d6d39488bc37441bc336be8fc956499b0cf7", "exact v0.5.72 merge")
