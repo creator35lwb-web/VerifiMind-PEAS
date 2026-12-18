@@ -19,11 +19,19 @@ Full version history also available at [verifimind.ysenseai.org/changelog](https
 
 ---
 
-## v0.5.73 - HTTPS Redirect Fix (candidate, not merged, not deployed)
+## v0.5.73 - HTTPS Redirect Fix (December 18, 2026)
 
-**CANDIDATE.** Nothing here is live. Production remains v0.5.72 on
-`verifimind-mcp-server-00529-csx` until a reviewed merge and its own deploy
-receipt.
+**DEPLOYED.** PR #429 merged at 2026-12-18 01:40 UTC (09:40 in Malaysia) as merge
+commit `eb2a583f900591a104929a17937c85ff37c492b9`. Its tree equals the
+CTO-reviewed head `0a5c2a79`. Cloud Build `92e71a95-36d1-42be-b2bb-1a0222cd82e1`
+(`COMMIT_SHA` bound to the merge) → image
+`sha256:9e962394de7b9843f6a2d0d92edbce622e7d4c0b68fd7d470638efb4c8a4a489` →
+revision `verifimind-mcp-server-00530-hl8` at 100% traffic. Configuration is
+identical to `verifimind-mcp-server-00529-csx`, the rollback target; only the
+image differs. The maintainer published
+[GitHub Release v0.5.73](https://github.com/creator35lwb-web/VerifiMind-PEAS/releases/tag/v0.5.73) on
+December 18, 2026 at 02:18 UTC, tagged on the deployed merge itself; its registry
+workflow published Registry 3.50.0.
 
 **Connecting to the server.** Use `https://verifimind.ysenseai.org/mcp/` with
 the final slash for a direct connection. Starting with v0.5.19 on April 21,
@@ -39,7 +47,7 @@ within five seconds after a plain HTTP POST to the MCP endpoint. A request
 can fail before a tool runs, so the logs cannot rule out exposure of request
 contents. Earlier logs were unavailable.
 
-**Proposed fix.** The `308` redirect uses the relative path `/mcp/` and keeps
+**The fix.** The `308` redirect uses the relative path `/mcp/` and keeps
 the query string. Clients following it from HTTPS stay on HTTPS and keep
 the POST method and body. Clients that do not follow redirects still need
 the final slash.
@@ -48,12 +56,34 @@ the final slash.
   workflow summary advertise the direct address.
 - Authentication, provider routing, models, prompts, rate limits and
   dependencies are unchanged.
-- The candidate uses server version 0.5.73 and Registry manifest 3.50.0.
+- Server version 0.5.73; Registry manifest 3.50.0.
 
-**Verification.** The original proxy tests reproduced the issue on v0.5.72.
+**Verification before the merge.** The original proxy tests reproduced the issue on v0.5.72.
 With the fix, the MCP Python SDK 2.3.0 listed 13 tools and Node completed
 initialization against a local TLS proxy. Regression tests cover the direct
-endpoint, redirect target, POST body and query parameters.
+endpoint, redirect target, POST body and query parameters. Hosted checks: nine
+of nine on the reviewed head, eight of eight on the merge.
+
+**Post-deploy** (production, revision `00530-hl8`, December 18, 2026):
+- `/health` reports 0.5.73 and this revision, names `/mcp/` as the MCP
+  endpoint, and keeps the BYOK model catalogue `current` with no issues. The
+  sign-in routes answer `503`, as they should while authentication is dark.
+- Binding: the build ran from the exact merge, the serving revision runs the
+  build's image digest, and its configuration matches `00529-csx` without
+  printing any value. The CTO and a second reviewer ran the comparison
+  separately and got the same result.
+- The address without the final slash: `POST`, `GET` and `HEAD` on `/mcp`
+  answer `308` with `Location: /mcp/`, and a query string is kept. The MCP
+  Python SDK 2.3.0 listed 13 tools there, where on v0.5.72 it refused the
+  redirect, and Node's `fetch` received HTTP 200 where it had received `405`.
+- Versioned smoke oracle, keyless legs: 45 pass / 0 stop / 0 instrument, after a
+  known-positive that, told to expect 0.5.72, stopped on all four of its version
+  checks. That control also met our own rate limit, because two team members
+  ran checks at once from one address.
+- Trinity: no post-deploy Trinity run was made for v0.5.73, because the release
+  changes only the `/mcp` redirect and the advertised address, with no hosted
+  routing, provider, model or prompt change. The four v0.5.69 runs remain the
+  most recent post-deploy observations.
 
 ---
 
