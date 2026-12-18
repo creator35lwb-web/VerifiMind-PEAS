@@ -22,10 +22,10 @@ These were checked against the live service on the review date. Treat them as a 
 
 | Field | Value at review |
 |---|---|
-| Production version | **0.5.72** ("BYOK Catalogue Refresh", deployed 17 December 2026 UTC from [PR #421](https://github.com/creator35lwb-web/VerifiMind-PEAS/pull/421)); [Release v0.5.72](https://github.com/creator35lwb-web/VerifiMind-PEAS/releases/tag/v0.5.72). The advisory BYOK model list drops five model names that their providers are retiring or redirecting, and five providers were re-verified on 17 December 2026. No hosted routing, default-model, policy or dependency change. Privacy Policy v2.8 and Terms v2.7 are unchanged: they state how the hosted providers use what you send, and that BYOK applies stage by stage. `/health` also reports the serving revision name |
+| Production version | **0.5.73** ("HTTPS Redirect Fix", deployed 18 December 2026 UTC from [PR #429](https://github.com/creator35lwb-web/VerifiMind-PEAS/pull/429)); [Release v0.5.73](https://github.com/creator35lwb-web/VerifiMind-PEAS/releases/tag/v0.5.73). A client set to the address without the final slash now connects, because the redirect to `/mcp/` stays on HTTPS; `/mcp/` remains the recommended address. No authentication, hosted routing, model, policy or dependency change. Privacy Policy v2.8 and Terms v2.7 are unchanged: they state how the hosted providers use what you send, and that BYOK applies stage by stage. `/health` also reports the serving revision name |
 | MCP transport endpoint | `https://verifimind.ysenseai.org/mcp/` (Streamable HTTP, stateless) |
 | MCP protocol | **2026-07-28**; older handshake eras up to 2025-11-25 are still accepted |
-| MCP Registry package | **3.49.0** |
+| MCP Registry package | **3.50.0** |
 | Tool inventory | **13 defined / 8 active / 5 temporarily unavailable** |
 | Runtime failover | **false** |
 | Authentication | An OAuth 2.1 layer is deployed **dark**: off by default, and every active tool works anonymously |
