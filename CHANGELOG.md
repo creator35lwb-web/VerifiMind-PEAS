@@ -48,7 +48,8 @@ submitted ideas and BYOK keys travel. We cannot say the same for earlier months,
 because those logs no longer exist.
 
 - README "Common mistakes" and the troubleshooting guide now say it was our
-  redirect.
+  redirect. The config generator workflow and `scripts/setup-mcp.sh` now write
+  the address with the final slash.
 - No change to authentication, routing, models, prompts, rate limits or
   dependencies. The path-based limits and access checks see the same `/mcp/` as
   before.
