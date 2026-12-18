@@ -19,11 +19,19 @@ Full version history also available at [verifimind.ysenseai.org/changelog](https
 
 ---
 
-## v0.5.72 - BYOK Catalogue Refresh (candidate, not merged, not deployed)
+## v0.5.72 - BYOK Catalogue Refresh (December 17, 2026)
 
-**CANDIDATE.** Nothing here is live. Production remains v0.5.71 on
-`verifimind-mcp-server-00528-8t6` until a reviewed merge and its own deploy
-receipt.
+**DEPLOYED.** PR #421 merged at 2026-12-17 09:07 UTC (17:07 in Malaysia) as merge
+commit `84e9d6d39488bc37441bc336be8fc956499b0cf7`. Its tree equals the
+CTO-reviewed head `4d8b2ea2`. Cloud Build `21a0772d-8623-4fad-adea-25437d092573`
+(`COMMIT_SHA` bound to the merge) → image
+`sha256:980c0b7bf41d3a174c437217098dd28932eb8e04c785403019d793af65cb9d3d` →
+revision `verifimind-mcp-server-00529-csx` at 100% traffic. Configuration is
+identical to `verifimind-mcp-server-00528-8t6`, the rollback target; only the
+image differs. The maintainer published
+[GitHub Release v0.5.72](https://github.com/creator35lwb-web/VerifiMind-PEAS/releases/tag/v0.5.72) on
+December 18, 2026 at 01:06 UTC, tagged on the deployed merge itself; its registry
+workflow published Registry 3.49.0.
 
 **Why now.** Each BYOK provider's model list carries a verification date that
 counts as current for 90 days. OpenAI's date (2026-09-20) would lapse on
@@ -73,12 +81,30 @@ provider's deprecation page.
 - Tests: the four that required the dropped names now require their absence, and
   a new one proves the catalogue check fails if any of the five returns.
 
-**Evidence (local, Python 3.13, the pinned set installed as CI installs it):**
+**Evidence before the merge (local, Python 3.13, the pinned set installed as CI installs it):**
 unit 1,738 passed and 2 skipped (coverage 81.41%), registration 84 passed,
 integration 7 passed and 11 skipped: 1,829 passed, 0 failed. The public-docs
 contract (382 checks) and the security-CI contract pass. Before the change the
 catalogue check reads `review_required` from 2026-12-20; after it, every
-provider stays current until Groq's date lapses on 2027-02-03.
+provider stays current until Groq's date lapses on 2027-02-03. Hosted checks:
+nine of nine on the reviewed head, eight of eight on the merge.
+
+**Post-deploy** (production, revision `00529-csx`, December 17, 2026):
+- `/health` reports 0.5.72 and this revision, with the BYOK model catalogue
+  `current` and no issues. `/oauth/authorize` answers `503`, as it should while
+  authentication is dark.
+- Binding: the build ran from the exact merge, the serving revision runs the
+  build's image digest, and its configuration matches `00528-8t6` without
+  printing any value. The same comparison, run on two older revisions, detects
+  their different image and environment. An independent re-run at about
+  18:15 UTC gave identical output.
+- Versioned smoke oracle, keyless legs (09:15–09:25 UTC): 45 pass / 0 stop / 0
+  instrument, after a known-positive that, told to expect 0.5.71, stopped on
+  exactly its four version checks.
+- Trinity: no post-deploy Trinity run was made for v0.5.72, because the release
+  changes only the BYOK model catalogue, with no hosted routing, provider, model
+  or prompt change. The four v0.5.69 runs remain the most recent post-deploy
+  observations.
 
 ---
 
