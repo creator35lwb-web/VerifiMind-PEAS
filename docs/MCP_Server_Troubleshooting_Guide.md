@@ -22,7 +22,7 @@
 3. [Common Errors & Solutions](#common-errors--solutions)
    - [202 Accepted (NOT an error)](#-202-accepted-not-an-error)
    - [307 Redirect on `/`](#-307-redirect-on-)
-   - [308 Permanent Redirect at `/mcp` (fixed in v0.5.73)](#-308-permanent-redirect-at-mcp-fixed-in-v0573)
+   - [308 Permanent Redirect at `/mcp`](#-308-permanent-redirect-at-mcp)
    - [400 Bad Request / Parse Error](#-400-bad-request--parse-error)
    - [403 Forbidden / Tunnel Error / Blocklist](#-403-forbidden--tunnel-error--blocklist)
    - [404 Not Found](#-404-not-found)
@@ -182,7 +182,7 @@ For any MCP client that supports direct HTTP configuration:
 ```
 
 **Critical requirements:**
-- Use the URL with its trailing slash, `/mcp/`. From v0.5.73 `/mcp` also works, through one redirect.
+- Use the URL with its trailing slash, `/mcp/`, to connect directly.
 - Transport **MUST** be `streamable-http` (not `http-sse`, not `sse`)
 - POST requests must include headers:
   - `Content-Type: application/json`
@@ -264,26 +264,27 @@ location: https://verifimind.ysenseai.org/...
 
 ---
 
-### 🔁 308 Permanent Redirect at `/mcp` (fixed in v0.5.73)
+### 🔁 308 Permanent Redirect at `/mcp`
 
-**Symptoms before v0.5.73**, when connecting to `https://verifimind.ysenseai.org/mcp` without the final slash:
+Set the URL to `https://verifimind.ysenseai.org/mcp/` with the final slash. This connects directly and avoids the redirect. Keep HTTPS protections enabled.
+
+On v0.5.72, our server responds to `/mcp` without the final slash with an HTTP redirect like this.
+
 ```
 HTTP/1.1 308 Permanent Redirect
 location: http://verifimind.ysenseai.org/mcp/
 ```
 
-followed by one of these, depending on the client:
+Depending on the client, you may see either of these errors.
+
 ```
 Redirect to http://verifimind.ysenseai.org/mcp/ not followed: it would downgrade this HTTPS endpoint to plain HTTP.
 HTTP 405 Method Not Allowed
 ```
 
-**Root cause: our server, not your client.** The redirect pointed to `http://` instead of `https://`. The MCP Python SDK refuses that downgrade. Other clients followed it, were sent back to `https://` with a `302`, and lost their POST on the way. Earlier versions of this guide blamed the client libraries. That was wrong.
+**Why this happens.** Our server built the redirect URL using the internal HTTP connection behind the HTTPS proxy. The MCP Python SDK refused the downgrade. In our Node test, the client followed the redirect, then received a `302` back to HTTPS. It retried with `GET` and received `405`.
 
-**Now:** the redirect stays on `https://`, so any client that follows a `308` connects. The full address still works best, because it needs no redirect at all:
-```
-https://verifimind.ysenseai.org/mcp/
-```
+The v0.5.73 candidate returns a relative path so an HTTPS request stays on HTTPS. Clients that follow a `308` can resend the original POST to `/mcp/`. Clients that disable redirects still need the full address above.
 
 ---
 

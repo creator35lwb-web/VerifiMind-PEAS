@@ -1,4 +1,4 @@
-"""The address without its final slash must work over HTTPS, as it does in production.
+"""Check the MCP redirect behind a TLS-terminating proxy.
 
 Cloud Run ends TLS in front of the app, so the app sees every request as plain http. The
 /mcp redirect used to copy that scheme into an absolute Location, which sent
@@ -66,15 +66,20 @@ def test_initialize_without_the_slash_gets_a_working_reply(client):
 
     assert [r.status_code for r in response.history] == [308]
     assert (response.request.method, str(response.url)) == ("POST", f"{PUBLIC}/mcp/")
+    assert response.request.content == response.history[0].request.content
     assert response.status_code == 200
     assert '"serverInfo"' in response.text
 
 
-@pytest.mark.parametrize("method", ["GET", "POST"])
+def test_health_advertises_the_direct_endpoint(client):
+    assert client.get("/health").json()["endpoints"]["mcp"] == "/mcp/"
+
+
+@pytest.mark.parametrize("method", ["GET", "POST", "HEAD"])
 def test_redirect_names_no_scheme_or_host(client, method):
     response = client.request(method, "/mcp", headers=ACCEPT, follow_redirects=False)
 
-    assert response.status_code == 308  # keeps the method and body; 301 and 302 do not
+    assert response.status_code == 308
     location = urlsplit(response.headers["location"])
     assert (location.scheme, location.netloc, location.path) == ("", "", "/mcp/")
 
@@ -87,9 +92,9 @@ def test_redirect_cannot_be_pointed_at_another_host(client):
 
 
 def test_redirect_keeps_the_query_string(client):
-    response = client.post("/mcp?source=docs&x=a%2Fb", headers=ACCEPT, follow_redirects=False)
+    response = client.post("/mcp?source=docs&x=a%2Fb&x=&x=c", headers=ACCEPT, follow_redirects=False)
 
-    assert response.headers["location"] == "/mcp/?source=docs&x=a%2Fb"
+    assert response.headers["location"] == "/mcp/?source=docs&x=a%2Fb&x=&x=c"
 
 
 def test_front_end_stand_in_behaves_like_cloud_run(client):

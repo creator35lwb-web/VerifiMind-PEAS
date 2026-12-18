@@ -229,7 +229,7 @@ async def health_handler(request):
         "uptime_seconds": uptime_seconds,
         "server_started": _SERVER_START_ISO,
         "endpoints": {
-            "mcp": "/mcp",
+            "mcp": MCP_ENDPOINT_PATH,
             "config": MCP_CONFIG_PATH,
             "health": HEALTH_PATH,
             "setup": SETUP_PATH,
@@ -907,7 +907,7 @@ _FAVICON_B64 = (
 )
 FAVICON_BYTES = _b64.b64decode(_FAVICON_B64)
 
-HELP_URL = "https://github.com/creator35lwb-web/VerifiMind-PEAS#-common-mistakes-read-this-first"
+HELP_URL = "https://github.com/creator35lwb-web/VerifiMind-PEAS#connection-and-tool-troubleshooting"
 
 
 async def robots_handler(request):
@@ -2165,13 +2165,14 @@ async def polar_webhook_handler(request):
 
 
 async def mcp_no_slash_redirect(request):
-    """GET|POST /mcp → 308 to /mcp/.
+    """GET|POST|HEAD /mcp → 308 to /mcp/.
 
     The target is a path, never an absolute address. Cloud Run ends TLS in front of the app,
     so an address built from the request says http:// and sends HTTPS clients off HTTPS.
     """
     query = request.url.query
-    return RedirectResponse(url=f"/mcp/?{query}" if query else "/mcp/", status_code=308)
+    target = f"{MCP_ENDPOINT_PATH}?{query}" if query else MCP_ENDPOINT_PATH
+    return RedirectResponse(url=target, status_code=308)
 
 
 async def mcp_head_handler(request):

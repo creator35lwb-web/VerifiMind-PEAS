@@ -25,45 +25,35 @@ Full version history also available at [verifimind.ysenseai.org/changelog](https
 `verifimind-mcp-server-00529-csx` until a reviewed merge and its own deploy
 receipt.
 
-**What was wrong.** A client that used `https://verifimind.ysenseai.org/mcp`,
-without the final slash, got a `308` redirect to
-`http://verifimind.ysenseai.org/mcp/`. Cloud Run ends TLS before a request
-reaches the server, so the server saw a plain `http` request and copied that into
-the redirect. Most clients then failed. The MCP Python SDK refuses a redirect from
-HTTPS to HTTP. Clients that followed it were sent back to HTTPS with a `302`,
-which turned their `POST` into a `GET`, and the server answers that with `405`.
-The redirect was added in v0.5.19 (April 21, 2026). Our README and
-troubleshooting guide described the failure as a client mistake; it was ours.
+**Connecting to the server.** Use `https://verifimind.ysenseai.org/mcp/` with
+the final slash for a direct connection. Starting with v0.5.19 on April 21,
+2026, our server redirected requests for `/mcp` to an HTTP address because
+it used the internal scheme behind the HTTPS proxy. In our tests the MCP
+Python SDK refused the downgrade. Node followed the redirect, received a
+`302` back to HTTPS and retried with `GET`, which returned `405`.
 
-**The fix.** The redirect now points to the path `/mcp/` and keeps any query
-string, so a client stays on the scheme it asked for, and a `308` keeps the
-`POST` and its body. The address with the slash, which the quick start, the setup
-page and the MCP Registry entry use, behaves as before. A client that never
-follows redirects still needs the slash.
+**Security impact.** Clients that followed the old redirect could resend
+request headers and body over unencrypted HTTP. In the 30 days of logs
+reviewed (November 17 to December 17, 2026), we found no tool invocation
+within five seconds after a plain HTTP POST to the MCP endpoint. A request
+can fail before a tool runs, so the logs cannot rule out exposure of request
+contents. Earlier logs were unavailable.
 
-**The unencrypted hop.** A client that followed the old redirect sent that one
-request over plain HTTP before being sent back to HTTPS. In the 30 days of
-request logs we keep, no tool call went that way, and tool calls are where
-submitted ideas and BYOK keys travel. We cannot say the same for earlier months,
-because those logs no longer exist.
+**Proposed fix.** The `308` redirect uses the relative path `/mcp/` and keeps
+the query string. Clients following it from HTTPS stay on HTTPS and keep
+the POST method and body. Clients that do not follow redirects still need
+the final slash.
 
-- README "Common mistakes" and the troubleshooting guide now say it was our
-  redirect. The config generator workflow and `scripts/setup-mcp.sh` now write
-  the address with the final slash.
-- No change to authentication, routing, models, prompts, rate limits or
-  dependencies. The path-based limits and access checks see the same `/mcp/` as
-  before.
-- Server version 0.5.72 → 0.5.73; `server.json` Registry version 3.49.0 → 3.50.0.
-- Tests: six new ones in `tests/unit/test_mcp_address_without_slash.py` run
-  behind a stand-in for Cloud Run's front end, which redirects plain HTTP to
-  HTTPS and passes HTTPS on as HTTP. Five fail on v0.5.72 and pass with the fix;
-  the sixth checks the stand-in itself.
+- The health response, configuration generator, setup script and Registry
+  workflow summary advertise the direct address.
+- Authentication, provider routing, models, prompts, rate limits and
+  dependencies are unchanged.
+- The candidate uses server version 0.5.73 and Registry manifest 3.50.0.
 
-**Evidence (local, Python 3.13, the pinned set installed as CI installs it):**
-unit, registration and integration suites — 1,835 passed, 13 skipped, 0 failed
-(coverage 81.74%). With the server behind a local TLS front end, the MCP Python
-SDK 2.3.0 and Node's `fetch` both fail without the slash on v0.5.72, and both
-connect with the fix (13 tools listed). The public-docs contract passes.
+**Verification.** The original proxy tests reproduced the issue on v0.5.72.
+With the fix, the MCP Python SDK 2.3.0 listed 13 tools and Node completed
+initialization against a local TLS proxy. Regression tests cover the direct
+endpoint, redirect target, POST body and query parameters.
 
 ---
 

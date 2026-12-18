@@ -192,11 +192,13 @@ For live release history, see [`/changelog`](https://verifimind.ysenseai.org/cha
 
 ---
 
-## Common mistakes
+<a name="common-mistakes"></a>
 
-| Mistake | Fix |
+## Connection and tool troubleshooting
+
+| Symptom | What to do |
 |---|---|
-| Using `https://verifimind.ysenseai.org/mcp` (no slash) | Works from v0.5.73. Before that, our redirect pointed to `http://` and most clients failed. `/mcp/` is still the better address because it avoids a redirect. |
+| The client refuses an HTTPS downgrade or receives HTTP 405 at `/mcp` | Set the server URL to `https://verifimind.ysenseai.org/mcp/` with the final slash. This connects directly and avoids the redirect. |
 | Connecting via `server.smithery.ai/...` | Smithery legacy was sunset March 1, 2026. Use the direct URL above. |
 | Mixing transports | Use `streamable-http`, not `http-sse` |
 | Coordination tools returning `COORDINATION_TEMPORARILY_DISABLED` | Expected. They are disabled for every caller pending owner-scoped storage — see [Coordination](#coordination-3-tools--temporarily-unavailable). Not a paywall; the 8 active tools remain available. |
