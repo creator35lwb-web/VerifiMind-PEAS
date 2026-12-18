@@ -19,6 +19,53 @@ Full version history also available at [verifimind.ysenseai.org/changelog](https
 
 ---
 
+## v0.5.73 - HTTPS Redirect Fix (candidate, not merged, not deployed)
+
+**CANDIDATE.** Nothing here is live. Production remains v0.5.72 on
+`verifimind-mcp-server-00529-csx` until a reviewed merge and its own deploy
+receipt.
+
+**What was wrong.** A client that used `https://verifimind.ysenseai.org/mcp`,
+without the final slash, got a `308` redirect to
+`http://verifimind.ysenseai.org/mcp/`. Cloud Run ends TLS before a request
+reaches the server, so the server saw a plain `http` request and copied that into
+the redirect. Most clients then failed. The MCP Python SDK refuses a redirect from
+HTTPS to HTTP. Clients that followed it were sent back to HTTPS with a `302`,
+which turned their `POST` into a `GET`, and the server answers that with `405`.
+The redirect was added in v0.5.19 (April 21, 2026). Our README and
+troubleshooting guide described the failure as a client mistake; it was ours.
+
+**The fix.** The redirect now points to the path `/mcp/` and keeps any query
+string, so a client stays on the scheme it asked for, and a `308` keeps the
+`POST` and its body. The address with the slash, which the quick start, the setup
+page and the MCP Registry entry use, behaves as before. A client that never
+follows redirects still needs the slash.
+
+**The unencrypted hop.** A client that followed the old redirect sent that one
+request over plain HTTP before being sent back to HTTPS. In the 30 days of
+request logs we keep, no tool call went that way, and tool calls are where
+submitted ideas and BYOK keys travel. We cannot say the same for earlier months,
+because those logs no longer exist.
+
+- README "Common mistakes" and the troubleshooting guide now say it was our
+  redirect.
+- No change to authentication, routing, models, prompts, rate limits or
+  dependencies. The path-based limits and access checks see the same `/mcp/` as
+  before.
+- Server version 0.5.72 → 0.5.73; `server.json` Registry version 3.49.0 → 3.50.0.
+- Tests: six new ones in `tests/unit/test_mcp_address_without_slash.py` run
+  behind a stand-in for Cloud Run's front end, which redirects plain HTTP to
+  HTTPS and passes HTTPS on as HTTP. Five fail on v0.5.72 and pass with the fix;
+  the sixth checks the stand-in itself.
+
+**Evidence (local, Python 3.13, the pinned set installed as CI installs it):**
+unit, registration and integration suites — 1,835 passed, 13 skipped, 0 failed
+(coverage 81.74%). With the server behind a local TLS front end, the MCP Python
+SDK 2.3.0 and Node's `fetch` both fail without the slash on v0.5.72, and both
+connect with the fix (13 tools listed). The public-docs contract passes.
+
+---
+
 ## v0.5.72 - BYOK Catalogue Refresh (December 17, 2026)
 
 **DEPLOYED.** PR #421 merged at 2026-12-17 09:07 UTC (17:07 in Malaysia) as merge
