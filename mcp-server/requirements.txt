@@ -57,5 +57,5 @@ cryptography==50.0.2
 # Anything added below is never installed into the production image.
 # ---------------------------------------------------------------------------
 pytest>=9.2.0
-pytest-asyncio>=1.4.0
+pytest-asyncio>=1.5.0
 pytest-cov>=7.1.0
