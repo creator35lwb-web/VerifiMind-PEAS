@@ -2,6 +2,8 @@
 
 > **STATUS: FINAL** — XV (CIO) fact-check + RNA (CSO) technical-accuracy review applied (2026-06-09). Corrections per `.macp/handoffs/20260609_RNA_architecture_diagram_verified_review.md` + smithery addendum.
 
+> **Snapshot (note added 20 December 2026):** this diagram describes the system as of June 2026. Since then, only the hosted model defaults in §2.5 have been corrected. For the live configuration, see `free_tier_routing` at [verifimind.ysenseai.org/health](https://verifimind.ysenseai.org/health).
+
 **Version:** v0.6.0-Beta (Phase 90)  
 **Project:** VerifiMind™ PEAS — Powered by the Genesis Prompt Engineering Methodology  
 **Author:** Alton (Human Orchestrator) + FLYWHEEL TEAM  
@@ -390,8 +392,8 @@ The system has evolved from a 3-agent validation concept into a full multi-model
 │              │   AI MODEL LAYER — MCP Server Trinity        │               │
 │              │   (X / Z / CS — note: Y is AI-Council-only)  │               │
 │              │                                             │               │
-│              │   X · Z · CS default: gemini-2.5-flash      │               │
-│              │   (Z via Claude when ANTHROPIC_API_KEY set) │               │
+│              │   Hosted defaults: X Gemini · Z, CS Groq    │               │
+│              │   (Z, CS fall back to Gemini; see /health)  │               │
 │              │                                             │               │
 │              │   BYOK: 6 key-based providers —             │               │
 │              │   Google · Anthropic · OpenAI · Groq ·      │               │
