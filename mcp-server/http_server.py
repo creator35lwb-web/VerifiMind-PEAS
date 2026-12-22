@@ -2002,7 +2002,6 @@ _RESEARCH_INDEX = {
             "date": "2026-04-15",
             "tags": ["Market Intelligence", "Ecosystem Analysis", "Weekly Report"],
             "url": "https://verifimind.ysenseai.org/research#market-intelligence-week16",
-            "discussion": "https://github.com/creator35lwb-web/VerifiMind-PEAS/discussions/144",
             "abstract": (
                 "10+ protocols in active development in April 2026, and one author's review of a "
                 "provenance gap in MCP, A2A, ACP, and ANP. MACP does not close that gap."

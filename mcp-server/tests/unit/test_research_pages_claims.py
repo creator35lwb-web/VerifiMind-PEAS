@@ -61,6 +61,8 @@ WITHDRAWN = {
     r"aggregate views": "995+ aggregate views",
     r"genuinely think you are doing": "I genuinely think you are doing something great.",
     r"[\u2605]": "\u2605\u2605\u2605\u2605\u2605",
+    # The report was never posted: #144 is a pull request.
+    r"(#|discussions/)144\b": "Read full report and join the discussion on GitHub (#144)",
 }
 
 BORROWED_FIGURE = "35.9%"
@@ -97,6 +99,7 @@ def test_pages_do_not_repeat_withdrawn_claims(path):
         text = text.replace(question, "")
     found = [p for p in WITHDRAWN if re.search(p, text, re.IGNORECASE)]
     assert found == []
+    assert "discussions/144" not in PAGES[path]()
 
 
 @pytest.mark.parametrize("path", FEEDS)

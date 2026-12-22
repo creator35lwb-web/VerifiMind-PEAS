@@ -2399,7 +2399,7 @@ flowchart BT
 </p>
 
 <a class="discussion-link" href="https://github.com/creator35lwb-web/VerifiMind-PEAS/discussions/143" target="_blank" rel="noopener">
-  &#8594; Read full discussion and join the conversation on GitHub (#143)
+  &#8594; The April discussion on GitHub (#143), with the original wording
 </a>
 
 </div>
@@ -2498,10 +2498,6 @@ flowchart BT
   W3C/IETF engagement from a "post-Beta" item to an "alongside Beta" priority.
   Standards bodies are defining the agent protocol landscape now — absence means absence.
 </p>
-
-<a class="discussion-link" href="https://github.com/creator35lwb-web/VerifiMind-PEAS/discussions/144" target="_blank" rel="noopener">
-  &#8594; Read full report and join the discussion on GitHub (#144)
-</a>
 
 </div>
 
@@ -2717,7 +2713,6 @@ def _research_shell(body: str) -> str:
         "dateModified": "2026-12-23",
         "publisher": {{"@type": "Organization", "name": "VerifiMind FLYWHEEL TEAM", "url": "https://verifimind.ysenseai.org"}},
         "url": "https://verifimind.ysenseai.org/research#market-intelligence-week16",
-        "discussionUrl": "https://github.com/creator35lwb-web/VerifiMind-PEAS/discussions/144",
         "keywords": ["agent protocol", "market intelligence", "MCP", "A2A", "ANP", "ACP", "MACP", "AI ecosystem"],
         "license": "https://creativecommons.org/licenses/by/4.0/"
       }},
@@ -3375,7 +3370,7 @@ _LIBRARY_BODY = """
     T and L&#x27;s &ldquo;no additional research needed&rdquo; assessment and asked for a research sprint.
   </div>
   <div class="entry-relevance">
-    The challenge was right, and we corrected that claim (GitHub Discussions #143 and #144). The same Council did not
+    The challenge was right, and we corrected that claim (GitHub Discussion #143). The same Council did not
     catch the claims corrected in December 2026, so this is not proof that our internal review is enough.
   </div>
 </div>
