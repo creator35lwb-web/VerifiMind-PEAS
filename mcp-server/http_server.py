@@ -1885,10 +1885,20 @@ async def mcp_test_handler(request):
 
 # Machine-readable index — enables future MCP tool + AI crawlers (Perplexity, Google SGE)
 _RESEARCH_INDEX = {
-    "version": "1.4",
-    "updated": "2026-05-15",
+    "version": "1.5",
+    "updated": "2026-12-23",
     "url": "https://verifimind.ysenseai.org/research",
     "license": "CC BY 4.0",
+    "peer_reviewed": False,
+    "corrections": [
+        "The 35.9% hallucination figure was another team's result (arXiv:2604.02923v1). That paper did not "
+        "test VerifiMind or MACP, and its current version no longer reports the figure.",
+        "MACP is a coordination protocol, not a validation layer. MACP v2.5 does not claim that agents become "
+        "more accurate by using it (10.5281/zenodo.21345820).",
+        "MACP had no five-month prior-art lead over MPAC. MACP v2.0 was published on 2026-02-06 and the MPAC "
+        "preprint on 2026-04-10.",
+        "The five layers are our own map, not a standard. No outside party has validated MACP.",
+    ],
     "papers": [
         {
             "id": "evaluation-roadmap",
@@ -1914,21 +1924,22 @@ _RESEARCH_INDEX = {
         {
             "id": "cowork-analysis",
             "title": "Anthropic Cowork on 3P: A Strategic Analysis with Self-Correction",
-            "authors": ["XV (CIO, Perplexity)", "Reviewed by L (CEO/Godel)"],
+            "authors": ["XV (CIO, Perplexity)", "v1.2 citation corrections by RNA (CSO, Claude Code)"],
             "date": "2026-04-30",
-            "version": "1.1",
+            "updated": "2026-12-23",
+            "version": "1.2",
             "tags": ["Strategic Intelligence", "Self-Correction", "Competitive Analysis", "China Market", "Living Document"],
             "url": "https://verifimind.ysenseai.org/research/cowork",
-            "status": "approved-published",
-            "correction_of": "v1.0 (2026-04-22) — factual error corrected",
+            "status": "published",
+            "correction_of": "v1.0 (2026-04-22) — factual error corrected in v1.1; citations corrected in v1.2",
             "abstract": (
                 "Anthropic's Cowork on 3P routes inference through any OpenAI-compatible LLM gateway "
                 "(confirmed April 2026) — running GPT-5, Gemini, DeepSeek, Kimi, Grok, or local models "
                 "inside Anthropic's agent harness. This narrows VerifiMind's defensible coordination territory "
-                "but the validation layer above coordination (Council Mode patterns, Woozle Effect mitigation, "
-                "China-deployable sovereign validation) remains unaddressed by Cowork. This paper corrects "
+                "but Cowork does not make agents review each other's conclusions, and it does not run on "
+                "Chinese clouds. This paper corrects "
                 "its own v1.0 error in Section 5 — a real-time case study of the Validation Paradox exit node "
-                "working as designed. L (CEO) approved. CC BY 4.0."
+                "working as designed. CC BY 4.0."
             ),
         },
         {
@@ -1957,15 +1968,14 @@ _RESEARCH_INDEX = {
             "title": "The 5-Layer Agent Protocol Stack: Where MACP Fits (and Why ANP Is Not a Competitor)",
             "authors": ["T (CTO, Manus AI)", "L (GodelAI)", "XV (CIO, Perplexity)"],
             "date": "2026-04-15",
-            "tags": ["Protocol Architecture", "Competitive Analysis", "AI Council Validated"],
+            "tags": ["Protocol Architecture", "Competitive Analysis", "Reviewed by our AI Council"],
             "url": "https://verifimind.ysenseai.org/research#five-layer-stack",
             "discussion": "https://github.com/creator35lwb-web/VerifiMind-PEAS/discussions/143",
             "abstract": (
-                "The agent protocol ecosystem has matured into a 5-layer stack. "
+                "Our own map of the agent protocol ecosystem in five layers, not a standard. "
                 "MCP (Layer 2), ANP (Layer 3), A2A (Layer 4), and MACP (Layer 5) address "
-                "fundamentally different problems. MACP remains the only protocol at Layer 5 "
-                "(trust and validation). ANP operates at Layer 3 (network discovery). "
-                "They are complementary, not competitive."
+                "different problems. ANP handles discovery and negotiation between agents. MACP handles "
+                "one team's work across sessions, models and platforms. They can be used together."
             ),
         },
         {
@@ -1973,17 +1983,16 @@ _RESEARCH_INDEX = {
             "title": "MPAC vs MACP: Complementary Coordination Layers in the Agent Protocol Ecosystem",
             "authors": ["XV (CIO, Perplexity)", "T (CTO, Manus AI)"],
             "date": "2026-04-17",
-            "tags": ["Protocol Architecture", "Competitive Analysis", "AI Council Validated"],
+            "tags": ["Protocol Architecture", "Competitive Analysis", "Reviewed by our AI Council"],
             "url": "https://verifimind.ysenseai.org/research#mpac-alignment",
             "external_ref": "https://arxiv.org/abs/2604.09744",
             "abstract": (
-                "MPAC (Multi-Principal Agent Coordination, arXiv:2604.09744) and MACP are "
-                "literal anagrams but operate at different layers. MPAC solves operational "
-                "coordination ('did all agents agree on what happened?'). MACP solves semantic "
-                "validation ('is what happened actually correct and ethical?'). They are "
-                "complementary: MPAC handles coordination plumbing; MACP adds validation "
-                "judgment on top. AI Council verdict: CONDITIONAL — medium self-serving bias "
-                "acknowledged and disclosed."
+                "MPAC (Multi-Principal Agent Coordination, preprint arXiv:2604.09744) and MACP are "
+                "literal anagrams, and both are coordination protocols for different situations. MPAC is "
+                "for agents with different owners who work on shared state at the same time. MACP is for "
+                "one team's work across many sessions and platforms with a person in charge. They could be "
+                "used together; we have not tested that. AI Council verdict: CONDITIONAL — medium "
+                "self-serving bias acknowledged and disclosed."
             ),
         },
         {
@@ -1995,9 +2004,8 @@ _RESEARCH_INDEX = {
             "url": "https://verifimind.ysenseai.org/research#market-intelligence-week16",
             "discussion": "https://github.com/creator35lwb-web/VerifiMind-PEAS/discussions/144",
             "abstract": (
-                "10+ protocols in active development. 0 protocols at Layer 5. "
-                "Independent researchers are converging on the same provenance gap across "
-                "MCP, A2A, ACP, and ANP — the same mitigation MACP provides."
+                "10+ protocols in active development in April 2026, and one author's review of a "
+                "provenance gap in MCP, A2A, ACP, and ANP. MACP does not close that gap."
             ),
         },
         {
@@ -2005,13 +2013,13 @@ _RESEARCH_INDEX = {
             "title": "VerifiMind-PEAS Canonical White Paper",
             "authors": ["Alton Lee", "YSenseAI Research"],
             "date": "2025",
-            "tags": ["Academic", "Prior Art", "Zenodo"],
+            "tags": ["White Paper", "Prior Art", "Zenodo"],
             "url": "https://verifimind.ysenseai.org/research#white-paper",
-            "doi": "10.5281/zenodo.17645665",
+            "doi": "10.5281/zenodo.17777672",
+            "related_dois": ["10.5281/zenodo.17972751", "10.5281/zenodo.17645665", "10.5281/zenodo.17616329"],
             "abstract": (
-                "The foundational methodology behind VerifiMind-PEAS — the Prompt Engineering "
-                "Agents Standardization framework and its validation-first architecture — "
-                "formally published with a permanent DOI for academic citation and prior art."
+                "The methodology behind VerifiMind-PEAS, deposited on Zenodo with permanent DOIs so that "
+                "it can be cited. Zenodo does not peer review deposits."
             ),
         },
     ],
@@ -2024,73 +2032,80 @@ async def research_index_handler(request):
 
 
 async def library_handler(request):
-    """GET /library — Genesis Research Library v1.0: academic evidence chain for VerifiMind."""
+    """GET /library — Genesis Research Library v1.1: reading list, our publications and counter-evidence."""
     return HTMLResponse(get_library_page())
 
 
 # Machine-readable library index — enables AI crawlers and future MCP tool read_verifimind_library
 _LIBRARY_INDEX = {
-    "version": "1.0",
-    "updated": "2026-04-17",
+    "version": "1.1",
+    "updated": "2026-12-23",
     "url": "https://verifimind.ysenseai.org/library",
     "compiled_by": "XV (CIO, Perplexity AI)",
+    "corrected_by": "RNA (CSO, Claude Code)",
     "license": "CC BY 4.0",
+    "corrections": [
+        "Version 1.0 presented other teams' papers as proof that VerifiMind works. None of them tested it.",
+        "Council Mode: the 35.9% figure came from the paper's first version. The current version is a different "
+        "study and no longer reports it.",
+        "Woozle Effect: the paper's abstract does not support mixing different model families. It is a caution "
+        "for our own design.",
+        "Removed: confidence stars, a prior-art lead, and view, download and endpoint counts.",
+    ],
     "sections": {
-        "A": "Our Publications — Prior Art and Defensive Records",
-        "B": "Direct Validations — Independent Papers Confirming Our Approach",
-        "C": "Aligned Research — Supporting Findings Without Direct Knowledge of Us",
-        "D": "Protocol Landscape — The Ecosystem We Operate In",
-        "E": "Challenging Evidence — Honest Counter-Arguments",
+        "A": "Our Publications",
+        "B": "Related Research on Multi-Model Review",
+        "C": "Other Related Work",
+        "D": "Protocol Landscape",
+        "E": "Challenging Evidence",
     },
     "summary": {
-        "total_papers": 20,
-        "zenodo_dois": 5,
-        "zenodo_views": "995+",
-        "zenodo_downloads": "114+",
-        "prior_art_lead_months": 5,
-        "live_endpoints": 2162,
+        "outside_papers_that_tested_verifimind": 0,
     },
     "highlights": [
         {
-            "id": "council-mode",
-            "title": "Council Mode — 35.9% Hallucination Reduction via Multi-Agent Consensus",
-            "citation": "Wu, S. et al. arXiv:2604.02923, April 3, 2026",
-            "confidence": "★★★★★",
-            "url": "https://arxiv.org/abs/2604.02923",
+            "id": "own-evaluation",
+            "section": "E",
+            "title": "Our own evaluation missed the bar we set",
+            "citation": "VerifiMind-PEAS Evaluation Dataset v1.0, 2026-07-09",
+            "url": "https://doi.org/10.5281/zenodo.21276884",
             "finding": (
-                "35.9% relative hallucination reduction on HaluEval. Heterogeneous council "
-                "(multi-model) is twice as effective as same-model ensemble. Independently "
-                "validates the exact architecture VerifiMind-PEAS was built on."
+                "On 100 test items, a fixed VerifiMind test setup gave the same verdict as our own answer key "
+                "on 58, and the same verdict as one human annotator on 68 (Cohen's kappa 0.504, below the 0.60 "
+                "bar we had set). The annotator also designed the system."
             ),
         },
         {
             "id": "woozle-effect",
-            "title": "Woozle Effect — Hallucinations Propagate in Same-Model Debate",
-            "citation": "IEEE 2026. ieeexplore.ieee.org/abstract/document/11443228/",
-            "confidence": "★★★★★",
+            "section": "E",
+            "title": "Beware of the Woozle Effect: Exploring and Mitigating Hallucination Propagation in Multi-Agent Debate",
+            "citation": "Zhang, Z.-H. et al. IEEE Transactions on Audio, Speech and Language Processing, 2026",
+            "url": "https://doi.org/10.1109/TASLPRO.2026.3675803",
             "finding": (
-                "When multi-agent debate uses agents from the same training distribution, "
-                "hallucinations propagate rather than cancel. Validates the design choice "
-                "of using different model families."
+                "Hallucinations spread between debating agents when every agent reads every other agent. "
+                "A caution for VerifiMind, where later reviewers read the earlier reviews."
             ),
         },
         {
-            "id": "ieee-two-stage",
-            "title": "Two-Stage LLM Meta-Verification — 95.21% Verification Accuracy",
-            "citation": "arXiv:2604.12543, accepted IEEE World Congress 2026",
-            "confidence": "★★★★",
-            "url": "https://arxiv.org/abs/2604.12543",
-            "finding": "Verification is not merely beneficial but essential.",
+            "id": "mixing-models",
+            "section": "E",
+            "title": "Rethinking Mixture-of-Agents: Is Mixing Different Large Language Models Beneficial?",
+            "citation": "Li, W. et al. arXiv:2502.00674, February 2025 (preprint)",
+            "url": "https://arxiv.org/abs/2502.00674",
+            "finding": (
+                "Combining several answers from one strong model beat combining answers from different models "
+                "in many tests."
+            ),
         },
         {
-            "id": "hallucination-inevitable",
-            "title": "Hallucination is Inevitable — Mathematical Proof",
-            "citation": "Xu, Z. et al. arXiv:2401.11817",
-            "confidence": "★★★★",
-            "url": "https://arxiv.org/abs/2401.11817",
+            "id": "reconcile",
+            "section": "B",
+            "title": "ReConcile: Round-Table Conference Improves Reasoning via Consensus among Diverse LLMs",
+            "citation": "Chen, J.C.-Y. et al. arXiv:2309.13007, ACL 2024",
+            "url": "https://arxiv.org/abs/2309.13007",
             "finding": (
-                "Hallucinations are mathematically inevitable in LLMs used as general "
-                "problem solvers. External validation is not optional — it is necessary."
+                "Different models discuss in rounds and vote. The authors report that having different models "
+                "is critical to the result. They did not test VerifiMind."
             ),
         },
     ],

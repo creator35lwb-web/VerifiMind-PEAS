@@ -350,6 +350,8 @@ This work is part of the broader YSenseAI™ | 慧觉™ ecosystem, building the
 
 [3] Luke Metz et al. Practical tradeoffs between memory, compute, and performance in learned optimizers. *arXiv preprint arXiv:2106.04760*, 2021.
 
+> **Erratum, December 23, 2026.** The arXiv number in reference [3] is wrong: arXiv:2106.04760 is an unrelated physics paper. The paper by Metz et al. is arXiv:2203.11860 (2022). The rest of this version is unchanged, including the PDF deposited on Zenodo.
+
 [4] Eduardo Mosqueira-Rey et al. Human-in-the-loop machine learning: A state of the art. *Artificial Intelligence Review*, 56(4):3005–3054, 2023.
 
 [5] Laria Reynolds and Kyle McDonell. Prompt programming for large language models: Beyond the few-shot paradigm. In *Extended Abstracts of the 2021 CHI Conference on Human Factors in Computing Systems*, 2021.
