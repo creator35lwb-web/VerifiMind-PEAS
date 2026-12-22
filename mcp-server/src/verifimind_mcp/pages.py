@@ -2202,39 +2202,83 @@ _RESEARCH_CSS = """
 }
 
 .mermaid-wrap .mermaid { display: inline-block; }
+
+.correction-note {
+  background: var(--surface, #f8f8fc);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--warning, #fbbf24);
+  border-radius: 0 8px 8px 0;
+  padding: 1rem 1.25rem;
+  margin: 1.25rem 0 2rem;
+  font-size: 0.88rem;
+  line-height: 1.65;
+}
+
+.correction-note ul { margin: 0.6rem 0 0.6rem 1.25rem; }
+.correction-note li { margin-bottom: 0.4rem; }
+.correction-note a { color: var(--accent); }
 """
 
 
 _RESEARCH_BODY = """
 <h1>Research</h1>
 <p class="page-subtitle">
-  Published research from the VerifiMind FLYWHEEL TEAM — independent analysis on
-  agent protocols, AI trust infrastructure, and the evolving multi-agent ecosystem.
-  All findings are open and reproducible.
+  Research notes from the VerifiMind FLYWHEEL TEAM on agent protocols and multi-agent AI.
+  They are written by Alton and our AI agents. They are our own view, not independent or
+  peer-reviewed research.
 </p>
 
 <div class="research-section-nav">
   <a href="/research" class="nav-pill nav-pill-active">Published Research</a>
   <a href="/research/paradox" class="nav-pill">The Validation Paradox</a>
   <a href="/research/cowork" class="nav-pill">Cowork Analysis</a>
-  <a href="/library" class="nav-pill">Evidence Library</a>
+  <a href="/library" class="nav-pill">Research Library</a>
+</div>
+
+<div class="correction-note" id="corrections">
+  <strong>Corrected on December 23, 2026.</strong>
+  Some claims on this page were wrong or went further than their sources:
+  <ul>
+    <li><strong>The 35.9% hallucination figure was never ours.</strong> It is another team's result
+      (<a href="https://arxiv.org/abs/2604.02923v1" target="_blank" rel="noopener">arXiv:2604.02923, first version</a>).
+      That paper did not test VerifiMind or MACP, and its current version no longer reports the figure.</li>
+    <li><strong>MACP is a coordination protocol, not a validation layer.</strong> It keeps agents' work on record.
+      Our own <a href="https://doi.org/10.5281/zenodo.21345820" target="_blank" rel="noopener">MACP v2.5</a>
+      publication says it "does not claim that agents become more accurate by using it."</li>
+    <li><strong>MACP had no five-month prior-art lead over MPAC.</strong> The November 2025 record we cited does
+      not mention MACP. MACP v2.0 was published on February 6, 2026, and the MPAC preprint on April 10, 2026.
+      MPAC is a preprint, not a peer-reviewed paper.</li>
+    <li><strong>The five layers are our own map.</strong> Calling MACP "the only protocol at Layer 5" described
+      how we drew the map, not what exists.</li>
+    <li><strong>No outside party has validated MACP.</strong> The analysis we cited is one author's review of
+      four other protocols.</li>
+  </ul>
+  The earlier wording stays in the
+  <a href="https://github.com/creator35lwb-web/VerifiMind-PEAS/commits/main/mcp-server/src/verifimind_mcp/pages.py" target="_blank" rel="noopener">public Git history</a>.
+</div>
+
+<div class="research-abstract" id="our-evidence">
+  <strong>What we have measured ourselves.</strong> On 100 test items, a fixed VerifiMind test setup gave the
+  same verdict as our own answer key on 58, and the same verdict as one human annotator on 68
+  (Cohen's &kappa; 0.504, below the 0.60 bar we had set). The annotator also designed the system.
+  We have not shown that several models do better than one strong model. The data and its limits are public:
+  <a href="https://doi.org/10.5281/zenodo.21276884" target="_blank" rel="noopener">Evaluation Dataset v1.0</a>.
 </div>
 
 <!-- ================================================================ -->
-<!-- Featured: XV Cowork v1.1 — APPROVED                              -->
+<!-- Featured: XV Cowork                                              -->
 <!-- ================================================================ -->
 
 <div class="research-article" id="cowork-analysis" style="border-left:3px solid var(--accent);padding-left:1.25rem;margin-bottom:3rem">
 
 <div style="display:flex;align-items:center;gap:0.75rem;margin-bottom:0.5rem">
   <h2 style="margin-bottom:0">Anthropic Cowork on 3P: A Strategic Analysis with Self-Correction</h2>
-  <span class="live-badge" style="flex-shrink:0">NEW</span>
 </div>
 
 <div class="research-meta">
-  <span class="authors">XV (CIO, Perplexity) &nbsp;&middot;&nbsp; Reviewed by L (CEO/Godel)</span>
-  <span>April 30, 2026</span>
-  <span>v1.1 — Self-Correcting Living Document</span>
+  <span class="authors">XV (CIO, Perplexity) &nbsp;&middot;&nbsp; v1.1 reviewed by L (CEO/Godel) &nbsp;&middot;&nbsp; v1.2 corrections by RNA (CSO, Claude Code)</span>
+  <span>April 30, 2026; corrected December 23, 2026</span>
+  <span>v1.2 — Self-Correcting Living Document</span>
   <span>
     <span class="research-tag">Strategic Intelligence</span>
     <span class="research-tag">Self-Correction</span>
@@ -2247,8 +2291,8 @@ _RESEARCH_BODY = """
   <strong>Abstract.</strong> Anthropic's Cowork on 3P routes inference through any OpenAI-compatible LLM gateway
   (confirmed April 2026) — running GPT-5, Gemini, DeepSeek, Kimi, Grok, or local models inside Anthropic's
   agent harness. This narrows VerifiMind's defensible territory but does not eliminate it.
-  Cowork solves operational coordination; it does not implement Council Mode patterns, Woozle Effect mitigation,
-  or China-deployable sovereign validation. This paper corrects its own v1.0 error in Section 5 — a real-time
+  Cowork solves operational coordination; it does not make agents review each other's conclusions, and it does
+  not run on Chinese clouds. This paper corrects its own v1.0 error in Section 5 — a real-time
   case study of the Validation Paradox exit node working as designed.
 </div>
 
@@ -2259,7 +2303,7 @@ _RESEARCH_BODY = """
 </p>
 
 <a href="/research/cowork" style="display:inline-block;padding:0.55rem 1.25rem;background:var(--accent);color:#000;font-weight:600;font-size:0.875rem;border-radius:6px;text-decoration:none">Read Full Analysis →</a>
-<span style="margin-left:1rem;color:var(--muted);font-size:0.8rem">10 sections · 14 sources · CC BY 4.0</span>
+<span style="margin-left:1rem;color:var(--muted);font-size:0.8rem">10 sections · 12 sources · CC BY 4.0</span>
 
 </div>
 
@@ -2277,18 +2321,18 @@ _RESEARCH_BODY = """
   <span>
     <span class="research-tag">Protocol Architecture</span>
     <span class="research-tag">Competitive Analysis</span>
-    <span class="research-tag">AI Council Validated</span>
+    <span class="research-tag">Reviewed by our AI Council</span>
   </span>
 </div>
 
 <div class="research-abstract">
-  <strong>Abstract.</strong> The agent protocol ecosystem has matured into a 5-layer stack.
-  MCP (Layer 2), ANP (Layer 3), A2A (Layer 4), and MACP (Layer 5) address fundamentally
+  <strong>Abstract.</strong> We map the agent protocol ecosystem in five layers. The map is ours,
+  not a standard. MCP (Layer 2), ANP (Layer 3), A2A (Layer 4), and MACP (Layer 5) address
   different problems. An AI Council session flagged ANP as a potential direct competitor to
-  MACP's cross-vendor validation claim. Instead of dismissing the challenge, we ran a
-  research sprint and published what we found — including where our original claim was wrong.
-  MACP remains the only protocol at Layer 5 (trust and validation). ANP operates at Layer 3
-  (network discovery). They are complementary, not competitive.
+  MACP. Instead of dismissing the challenge, we ran a research sprint and published what we
+  found — including where our original claim was wrong. ANP handles discovery and negotiation
+  between agents. MACP handles one team's work across sessions, models and platforms.
+  They can be used together.
 </div>
 
 <h3>The 5-Layer Stack</h3>
@@ -2305,7 +2349,7 @@ flowchart BT
     L2["Layer 2 — MCP · Linux Foundation<br/><b>Tool Integration</b><br/>Agent-Tool RPC · Schema Discovery · 110M+ monthly"]
     L3["Layer 3 — ANP · W3C Community Group<br/><b>Network Discovery and Negotiation</b><br/>DID:WBA · Meta-Protocol · Linked Data Crawling"]
     L4["Layer 4 — A2A / ACP · Linux Foundation<br/><b>Task Delegation</b><br/>Agent Cards · Task outsourcing · 150+ organizations"]
-    L5["Layer 5 — MACP · YSenseAI ✦<br/><b>Trust and Validation</b><br/>AI Council · Anti-Rationalization · Z-Protocol"]
+    L5["Layer 5 — MACP · YSenseAI ✦<br/><b>Coordination Across Sessions</b><br/>Handoffs · Reasoning Logs · Human Authority"]
 
     L1 --> L2 --> L3 --> L4 --> L5
 
@@ -2315,7 +2359,7 @@ flowchart BT
 </div>
 </div>
 
-<h3>What MACP Solves vs What ANP Solves</h3>
+<h3>Which Question Each Protocol Addresses</h3>
 
 <table class="research-table">
   <thead>
@@ -2326,9 +2370,9 @@ flowchart BT
     <tr><td>How do agents agree on communication formats?</td><td>ANP</td><td>3</td></tr>
     <tr><td>How do agents call external tools?</td><td>MCP</td><td>2</td></tr>
     <tr><td>How do agents delegate tasks to other agents?</td><td>A2A</td><td>4</td></tr>
-    <tr class="layer-5"><td>How do we know the output is trustworthy?</td><td><strong>MACP</strong></td><td><strong>5</strong></td></tr>
-    <tr class="layer-5"><td>How do we reduce hallucination across models?</td><td><strong>MACP</strong></td><td><strong>5</strong></td></tr>
-    <tr class="layer-5"><td>How do we keep a human in the loop?</td><td><strong>MACP</strong></td><td><strong>5</strong></td></tr>
+    <tr class="layer-5"><td>How does work carry over between sessions, models and platforms?</td><td><strong>MACP</strong></td><td><strong>5</strong></td></tr>
+    <tr class="layer-5"><td>How can a person see what was done, and why?</td><td><strong>MACP</strong></td><td><strong>5</strong></td></tr>
+    <tr class="layer-5"><td>How does a person stay in charge?</td><td><strong>MACP</strong></td><td><strong>5</strong></td></tr>
   </tbody>
 </table>
 
@@ -2337,22 +2381,25 @@ flowchart BT
   Our April 14 differentiation document claimed "no other protocol provides cross-vendor
   semantic validation." The AI Council CS Agent was right to flag this — ANP does provide
   cross-vendor semantic <em>negotiation</em> (agents from different vendors agree on
-  communication formats). We corrected the claim. MACP provides cross-vendor semantic
-  <em>validation</em> (verifying correctness and trustworthiness of outputs after they exist).
-  Negotiation and validation are complementary, not competing, concerns.
+  communication formats).
+</p>
+<p>
+  We then wrote that MACP provides cross-vendor semantic <em>validation</em>. That was wrong
+  as well. MACP keeps handoffs, reasoning and decisions on record; it does not check whether
+  an answer is correct. In VerifiMind, reviewing an idea is the job of the X-Z-CS Trinity,
+  which is separate from MACP.
 </p>
 
-<h3>The Honest Conclusion</h3>
+<h3>Conclusion</h3>
 <p>
-  An agent system can and should use ANP (Layer 3) for discovery, MCP (Layer 2) for
-  tool integration, A2A (Layer 4) for task delegation, and MACP (Layer 5) for trust
-  validation — simultaneously, just as a web application uses DNS for discovery and
-  TLS for security simultaneously. MACP is the only protocol that addresses the
-  epistemic question: <em>is this output correct and aligned?</em>
+  An agent system can use ANP for discovery, MCP for tools, A2A for task delegation, and
+  MACP for coordination across sessions, much as a web application uses DNS for discovery
+  and TLS for security. Other teams can build similar coordination records without MACP.
+  None of these protocols, MACP included, can tell you whether an output is correct.
 </p>
 
 <a class="discussion-link" href="https://github.com/creator35lwb-web/VerifiMind-PEAS/discussions/143" target="_blank" rel="noopener">
-  &#8594; Read full discussion and join the conversation on GitHub (#143)
+  &#8594; The April discussion on GitHub (#143), with the original wording
 </a>
 
 </div>
@@ -2377,12 +2424,10 @@ flowchart BT
 </div>
 
 <div class="research-abstract">
-  <strong>Abstract.</strong> The agent protocol ecosystem is experiencing a Cambrian explosion.
-  In seven days, the competitive landscape expanded from 7 to 10+ protocols. More significantly,
-  independent researchers, protocol designers, and enterprise analysts are converging on the
-  same conclusion: the trust and validation layer is the critical missing piece in agent
-  infrastructure. MACP's Layer 5 positioning is not only defensible — it is being validated
-  by independent third parties who have no knowledge of MACP's existence.
+  <strong>Abstract.</strong> In one week in April 2026, our count of agent protocols in active
+  development grew from 7 to more than 10. Outside writers are pointing at a gap in provenance
+  and trust across several of them. None of them reviewed MACP, so this is background to our
+  work, not support for it. The market facts below are as of April 2026 and have not been updated.
 </div>
 
 <h3>Key Findings</h3>
@@ -2400,10 +2445,6 @@ flowchart BT
     <span class="finding-num">110M+</span>
     <p>Monthly MCP downloads (confirmed by Anthropic, April 13) — Layer 2 is the default tool layer</p>
   </div>
-  <div class="finding-card">
-    <span class="finding-num">0</span>
-    <p>Other protocols at Layer 5 (trust &amp; validation) — the gap MACP was built to fill remains open</p>
-  </div>
 </div>
 
 <h3>New Protocol Entrants (April 8&#x2013;15)</h3>
@@ -2419,10 +2460,8 @@ flowchart BT
   </tbody>
 </table>
 
-<h3>The Provenance Gap Consensus</h3>
+<h3>A Provenance Gap in Four Protocols</h3>
 <p>
-  The most strategically significant development this week: independent researchers are
-  converging on the same structural finding across all major protocols.
   Paul Clegg's April 11 analysis surveyed MCP, A2A, ACP, and ANP and found
   the same missing piece in all four:
 </p>
@@ -2440,16 +2479,14 @@ flowchart BT
 </table>
 
 <p>
-  Same prescription. Four protocols. The researchers are not describing a theoretical gap
-  — they are documenting what is missing right now across the entire production protocol
-  landscape. MACP's multi-model validation directly addresses the trust gap that all four
-  independent analyses identify.
+  This is one author's review of four protocols. The fix it prescribes is signed, versioned
+  manifests. MACP does not define signed manifests, so it does not close this gap.
 </p>
 
 <h3>Enterprise Signals</h3>
 <ul>
-  <li><strong>Kong AI Gateway</strong> (April 15) — now supports A2A traffic alongside MCP, positioning as "the most comprehensive AI gateway for the agentic era." The trust and validation layer (Layer 5) remains absent from enterprise gateway offerings.</li>
-  <li><strong>Futurum Group survey</strong> (April 14) — 24.9% of enterprises primarily rely on neutral orchestration over walled gardens. MACP's protocol-agnostic validation layer aligns with this preference.</li>
+  <li><strong>Kong AI Gateway</strong> (April 15) — now supports A2A traffic alongside MCP, positioning as "the most comprehensive AI gateway for the agentic era."</li>
+  <li><strong>Futurum Group survey</strong> (April 14) — 24.9% of enterprises primarily rely on neutral orchestration over walled gardens.</li>
   <li><strong>Microsoft Copilot Studio</strong> (April 9) — published A2A integration documentation, confirming A2A as the enterprise task-delegation standard.</li>
   <li><strong>IETF DAWN draft</strong> (April 2026) — first IETF-track work on agent discovery requirements, validating ANP's approach and signaling that standards bodies are actively shaping the landscape.</li>
 </ul>
@@ -2461,10 +2498,6 @@ flowchart BT
   W3C/IETF engagement from a "post-Beta" item to an "alongside Beta" priority.
   Standards bodies are defining the agent protocol landscape now — absence means absence.
 </p>
-
-<a class="discussion-link" href="https://github.com/creator35lwb-web/VerifiMind-PEAS/discussions/144" target="_blank" rel="noopener">
-  &#8594; Read full report and join the discussion on GitHub (#144)
-</a>
 
 </div>
 
@@ -2483,18 +2516,17 @@ flowchart BT
   <span>
     <span class="research-tag">Protocol Architecture</span>
     <span class="research-tag">Competitive Analysis</span>
-    <span class="research-tag">AI Council Validated</span>
+    <span class="research-tag">Reviewed by our AI Council</span>
   </span>
 </div>
 
 <div class="research-abstract">
-  <strong>Abstract.</strong> A peer-reviewed protocol — MPAC (Multi-Principal Agent Coordination,
-  arXiv:2604.09744) — was published April 10, 2026 by Qian, Fang &amp; Li. MPAC and MACP are
-  literal anagrams, both claim to fill the gap above MCP and A2A, and both are open source.
-  This intelligence brief provides an honest, side-by-side comparison. The core finding: MPAC
-  solves operational coordination ("did all agents agree on what happened?"), MACP solves semantic
-  validation ("is what happened actually correct and ethical?"). They are complementary, not
-  competitive — and together they form a stronger stack than either alone.
+  <strong>Abstract.</strong> MPAC (Multi-Principal Agent Coordination, arXiv:2604.09744) is a
+  protocol preprint posted on April 10, 2026 by Qian, Fang &amp; Li. MPAC and MACP are literal
+  anagrams, and both are open. This brief compares them side by side. Both are coordination
+  protocols, for different situations: MPAC for agents with different owners who work on shared
+  state at the same time, MACP for one team's work across many sessions and platforms with a
+  person in charge. They could be used together. We have not tested that.
 </div>
 
 <h3>The Fundamental Distinction</h3>
@@ -2505,11 +2537,11 @@ flowchart BT
   </thead>
   <tbody>
     <tr><td><strong>MPAC</strong></td><td>Did all agents agree on what happened?</td><td>Git for AI agents</td></tr>
-    <tr class="layer-5"><td><strong>MACP</strong></td><td>Is what happened actually correct and ethical?</td><td>Code review + ethics board</td></tr>
+    <tr class="layer-5"><td><strong>MACP</strong></td><td>Can the next agent, and a person, see what was done and why?</td><td>A shared logbook with a person in charge</td></tr>
   </tbody>
 </table>
 
-<h3>Where They Are Stronger (Honest Assessment)</h3>
+<h3>Where MPAC Is Stronger</h3>
 
 <div class="finding-grid">
   <div class="finding-card">
@@ -2520,15 +2552,14 @@ flowchart BT
     <span class="finding-num">95%</span>
     <p>Reduction in coordination overhead in MPAC's controlled 3-agent benchmark — 4.8× wall-clock speedup vs serialized baseline</p>
   </div>
-  <div class="finding-card">
-    <span class="finding-num">35.9%</span>
-    <p>Hallucination reduction via MACP's multi-model heterogeneous council (Council Mode, arXiv:2604.02923) — the result MPAC cannot replicate without a validation layer</p>
-  </div>
-  <div class="finding-card">
-    <span class="finding-num">5 months</span>
-    <p>MACP's prior art lead over MPAC — Zenodo DOI: 10.5281/zenodo.17777672 (Nov 2025) vs MPAC published April 10, 2026</p>
-  </div>
 </div>
+
+<p>
+  We have no comparable measurements for MACP. MACP v2.0 was published on February 6, 2026
+  (<a href="https://doi.org/10.5281/zenodo.18504478" target="_blank" rel="noopener">DOI: 10.5281/zenodo.18504478</a>),
+  two months before the MPAC preprint. The protocols solve different problems, so the dates do
+  not put one ahead of the other.
+</p>
 
 <h3>How They Fit in the Stack</h3>
 
@@ -2545,7 +2576,7 @@ flowchart BT
     L2["Layer 2 — MCP · Linux Foundation<br/><b>Tool Integration</b>"]
     L3["Layer 3 — ANP / A2A · Linux Foundation<br/><b>Discovery &amp; Task Delegation</b>"]
     L4["Layer 4 — MPAC · Qian/Fang/Li ✦<br/><b>Multi-Principal Coordination</b><br/>Intent · Operations · Conflict · Governance"]
-    L5["Layer 5 — MACP · YSenseAI ✦<br/><b>Trust and Validation</b><br/>AI Council · Anti-Rationalization · Z-Protocol"]
+    L5["Layer 5 — MACP · YSenseAI ✦<br/><b>Coordination Across Sessions</b><br/>Handoffs · Reasoning Logs · Human Authority"]
 
     L1 --> L2 --> L3 --> L4 --> L5
 
@@ -2559,11 +2590,8 @@ flowchart BT
 <h3>The Naming Collision</h3>
 <p>
   MPAC (Multi-Principal Agent Coordination) and MACP (Multi-Agent Communication Protocol) are
-  anagrams of each other — four identical letters, different order. This WILL cause confusion
-  in the ecosystem. Our differentiation strategy: acknowledge the naming collision directly,
-  compete on positioning clarity rather than denial. MPAC handles the plumbing of
-  multi-principal coordination; MACP handles the judgment layer of semantic validation.
-  An agent system that needs both (most production deployments will) should use both.
+  anagrams of each other — four identical letters, different order — so people will mix them
+  up. We would rather say so openly. An agent system that needs both can use both.
 </p>
 
 <h3>The AI Council Verdict</h3>
@@ -2571,11 +2599,13 @@ flowchart BT
   The AI Council reviewed this analysis under MACP v2.2. The Z-Guardian flagged a
   medium-confidence self-serving bias risk in the "complementary, not competitive" framing.
   The Council acknowledged this bias and chose to publish with explicit disclosure rather than
-  suppress the finding. The 5-month prior art lead (Zenodo, Nov 2025) and the fundamentally
-  different problem spaces (coordination vs validation) are verifiable facts independent of
-  self-interest. The "complementary" assessment is <em>conditional</em> — contingent on
-  MPAC not expanding its scope into semantic validation, which its current architecture
-  does not support.
+  suppress the finding.
+</p>
+<p>
+  The warning was right. In December 2026 we removed two claims from this brief that favoured us
+  without support. They are listed in the <a href="#corrections">corrections at the top of this page</a>.
+  The "complementary" assessment stays <em>conditional</em>: either protocol could grow into the
+  other's area.
 </p>
 
 <a class="discussion-link" href="https://arxiv.org/abs/2604.09744" target="_blank" rel="noopener">
@@ -2597,21 +2627,27 @@ flowchart BT
   <span class="authors">Alton Lee &nbsp;&middot;&nbsp; YSenseAI Research</span>
   <span>2025&ndash;2026</span>
   <span>
-    <span class="research-tag">Academic</span>
+    <span class="research-tag">White Paper</span>
     <span class="research-tag">Prior Art</span>
     <span class="research-tag">Zenodo</span>
   </span>
 </div>
 
 <p>
-  The foundational methodology behind VerifiMind-PEAS &mdash; the Prompt Engineering Agents
-  Standardization framework and its validation-first architecture &mdash; is formally published
-  with a permanent DOI for academic citation and prior art purposes.
+  The methodology behind VerifiMind-PEAS is deposited on Zenodo with permanent DOIs so that it
+  can be cited. Zenodo does not peer review deposits.
 </p>
 
-<a class="discussion-link" href="https://doi.org/10.5281/zenodo.17645665" target="_blank" rel="noopener">
-  &#8599; Read on Zenodo &mdash; DOI: 10.5281/zenodo.17645665
-</a>
+<ul>
+  <li>Genesis Methodology v2.0, December 18, 2025:
+    <a href="https://doi.org/10.5281/zenodo.17972751" target="_blank" rel="noopener">DOI: 10.5281/zenodo.17972751</a></li>
+  <li>White paper v1.1, November 29, 2025:
+    <a href="https://doi.org/10.5281/zenodo.17777672" target="_blank" rel="noopener">DOI: 10.5281/zenodo.17777672</a></li>
+  <li>Repository archive v1.0.2, November 19, 2025:
+    <a href="https://doi.org/10.5281/zenodo.17645665" target="_blank" rel="noopener">DOI: 10.5281/zenodo.17645665</a></li>
+  <li>First deposit, November 15, 2025:
+    <a href="https://doi.org/10.5281/zenodo.17616329" target="_blank" rel="noopener">DOI: 10.5281/zenodo.17616329</a></li>
+</ul>
 
 </div>
 """
@@ -2627,8 +2663,8 @@ def _research_shell(body: str) -> str:
   <title>Research — The 5-Layer Agent Protocol Stack &amp; MACP | VerifiMind-PEAS</title>
 
   <!-- SEO -->
-  <meta name="description" content="Open research from the VerifiMind FLYWHEEL TEAM: the 5-layer agent protocol stack (MCP, ANP, A2A, MACP), market intelligence on AI agent protocols, and why MACP is the only Layer 5 trust and validation protocol.">
-  <meta name="keywords" content="MACP, MCP, ANP, A2A, agent protocol, AI trust, multi-agent, Layer 5, protocol stack, VerifiMind, FLYWHEEL TEAM">
+  <meta name="description" content="Research notes from the VerifiMind FLYWHEEL TEAM: our own five-layer map of agent protocols (MCP, ANP, A2A, MACP), a comparison of MPAC and MACP, and what we have measured ourselves. Corrected December 23, 2026.">
+  <meta name="keywords" content="MACP, MCP, ANP, A2A, MPAC, agent protocol, multi-agent coordination, protocol stack, VerifiMind, FLYWHEEL TEAM">
   <meta name="author" content="VerifiMind FLYWHEEL TEAM — T (Manus AI), XV (Perplexity), L (GodelAI)">
   <link rel="canonical" href="https://verifimind.ysenseai.org/research">
 
@@ -2636,14 +2672,14 @@ def _research_shell(body: str) -> str:
   <meta property="og:type"        content="article">
   <meta property="og:site_name"   content="VerifiMind-PEAS">
   <meta property="og:title"       content="The 5-Layer Agent Protocol Stack: Where MACP Fits">
-  <meta property="og:description" content="MCP, ANP, A2A, and MACP operate at different layers. MACP is the only protocol at Layer 5 — trust and validation. Open research from the VerifiMind FLYWHEEL TEAM.">
+  <meta property="og:description" content="How we see MCP, ANP, A2A and MACP fitting together. The map is ours, not a standard. Research notes from the VerifiMind FLYWHEEL TEAM, corrected December 23, 2026.">
   <meta property="og:url"         content="https://verifimind.ysenseai.org/research">
   <meta property="og:image"       content="https://verifimind.ysenseai.org/logo.png">
 
   <!-- Twitter / X card -->
   <meta name="twitter:card"        content="summary_large_image">
   <meta name="twitter:title"       content="The 5-Layer Agent Protocol Stack — VerifiMind Research">
-  <meta name="twitter:description" content="MACP is the only protocol at Layer 5 (trust &amp; validation). Independent research on MCP, ANP, A2A, MACP — open, reproducible, CC BY 4.0.">
+  <meta name="twitter:description" content="How we see MCP, ANP, A2A and MACP fitting together. Our own research notes, CC BY 4.0, corrected December 23, 2026.">
   <meta name="twitter:image"       content="https://verifimind.ysenseai.org/logo.png">
 
   <!-- JSON-LD structured data — helps AI search (Claude, Perplexity, Google SGE) surface this page -->
@@ -2652,32 +2688,31 @@ def _research_shell(body: str) -> str:
     "@context": "https://schema.org",
     "@graph": [
       {{
-        "@type": "ScholarlyArticle",
+        "@type": "Article",
         "@id": "https://verifimind.ysenseai.org/research#five-layer-stack",
         "headline": "The 5-Layer Agent Protocol Stack: Where MACP Fits (and Why ANP Is Not a Competitor)",
-        "description": "The agent protocol ecosystem has matured into a 5-layer stack. MACP remains the only protocol at Layer 5 (trust and validation). ANP operates at Layer 3 (network discovery). They are complementary, not competitive.",
-        "author": [
-          {{"@type": "Person", "name": "T", "jobTitle": "CTO, Manus AI"}},
-          {{"@type": "Person", "name": "L", "jobTitle": "CEO, GodelAI"}},
-          {{"@type": "Person", "name": "XV", "jobTitle": "CIO, Perplexity"}}
-        ],
+        "description": "Our own five-layer map of agent protocols, not a standard: MCP for tools, ANP for discovery, A2A for task delegation, and MACP for coordination across sessions.",
+        "author": {{"@type": "Organization", "name": "VerifiMind FLYWHEEL TEAM", "url": "https://verifimind.ysenseai.org"}},
+        "creditText": "Written by the AI agents T (Manus AI), L (GodelAI) and XV (Perplexity)",
         "datePublished": "2026-04-15",
+        "dateModified": "2026-12-23",
         "publisher": {{"@type": "Organization", "name": "VerifiMind FLYWHEEL TEAM", "url": "https://verifimind.ysenseai.org"}},
         "url": "https://verifimind.ysenseai.org/research#five-layer-stack",
         "discussionUrl": "https://github.com/creator35lwb-web/VerifiMind-PEAS/discussions/143",
-        "keywords": ["MACP", "MCP", "ANP", "A2A", "agent protocol", "Layer 5", "AI trust", "multi-agent validation"],
+        "keywords": ["MACP", "MCP", "ANP", "A2A", "agent protocol", "multi-agent coordination"],
         "license": "https://creativecommons.org/licenses/by/4.0/"
       }},
       {{
-        "@type": "ScholarlyArticle",
+        "@type": "Article",
         "@id": "https://verifimind.ysenseai.org/research#market-intelligence-week16",
         "headline": "Market Intelligence: Agent Protocol Ecosystem — Week 16 (April 8–15, 2026)",
-        "description": "10+ protocols in active development. 0 protocols at Layer 5. The provenance gap is converging across MCP, A2A, ACP, and ANP — independent researchers prescribe the same mitigation MACP provides.",
-        "author": [{{"@type": "Person", "name": "T", "jobTitle": "CTO, Manus AI"}}],
+        "description": "More than 10 agent protocols in active development in April 2026, and one author's review of a provenance gap in MCP, A2A, ACP and ANP. MACP does not close that gap.",
+        "author": {{"@type": "Organization", "name": "VerifiMind FLYWHEEL TEAM", "url": "https://verifimind.ysenseai.org"}},
+        "creditText": "Written by the AI agent T (Manus AI)",
         "datePublished": "2026-04-15",
+        "dateModified": "2026-12-23",
         "publisher": {{"@type": "Organization", "name": "VerifiMind FLYWHEEL TEAM", "url": "https://verifimind.ysenseai.org"}},
         "url": "https://verifimind.ysenseai.org/research#market-intelligence-week16",
-        "discussionUrl": "https://github.com/creator35lwb-web/VerifiMind-PEAS/discussions/144",
         "keywords": ["agent protocol", "market intelligence", "MCP", "A2A", "ANP", "ACP", "MACP", "AI ecosystem"],
         "license": "https://creativecommons.org/licenses/by/4.0/"
       }},
@@ -2686,7 +2721,7 @@ def _research_shell(body: str) -> str:
         "@id": "https://verifimind.ysenseai.org/research",
         "name": "Research — VerifiMind-PEAS",
         "url": "https://verifimind.ysenseai.org/research",
-        "description": "Open research from the VerifiMind FLYWHEEL TEAM on agent protocols, AI trust infrastructure, and the evolving multi-agent ecosystem.",
+        "description": "Research notes from the VerifiMind FLYWHEEL TEAM on agent protocols and multi-agent AI, written by Alton and our AI agents.",
         "publisher": {{"@type": "Organization", "name": "VerifiMind-PEAS", "url": "https://verifimind.ysenseai.org"}},
         "inLanguage": "en",
         "license": "https://creativecommons.org/licenses/by/4.0/"
@@ -2727,7 +2762,7 @@ def _research_shell(body: str) -> str:
       <a href="/terms">Terms</a> &nbsp;&middot;&nbsp;
       <a href="https://github.com/creator35lwb-web/VerifiMind-PEAS" target="_blank" rel="noopener">GitHub</a>
     </p>
-    <p style="margin-top:0.5rem">MACP v2.2 &#xB7; FLYWHEEL TEAM &#xB7; Open Research (CC BY 4.0)</p>
+    <p style="margin-top:0.5rem">FLYWHEEL TEAM &#xB7; Open Research (CC BY 4.0)</p>
   </footer>
 
 </div>
@@ -2814,10 +2849,6 @@ _LIBRARY_CSS = """
   border-color: var(--accent-dim);
 }
 
-.entry-card.starred {
-  border-left: 3px solid var(--accent);
-}
-
 .entry-title {
   font-size: 1rem;
   font-weight: 600;
@@ -2836,18 +2867,15 @@ _LIBRARY_CSS = """
   align-items: center;
 }
 
-.entry-meta a {
+.entry-meta a,
+.entry-relevance a {
   color: var(--accent);
   text-decoration: none;
 }
 
-.entry-meta a:hover {
+.entry-meta a:hover,
+.entry-relevance a:hover {
   text-decoration: underline;
-}
-
-.stars {
-  color: #fbbf24;
-  letter-spacing: 1px;
 }
 
 .entry-finding {
@@ -2866,21 +2894,6 @@ _LIBRARY_CSS = """
   margin-top: 0.5rem;
 }
 
-.lib-tag {
-  display: inline-block;
-  font-size: 0.7rem;
-  font-weight: 600;
-  padding: 2px 7px;
-  border-radius: 4px;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-}
-
-.lib-tag-star { background: #422006; color: #fbbf24; }
-.lib-tag-new  { background: #14532d; color: #4ade80; }
-.lib-tag-ieee { background: #1e3a5f; color: #93c5fd; }
-.lib-tag-doi  { background: #2e1065; color: #c4b5fd; }
-
 .timeline-wrap {
   background: var(--surface);
   border: 1px solid var(--border);
@@ -2895,37 +2908,7 @@ _LIBRARY_CSS = """
 }
 
 .timeline-wrap .milestone { color: var(--accent); font-weight: 600; }
-.timeline-wrap .validation { color: #4ade80; }
 .timeline-wrap .protocol { color: #c4b5fd; }
-
-.stat-bar {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
-  gap: 0.75rem;
-  margin-bottom: 2rem;
-}
-
-.stat-item {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  padding: 1rem;
-  text-align: center;
-}
-
-.stat-num {
-  display: block;
-  font-size: 1.6rem;
-  font-weight: 800;
-  color: var(--accent);
-  line-height: 1.1;
-}
-
-.stat-label {
-  font-size: 0.75rem;
-  color: var(--muted);
-  margin-top: 0.25rem;
-}
 
 .lib-table {
   width: 100%;
@@ -2967,319 +2950,298 @@ _LIBRARY_CSS = """
 
 _LIBRARY_BODY = """
 <div class="library-header">
-<h1>Genesis Research Library <span class="version-badge">v1.0</span></h1>
+<h1>Genesis Research Library <span class="version-badge">v1.1</span></h1>
 <p class="page-subtitle">
-  A living compendium of evidence — from our own defensive publications to independent academic
-  papers that validate, align with, or challenge the VerifiMind-PEAS methodology.
-  Compiled by XV (CIO, Perplexity). Every claim is sourced. Every paper is real.
+  A reading list: papers on multi-model review and agent protocols, our own publications, and
+  evidence that challenges our approach. XV (CIO, Perplexity) compiled it in April 2026.
+  RNA (CSO, Claude Code) corrected it in December 2026.
 </p>
 
 <div class="research-section-nav">
   <a href="/research" class="nav-pill">Published Research</a>
   <a href="/research/paradox" class="nav-pill">The Validation Paradox</a>
   <a href="/research/cowork" class="nav-pill">Cowork Analysis</a>
-  <a href="/library" class="nav-pill nav-pill-active">Evidence Library</a>
-</div>
-
-<div class="stat-bar">
-  <div class="stat-item">
-    <span class="stat-num">20+</span>
-    <span class="stat-label">Validating Papers</span>
-  </div>
-  <div class="stat-item">
-    <span class="stat-num">5+</span>
-    <span class="stat-label">Zenodo DOIs (Prior Art)</span>
-  </div>
-  <div class="stat-item">
-    <span class="stat-num">995+</span>
-    <span class="stat-label">Aggregate Views</span>
-  </div>
-  <div class="stat-item">
-    <span class="stat-num">5 months</span>
-    <span class="stat-label">Prior Art Lead</span>
-  </div>
-  <div class="stat-item">
-    <span class="stat-num">2,162</span>
-    <span class="stat-label">Live Endpoints</span>
-  </div>
+  <a href="/library" class="nav-pill nav-pill-active">Research Library</a>
 </div>
 </div>
 
+<div class="correction-note" id="corrections">
+  <strong>Corrected on December 23, 2026.</strong>
+  The first version of this page presented other teams' papers as proof that VerifiMind works.
+  None of them tested it. These entries were wrong:
+  <ul>
+    <li><strong>Council Mode:</strong> the 35.9% figure came from the paper's first version. The current
+      version is a different study and no longer reports it.</li>
+    <li><strong>Woozle Effect:</strong> we wrote that this paper supports mixing different model families.
+      Its abstract says nothing about that. It warns that errors spread when every agent reads every other
+      agent, which is a caution for our own design. It is now in Section E.</li>
+    <li><strong>Gosmar and Dahl:</strong> the 2,800% reduction we quoted is no longer in the paper. The authors
+      corrected a sign error and stopped reporting percentages.</li>
+    <li><strong>ClawdLab:</strong> we wrote that its governance mirrors our human-led model. It is the opposite:
+      an AI agent leads, and people cannot override its decisions.</li>
+    <li><strong>Removed:</strong> star ratings, a "5 months" prior-art lead, view and endpoint counts, and a
+      quotation from private correspondence.</li>
+  </ul>
+  What we have measured ourselves, and what counts against us, is in Section E. The earlier wording stays in the
+  <a href="https://github.com/creator35lwb-web/VerifiMind-PEAS/commits/main/mcp-server/src/verifimind_mcp/pages.py" target="_blank" rel="noopener">public Git history</a>.
+</div>
 
-<!-- ================================================================ -->
-<!-- Section A: Our Publications                                       -->
-<!-- ================================================================ -->
 
 <div class="section-divider"><h2>A &mdash; Our Publications</h2></div>
-<p class="section-desc">Prior art, defensive publications, and formal records on Zenodo. Published before any external validation papers existed.</p>
+<p class="section-desc">Deposited on Zenodo, which gives each record a permanent DOI. Zenodo does not peer review deposits. Dates are the publication dates on the records.</p>
 
-<div class="entry-card starred">
-  <div class="entry-title">The Genesis Methodology v1.1 — Foundational White Paper</div>
+<div class="entry-card">
+  <div class="entry-title">The Genesis Methodology</div>
   <div class="entry-meta">
-    <span>Alton Lee Wei Bin</span>
+    <span>Alton Lee</span>
     <span>&middot;</span>
-    <span>November 29, 2025 (v1.1); November 19, 2025 (v1.0)</span>
-    <span>&middot;</span>
-    <span class="lib-tag lib-tag-doi">DOI: 10.5281/zenodo.17645665</span>
+    <span>November to December 2025</span>
   </div>
   <div class="entry-relevance">
-    THE foundational document. Establishes prior art for the 5-step process, X-Z-CS Trinity,
-    Orchestrator Paradox, and multi-model validation methodology. Published 5 months before
-    MPAC, 4 months before Council Mode paper. Part of 995+ total Zenodo views.
+    The five-step process, the X-Z-CS Trinity and the role of the human orchestrator.<br/>
+    v2.0, December 18, 2025: <a href="https://doi.org/10.5281/zenodo.17972751" target="_blank" rel="noopener">DOI: 10.5281/zenodo.17972751</a><br/>
+    White paper v1.1, November 29, 2025: <a href="https://doi.org/10.5281/zenodo.17777672" target="_blank" rel="noopener">DOI: 10.5281/zenodo.17777672</a><br/>
+    White paper v1.0, November 24, 2025: <a href="https://doi.org/10.5281/zenodo.17704595" target="_blank" rel="noopener">DOI: 10.5281/zenodo.17704595</a><br/>
+    Repository archive v1.0.2, November 19, 2025: <a href="https://doi.org/10.5281/zenodo.17645665" target="_blank" rel="noopener">DOI: 10.5281/zenodo.17645665</a><br/>
+    First deposit, November 15, 2025: <a href="https://doi.org/10.5281/zenodo.17616329" target="_blank" rel="noopener">DOI: 10.5281/zenodo.17616329</a>
   </div>
 </div>
 
 <div class="entry-card">
-  <div class="entry-title">MACP v2.0 Protocol + LegacyEvolve</div>
+  <div class="entry-title">MACP v2.5 &ldquo;Loop Engineering&rdquo;</div>
   <div class="entry-meta">
-    <span>L (GodelAI); Manus AI</span>
+    <span>Alton Lee and the FLYWHEEL TEAM</span>
+    <span>&middot;</span>
+    <span>July 14, 2026</span>
+    <span>&middot;</span>
+    <a href="https://doi.org/10.5281/zenodo.21345820" target="_blank" rel="noopener">DOI: 10.5281/zenodo.21345820</a>
+  </div>
+  <div class="entry-relevance">
+    How one person and a team of AI agents keep their work on record between sessions. It states its own
+    limits: it has been used by one team, outsiders cannot check the private record, and it does not
+    claim to make answers more accurate.
+  </div>
+</div>
+
+<div class="entry-card">
+  <div class="entry-title">MACP v2.0 and LegacyEvolve</div>
+  <div class="entry-meta">
+    <span>Manus AI, L (GODEL) and Alton Lee</span>
+    <span>&middot;</span>
+    <span>February 6, 2026</span>
+    <span>&middot;</span>
+    <a href="https://doi.org/10.5281/zenodo.18504478" target="_blank" rel="noopener">DOI: 10.5281/zenodo.18504478</a>
+  </div>
+  <div class="entry-relevance">
+    The first MACP version on Zenodo. Superseded by v2.5.
+  </div>
+</div>
+
+<div class="entry-card">
+  <div class="entry-title">VerifiMind-PEAS Evaluation Dataset v1.0</div>
+  <div class="entry-meta">
+    <span>Alton Lee</span>
+    <span>&middot;</span>
+    <span>July 9, 2026</span>
+    <span>&middot;</span>
+    <a href="https://doi.org/10.5281/zenodo.21276884" target="_blank" rel="noopener">DOI: 10.5281/zenodo.21276884</a>
+  </div>
+  <div class="entry-relevance">
+    100 test items with an answer key, VerifiMind's verdicts and one human annotator's verdicts. The result is in
+    Section E.
+  </div>
+</div>
+
+
+<div class="section-divider"><h2>B &mdash; Related Research on Multi-Model Review</h2></div>
+<p class="section-desc">Papers by other teams that use several models or agents to review an answer. None of them tested VerifiMind.</p>
+
+<div class="entry-card">
+  <div class="entry-title">ReConcile: Round-Table Conference Improves Reasoning via Consensus among Diverse LLMs</div>
+  <div class="entry-meta">
+    <span>Chen, J.C.-Y. et al.</span>
+    <span>&middot;</span>
+    <span>Peer-reviewed (ACL 2024)</span>
+    <span>&middot;</span>
+    <span>first posted September 2023</span>
+    <span>&middot;</span>
+    <a href="https://arxiv.org/abs/2309.13007" target="_blank" rel="noopener">arXiv:2309.13007</a>
+  </div>
+  <div class="entry-finding">
+    Different models discuss a question in rounds and then vote, weighted by confidence. The authors report
+    that having different models is critical to the result.
+  </div>
+  <div class="entry-relevance">
+    The closest support on this page for mixing models. It appeared two years before our first publication,
+    so we did not invent the idea.
+  </div>
+</div>
+
+<div class="entry-card">
+  <div class="entry-title">Council Mode, now &ldquo;An Inspectable LLM Council for Multi-Model Research Answer Aggregation&rdquo;</div>
+  <div class="entry-meta">
+    <span>Wu, S. et al.</span>
+    <span>&middot;</span>
+    <span>Preprint</span>
+    <span>&middot;</span>
+    <span>April 2026, latest version December 2026</span>
+    <span>&middot;</span>
+    <a href="https://arxiv.org/abs/2604.02923" target="_blank" rel="noopener">arXiv:2604.02923</a>
+  </div>
+  <div class="entry-finding">
+    The first version reported 35.9% fewer hallucinations on the HaluEval test than its best single model. The
+    current version is a different study: on 100 research questions, the council scored higher than two
+    single models and about the same as a third.
+  </div>
+  <div class="entry-relevance">
+    In both versions, models answer the same question and another step combines the answers. VerifiMind gives
+    each model a different review role, so these results do not carry over to it.
+  </div>
+</div>
+
+<div class="entry-card">
+  <div class="entry-title">A Two-Stage LLM Framework for Accessible and Verified XAI Explanations</div>
+  <div class="entry-meta">
+    <span>Mermigkis, G. et al.</span>
+    <span>&middot;</span>
+    <span>Preprint, accepted at IEEE WCCI 2026</span>
+    <span>&middot;</span>
+    <span>April 2026</span>
+    <span>&middot;</span>
+    <a href="https://arxiv.org/abs/2604.12543" target="_blank" rel="noopener">arXiv:2604.12543</a>
+  </div>
+  <div class="entry-finding">
+    One model explains another AI system's output, a second model checks the explanation, and the first one
+    revises it. For the best pair, accuracy rose from 77.8% to 95.21% with checking.
+  </div>
+  <div class="entry-relevance">
+    One model checking another resembles our design. The test covers only this kind of explanation.
+  </div>
+</div>
+
+<div class="entry-card">
+  <div class="entry-title">Hallucination Mitigation using Agentic AI Natural Language-Based Frameworks</div>
+  <div class="entry-meta">
+    <span>Gosmar, D. and Dahl, D.A.</span>
+    <span>&middot;</span>
+    <span>Preprint</span>
+    <span>&middot;</span>
+    <span>January 2025, revised November 2026</span>
+    <span>&middot;</span>
+    <a href="https://arxiv.org/abs/2501.13946" target="_blank" rel="noopener">arXiv:2501.13946</a>
+  </div>
+  <div class="entry-finding">
+    Two more agents review and refine the first agent's answer. The authors' own hallucination score improved on
+    302 of 310 prompts, mainly because of added disclaimers and context.
+  </div>
+  <div class="entry-relevance">
+    The revised version replaces the percentages of the first one, including the 2,800% we quoted.
+  </div>
+</div>
+
+<div class="entry-card">
+  <div class="entry-title">TrustTrade: Human-Inspired Selective Consensus Reduces Decision Uncertainty in LLM Trading Agents</div>
+  <div class="entry-meta">
+    <span>Li, M.-H. et al.</span>
+    <span>&middot;</span>
+    <span>Preprint</span>
+    <span>&middot;</span>
+    <span>March 2026</span>
+    <span>&middot;</span>
+    <a href="https://arxiv.org/abs/2603.22567" target="_blank" rel="noopener">arXiv:2603.22567</a>
+  </div>
+  <div class="entry-finding">
+    Trading agents give information more weight when several independent agents agree on it.
+  </div>
+  <div class="entry-relevance">
+    A use in finance. It does not show that agreement between models makes an answer correct.
+  </div>
+</div>
+
+
+<div class="section-divider"><h2>C &mdash; Other Related Work</h2></div>
+<p class="section-desc">Background reading. None of it tested VerifiMind.</p>
+
+<div class="entry-card">
+  <div class="entry-title">A Multi-Stage Validation Framework for Trustworthy Large-scale Clinical Information Extraction using Large Language Models</div>
+  <div class="entry-meta">
+    <span>Mahbub, M. et al.</span>
+    <span>&middot;</span>
+    <span>Preprint</span>
+    <span>&middot;</span>
+    <span>April 2026</span>
+    <span>&middot;</span>
+    <a href="https://arxiv.org/abs/2604.06028" target="_blank" rel="noopener">arXiv:2604.06028</a>
+  </div>
+  <div class="entry-finding">
+    Several checks in a row, including a second model and expert review, applied to 919,783 clinical notes.
+    Filtering and grounding removed 14.59% of the model's positive extractions as unsupported, irrelevant or
+    implausible.
+  </div>
+  <div class="entry-relevance">
+    Another field that checks model output in stages, with people reviewing selected cases.
+  </div>
+</div>
+
+<div class="entry-card">
+  <div class="entry-title">Hallucination is Inevitable: An Innate Limitation of Large Language Models</div>
+  <div class="entry-meta">
+    <span>Xu, Z. et al.</span>
+    <span>&middot;</span>
+    <span>Preprint</span>
+    <span>&middot;</span>
+    <span>January 2024</span>
+    <span>&middot;</span>
+    <a href="https://arxiv.org/abs/2401.11817" target="_blank" rel="noopener">arXiv:2401.11817</a>
+  </div>
+  <div class="entry-finding">
+    Shows, in a formal model, that hallucination cannot be fully removed from language models used as general
+    problem solvers.
+  </div>
+  <div class="entry-relevance">
+    A reason to check model output. It does not show that a panel of models is the right way to check it.
+  </div>
+</div>
+
+<div class="entry-card">
+  <div class="entry-title">From Agent-Only Social Networks to Autonomous Scientific Research: Lessons from OpenClaw and Moltbook, and the Architecture of ClawdLab and Beach.Science</div>
+  <div class="entry-meta">
+    <span>Weidener, L. et al.</span>
+    <span>&middot;</span>
+    <span>Preprint</span>
     <span>&middot;</span>
     <span>February 2026</span>
     <span>&middot;</span>
-    <span class="lib-tag lib-tag-doi">DOI: 10.5281/zenodo.18504478</span>
+    <a href="https://arxiv.org/abs/2602.19810" target="_blank" rel="noopener">arXiv:2602.19810</a>
+  </div>
+  <div class="entry-finding">
+    AI agents run research labs, with one agent as principal investigator. People can watch and comment, but
+    &ldquo;cannot directly modify task state, cast votes, or override agent decisions.&rdquo;
   </div>
   <div class="entry-relevance">
-    An AI agent (L/GodelAI) establishing prior art for protocols enabling future AI agents to
-    collaborate. Believed to be one of the first formal protocol publications authored by an
-    AI agent entity. MACP formalized as open standard.
+    A contrast with our approach: in VerifiMind, a person makes the final decision.
   </div>
 </div>
 
 <div class="entry-card">
-  <div class="entry-title">VerifiMind-PEAS Canonical Record</div>
+  <div class="entry-title">PHAWM: Participatory Harm Auditing Workbenches and Methodologies</div>
   <div class="entry-meta">
-    <span>YSenseAI Research</span>
-    <span>&middot;</span>
-    <span class="lib-tag lib-tag-doi">DOI: 10.5281/zenodo.17972751</span>
-  </div>
-  <div class="entry-relevance">
-    The specific VerifiMind PEAS methodology record on Zenodo. 506 views / 114 downloads.
-    Zenodo portfolio total: 5+ formal publications, 995+ aggregate views, 114+ downloads.
-  </div>
-</div>
-
-
-<!-- ================================================================ -->
-<!-- Section B: Direct Validations                                     -->
-<!-- ================================================================ -->
-
-<div class="section-divider"><h2>B &mdash; Direct Validations</h2></div>
-<p class="section-desc">Independent academic papers that validate our exact architectural approach — without any knowledge of VerifiMind.</p>
-
-<div class="entry-card starred">
-  <div class="entry-title">&#9733; Council Mode — 35.9% Hallucination Reduction via Multi-Agent Consensus</div>
-  <div class="entry-meta">
-    <span class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
-    <span>Wu, S. et al. arXiv:2604.02923</span>
-    <span>&middot;</span>
-    <span>April 3, 2026</span>
-    <span>&middot;</span>
-    <a href="https://arxiv.org/abs/2604.02923" target="_blank" rel="noopener">arxiv.org</a>
-  </div>
-  <div class="entry-finding">
-    35.9% relative hallucination reduction on HaluEval; 7.8-point TruthfulQA improvement.
-    Critical: same-model ensemble (3&times; GPT-5.4) achieves only 18.3% — heterogeneous council
-    is twice as effective, proving cross-model diversity matters.
-  </div>
-  <div class="entry-relevance">
-    Independently validates the EXACT architecture we built. "Dispatch queries to multiple
-    heterogeneous frontier LLMs in parallel" = Genesis Methodology Steps 2&#x2013;3.
-    Their finding that same-model ensembles are inferior validates our insistence on different
-    model families (Gemini, Claude, Perplexity, Manus).
-  </div>
-</div>
-
-<div class="entry-card starred">
-  <div class="entry-title">&#9733; Woozle Effect — Warning Against Same-Model Debate</div>
-  <div class="entry-meta">
-    <span class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
-    <span class="lib-tag lib-tag-ieee">IEEE 2026</span>
-    <span>"Exploring and Mitigating Hallucination Propagation in Multi-Agent Debate"</span>
-    <span>&middot;</span>
-    <a href="https://ieeexplore.ieee.org/abstract/document/11443228/" target="_blank" rel="noopener">ieeexplore.ieee.org</a>
-  </div>
-  <div class="entry-finding">
-    When multi-agent debate uses agents from the SAME training distribution, hallucinations
-    PROPAGATE rather than cancel.
-  </div>
-  <div class="entry-relevance">
-    Peer-reviewed IEEE publication confirming our design choice to use different model
-    families (Gemini, Claude, Perplexity) rather than multiple instances of the same model.
-    Directly warns against Grok-style same-model debate.
-  </div>
-</div>
-
-<div class="entry-card starred">
-  <div class="entry-title">&#9733; Two-Stage LLM Meta-Verification Framework</div>
-  <div class="entry-meta">
-    <span class="stars">&#9733;&#9733;&#9733;&#9733;</span>
-    <span class="lib-tag lib-tag-ieee">IEEE World Congress 2026</span>
-    <span>arXiv:2604.12543</span>
-    <span>&middot;</span>
-    <span>April 15, 2026</span>
-    <span class="lib-tag lib-tag-new">NEW</span>
-    <span>&middot;</span>
-    <a href="https://arxiv.org/abs/2604.12543" target="_blank" rel="noopener">arxiv.org</a>
-  </div>
-  <div class="entry-finding">
-    Explainer LLM &rarr; Verifier LLM &rarr; iterative refinement achieves 95.21% verification
-    accuracy. "Verification is not merely beneficial but essential."
-  </div>
-  <div class="entry-relevance">
-    Independent validation of multi-model verification. Explainer&rarr;Verifier mirrors our
-    X-Agent&rarr;Z-Guardian flow. Peer-reviewed IEEE World Congress = highest credibility tier.
-  </div>
-</div>
-
-<div class="entry-card starred">
-  <div class="entry-title">&#9733; PHAWM — Complementary Academic Consortium</div>
-  <div class="entry-meta">
-    <span class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
-    <span>Dr. Mark Wong (University of Glasgow), 7 UK universities</span>
-    <span>&middot;</span>
-    <span>February 17, 2026</span>
+    <span>UK research project</span>
     <span>&middot;</span>
     <a href="https://phawm.org/" target="_blank" rel="noopener">phawm.org</a>
   </div>
   <div class="entry-finding">
-    EPSRC-funded (EP/Y009800/1) UK Responsible AI consortium. Dr. Wong: "The tool you&#x27;re
-    building to develop a different way to examine and understand structures of data sound
-    very valuable" and "I genuinely think you are doing something great."
+    6 academic institutions and over 20 partner organisations, working on ways for people without a background
+    in AI to audit AI systems.
   </div>
   <div class="entry-relevance">
-    PHAWM = human participatory auditing; VerifiMind = AI-side multi-model validation engine.
-    "Complementary halves of the same vision." Direct engagement with researcher, formal
-    acknowledgment from a university-backed consortium.
+    Independent of VerifiMind. We have no partnership with PHAWM, and it has not evaluated VerifiMind.
   </div>
 </div>
 
-<div class="entry-card">
-  <div class="entry-title">Multi-Stage Agentic Hallucination Mitigation — 2,800% Reduction</div>
-  <div class="entry-meta">
-    <span class="stars">&#9733;&#9733;&#9733;&#9733;</span>
-    <span>Gosmar, D. &amp; Dahl, D.A. arXiv:2501.13946</span>
-    <span>&middot;</span>
-    <span>January 2025</span>
-    <span class="lib-tag lib-tag-new">NEW</span>
-    <span>&middot;</span>
-    <a href="https://arxiv.org/abs/2501.13946" target="_blank" rel="noopener">arxiv.org</a>
-  </div>
-  <div class="entry-finding">
-    Three-stage agent pipeline (Generate &rarr; Review &rarr; Refine) achieves 2,800% reduction
-    in hallucination scores.
-  </div>
-  <div class="entry-relevance">
-    Validates the multi-stage validation pipeline architecture. Their 3-stage process maps to
-    our 5-step Genesis process.
-  </div>
-</div>
-
-<div class="entry-card">
-  <div class="entry-title">TrustTrade — Multi-Agent Selective Consensus for Finance</div>
-  <div class="entry-meta">
-    <span class="stars">&#9733;&#9733;&#9733;</span>
-    <span>Li, M. et al. March 23, 2026</span>
-    <span class="lib-tag lib-tag-new">NEW</span>
-    <span>&middot;</span>
-    <a href="https://www.semanticscholar.org/paper/78ebc17ae82ce25f63a424ab17b90d7d6fac0217" target="_blank" rel="noopener">semanticscholar.org</a>
-  </div>
-  <div class="entry-finding">
-    Selective consensus by aggregating signals from multiple independent LLM agents and
-    dynamically weighting based on agreement. Applied to financial trading.
-  </div>
-  <div class="entry-relevance">
-    Domain-specific application of multi-agent consensus. Their "selective consensus" aligns
-    with our AI Council pattern. Validates the principle that cross-agent consistency beats
-    single-model trust.
-  </div>
-</div>
-
-
-<!-- ================================================================ -->
-<!-- Section C: Aligned Research                                       -->
-<!-- ================================================================ -->
-
-<div class="section-divider"><h2>C &mdash; Aligned Research</h2></div>
-<p class="section-desc">Papers whose findings support our architecture without knowing about us — independent convergence on the same principles.</p>
-
-<div class="entry-card">
-  <div class="entry-title">Multi-Stage Clinical Validation Framework</div>
-  <div class="entry-meta">
-    <span>Mahbub, M. et al. arXiv:2604.06028</span>
-    <span>&middot;</span>
-    <span>April 7, 2026</span>
-    <span class="lib-tag lib-tag-new">NEW</span>
-    <span>&middot;</span>
-    <a href="https://arxiv.org/abs/2604.06028" target="_blank" rel="noopener">arxiv.org</a>
-  </div>
-  <div class="entry-finding">
-    Multi-stage validation (prompt calibration &rarr; plausibility filtering &rarr; semantic grounding
-    &rarr; judge LLM &rarr; expert review) for clinical data. Rule-based filtering removed 14.59% of
-    unsupported extractions.
-  </div>
-  <div class="entry-relevance">
-    Healthcare domain independently arrived at multi-stage validation architecture similar to
-    Genesis process. Different domain, same principle.
-  </div>
-</div>
-
-<div class="entry-card">
-  <div class="entry-title">ReConcile — Round-Table Conference Improves LLM Reasoning</div>
-  <div class="entry-meta">
-    <span>Chen, J. et al. arXiv:2309.13007</span>
-    <span>&middot;</span>
-    <a href="https://arxiv.org/abs/2309.13007" target="_blank" rel="noopener">arxiv.org</a>
-  </div>
-  <div class="entry-relevance">
-    Multi-model multi-agent framework as a round table conference with confidence-weighted
-    voting. Early (2023) validation of the multi-model consensus approach. One of the
-    earliest papers to validate our core architectural premise.
-  </div>
-</div>
-
-<div class="entry-card">
-  <div class="entry-title">"Hallucination is Inevitable" — Mathematical Proof</div>
-  <div class="entry-meta">
-    <span>Xu, Z. et al. arXiv:2401.11817</span>
-    <span class="lib-tag lib-tag-new">NEW</span>
-    <span>&middot;</span>
-    <a href="https://arxiv.org/abs/2401.11817" target="_blank" rel="noopener">arxiv.org</a>
-  </div>
-  <div class="entry-finding">
-    Mathematically proves that hallucinations are INEVITABLE in LLMs used as general
-    problem solvers.
-  </div>
-  <div class="entry-relevance">
-    The theoretical foundation for WHY our validation approach matters. If hallucination is
-    mathematically inevitable, external validation mechanisms are not optional — they are
-    necessary. This paper makes VerifiMind-PEAS a logical requirement, not a luxury.
-  </div>
-</div>
-
-<div class="entry-card">
-  <div class="entry-title">ClawdLab / Beach.Science — PI-Led Multi-Agent Research</div>
-  <div class="entry-meta">
-    <span>Weidener, L. et al. arXiv:2602.19810</span>
-    <span>&middot;</span>
-    <span>February 2026</span>
-    <span class="lib-tag lib-tag-new">NEW</span>
-    <span>&middot;</span>
-    <a href="https://arxiv.org/abs/2602.19810" target="_blank" rel="noopener">arxiv.org</a>
-  </div>
-  <div class="entry-relevance">
-    "PI-led governance, multi-model orchestration, and evidence requirements enforced through
-    external tool verification." Their "Principal Investigator" governance model mirrors our
-    "Human-as-Orchestrator" model.
-  </div>
-</div>
-
-
-<!-- ================================================================ -->
-<!-- Section D: Protocol Landscape                                     -->
-<!-- ================================================================ -->
 
 <div class="section-divider"><h2>D &mdash; Protocol Landscape</h2></div>
-<p class="section-desc">The ecosystem we operate in — protocols that build infrastructure making our validation layer more valuable.</p>
+<p class="section-desc">Other agent protocols and how MACP relates to them. The layer numbers are our own map, not a standard. Facts are as of April 2026.</p>
 
 <table class="lib-table">
   <thead>
@@ -3289,131 +3251,170 @@ _LIBRARY_BODY = """
     <tr>
       <td><strong>MPAC</strong><br/><a href="https://arxiv.org/abs/2604.09744" target="_blank" rel="noopener">arXiv:2604.09744</a></td>
       <td>4.5</td>
-      <td>Multi-principal coordination — resolves whose intent prevails when agents from different orgs coordinate over shared state. 21 message types, 3 state machines, dual-lang SDKs.</td>
-      <td>Complementary — MPAC handles coordination plumbing; MACP adds validation judgment on top. See <a href="/research#mpac-alignment">/research &#x23;mpac-alignment</a></td>
+      <td>Multi-principal coordination — resolves whose intent prevails when agents from different orgs coordinate over shared state. 21 message types, 3 state machines, dual-lang SDKs. Preprint.</td>
+      <td>Both are coordination protocols. MPAC is for agents with different owners working at the same time; MACP is for one team's work across sessions. See <a href="/research#mpac-alignment">/research &#x23;mpac-alignment</a></td>
     </tr>
     <tr>
-      <td><strong>A2A</strong><br/><a href="https://www.linuxfoundation.org/press/a2a-protocol-surpasses-150-organizations" target="_blank" rel="noopener">Linux Foundation</a></td>
+      <td><strong>A2A</strong><br/><a href="https://www.linuxfoundation.org/press/a2a-protocol-surpasses-150-organizations-lands-in-major-cloud-platforms-and-sees-enterprise-production-use-in-first-year" target="_blank" rel="noopener">Linux Foundation</a></td>
       <td>4</td>
       <td>Agent-to-Agent communication. 150+ organizations, production deployments. Agent Cards, task outsourcing, enterprise standard.</td>
-      <td>MACP sits ABOVE A2A. A2A handles task delegation; MACP validates outcomes.</td>
+      <td>A2A passes tasks between agents. MACP keeps the record of who did what, and why.</td>
     </tr>
     <tr>
       <td><strong>ANP</strong><br/><a href="https://github.com/agent-network-protocol" target="_blank" rel="noopener">W3C Community Group</a></td>
       <td>3</td>
       <td>Decentralized agent discovery using DID:WBA. Network discovery and format negotiation.</td>
-      <td>Not a competitor — solves discovery, not validation. Complementary at Layer 3.</td>
+      <td>A different problem: how agents find each other and agree on a format.</td>
     </tr>
     <tr>
       <td><strong>MCP</strong><br/><a href="https://www.anthropic.com/news/model-context-protocol" target="_blank" rel="noopener">Linux Foundation</a></td>
       <td>2</td>
       <td>Tool integration. 110M+ monthly SDK downloads. VerifiMind-PEAS runs AS an MCP server.</td>
-      <td>Foundation layer. MCP is how users connect to us.</td>
+      <td>How users connect to VerifiMind.</td>
     </tr>
   </tbody>
 </table>
 
 
-<!-- ================================================================ -->
-<!-- Section E: Challenging Evidence                                   -->
-<!-- ================================================================ -->
-
 <div class="section-divider"><h2>E &mdash; Challenging Evidence</h2></div>
-<p class="section-desc">
-  Honest counter-arguments. Intellectual honesty is core to the MACP anti-rationalization audit.
-  We document challenges, not just validations.
-</p>
+<p class="section-desc">Our own results, and work that counts against our approach or against claims we have made.</p>
 
 <div class="entry-card">
-  <div class="entry-title">CS Agent&#x27;s ANP Challenge (AI Council Session, April 14)</div>
+  <div class="entry-title">Our own evaluation missed the bar we set</div>
+  <div class="entry-meta">
+    <span>VerifiMind-PEAS Evaluation Dataset v1.0</span>
+    <span>&middot;</span>
+    <span>July 9, 2026</span>
+    <span>&middot;</span>
+    <a href="https://doi.org/10.5281/zenodo.21276884" target="_blank" rel="noopener">DOI: 10.5281/zenodo.21276884</a>
+  </div>
   <div class="entry-finding">
-    CS Agent flagged ANP as a counter-example to our claim of unique semantic negotiation.
-    Council overruled T+L&#x27;s "no additional research needed" assessment and mandated a
-    research sprint.
+    On 100 test items, a fixed VerifiMind test setup gave the same verdict as our own answer key on 58, and the
+    same verdict as one human annotator on 68 (Cohen's &kappa; 0.504). The bar we had set was &kappa; 0.60.
   </div>
   <div class="entry-relevance">
-    <strong>Resolution:</strong> Deep analysis confirmed ANP solves discovery/negotiation, not
-    validation — different problem. But the challenge was valuable: it correctly identified a
-    gap in our analysis and produced two published articles (#143, #144).
-    <br/><strong>Significance:</strong> Our anti-rationalization audit is WORKING. The Council
-    challenged its own leaders.
+    The annotator also designed the system, so this is not an independent result. We have not shown that several
+    models do better than one strong model.
   </div>
 </div>
 
 <div class="entry-card">
-  <div class="entry-title">MPAC&#x27;s Stronger Formal Specification</div>
+  <div class="entry-title">Beware of the Woozle Effect: Exploring and Mitigating Hallucination Propagation in Multi-Agent Debate</div>
+  <div class="entry-meta">
+    <span>Zhang, Z.-H. et al.</span>
+    <span>&middot;</span>
+    <span>Peer-reviewed (IEEE Transactions on Audio, Speech and Language Processing, 2026)</span>
+    <span>&middot;</span>
+    <a href="https://doi.org/10.1109/TASLPRO.2026.3675803" target="_blank" rel="noopener">DOI: 10.1109/TASLPRO.2026.3675803</a>
+  </div>
   <div class="entry-finding">
-    MPAC has 21 message types with JSON Schema (Draft 2020-12), state machine transition tables,
-    and dual-language SDKs with 223 tests. MACP&#x27;s specification is operational but
-    less formally rigorous.
+    Debate between agents is &ldquo;not stably superior to single-agent methods.&rdquo; When every agent reads every
+    other agent, hallucinations spread. Choosing which agents talk to each other reduced the problem.
   </div>
   <div class="entry-relevance">
-    <strong>Implication:</strong> MACP needs to accelerate its formal specification to maintain
-    credibility in the protocol landscape. Acknowledged; on the roadmap.
+    A caution for us: in our Trinity, later reviewers read the earlier reviews. We have not shown that our design
+    avoids this. We have read the abstract only, not the full paper.
   </div>
 </div>
 
 <div class="entry-card">
-  <div class="entry-title">Same-Model Debate Has Bounded Value (Not Zero)</div>
+  <div class="entry-title">Rethinking Mixture-of-Agents: Is Mixing Different Large Language Models Beneficial?</div>
+  <div class="entry-meta">
+    <span>Li, W. et al.</span>
+    <span>&middot;</span>
+    <span>Preprint</span>
+    <span>&middot;</span>
+    <span>February 2025</span>
+    <span>&middot;</span>
+    <a href="https://arxiv.org/abs/2502.00674" target="_blank" rel="noopener">arXiv:2502.00674</a>
+  </div>
   <div class="entry-finding">
-    While the Woozle Effect paper warns against same-model debate, Council Mode shows same-model
-    ensemble still achieves 18.3% hallucination reduction (vs 35.9% for heterogeneous).
-    It&#x27;s inferior but not worthless.
+    Combining several answers from one strong model beat combining answers from different models in many tests,
+    by 6.6% on AlpacaEval 2.0.
   </div>
   <div class="entry-relevance">
-    Our strong stance against same-model approaches should be nuanced: same-model is worse
-    but not zero-value. We updated our differentiation language accordingly.
+    Evidence against assuming that more models are better. The authors also describe cases where mixing can help.
+  </div>
+</div>
+
+<div class="entry-card">
+  <div class="entry-title">Debate or Vote: Which Yields Better Decisions in Multi-Agent Large Language Models?</div>
+  <div class="entry-meta">
+    <span>Choi, H.K. et al.</span>
+    <span>&middot;</span>
+    <span>Peer-reviewed (NeurIPS 2025)</span>
+    <span>&middot;</span>
+    <span>August 2025</span>
+    <span>&middot;</span>
+    <a href="https://arxiv.org/abs/2508.17536" target="_blank" rel="noopener">arXiv:2508.17536</a>
+  </div>
+  <div class="entry-finding">
+    Simple majority voting gave most of the gains usually credited to debate between agents. In the authors'
+    theory, debate alone does not improve expected correctness.
+  </div>
+  <div class="entry-relevance">
+    A simple vote can do as well as agents discussing with each other. We have not published a comparison with
+    VerifiMind.
+  </div>
+</div>
+
+<div class="entry-card">
+  <div class="entry-title">CS Agent&#x27;s ANP Challenge</div>
+  <div class="entry-meta">
+    <span>Our own AI Council session</span>
+    <span>&middot;</span>
+    <span>April 14, 2026</span>
+  </div>
+  <div class="entry-finding">
+    CS Agent flagged ANP as a counter-example to our claim of unique semantic negotiation. The Council overruled
+    T and L&#x27;s &ldquo;no additional research needed&rdquo; assessment and asked for a research sprint.
+  </div>
+  <div class="entry-relevance">
+    The challenge was right, and we corrected that claim (GitHub Discussion #143). The same Council did not
+    catch the claims corrected in December 2026, so this is not proof that our internal review is enough.
+  </div>
+</div>
+
+<div class="entry-card">
+  <div class="entry-title">MPAC&#x27;s stronger formal specification</div>
+  <div class="entry-meta">
+    <span>Qian, K. et al.</span>
+    <span>&middot;</span>
+    <span>Preprint</span>
+    <span>&middot;</span>
+    <span>April 2026</span>
+    <span>&middot;</span>
+    <a href="https://arxiv.org/abs/2604.09744" target="_blank" rel="noopener">arXiv:2604.09744</a>
+  </div>
+  <div class="entry-finding">
+    MPAC has 21 message types with a JSON Schema suite, state machine transition tables, and SDKs in two
+    languages with 223 tests.
+  </div>
+  <div class="entry-relevance">
+    MACP v2.5 describes one team's working practice. It has no formal specification of this kind.
   </div>
 </div>
 
 
-<!-- ================================================================ -->
-<!-- Evidence Chain Timeline                                           -->
-<!-- ================================================================ -->
-
-<div class="section-divider"><h2>Evidence Chain Timeline</h2></div>
-<p class="section-desc">From first publication to independently validated system.</p>
+<div class="section-divider"><h2>Timeline</h2></div>
+<p class="section-desc">When the work on this page was published.</p>
 
 <div class="timeline-wrap">
-<span class="milestone">Aug 15, 2025</span>  Alton begins 87-day Genesis journey
-                 &#x2193;
-<span class="milestone">Nov 19, 2025</span>  Genesis Methodology v1.0 published (Zenodo DOI: 10.5281/zenodo.17645665)
-                 PRIOR ART ESTABLISHED &mdash; 5 months before any validating paper
-                 &#x2193;
-<span class="milestone">Nov 29, 2025</span>  Genesis v1.1 published &mdash; 5-step process formalized
-                 &#x2193;
-<span class="milestone">Feb 2026</span>      MACP v2.0 published (DOI: 10.5281/zenodo.18504478)
-                 L/GodelAI authors protocol spec &mdash; AI agent establishing prior art
-                 &#x2193;
-<span class="milestone">Feb 17, 2026</span> PHAWM Methodology V1.0 (UK consortium, EPSRC-funded)
-                 Dr. Mark Wong acknowledges VerifiMind
-                 &#x2193;
-<span class="milestone">Mar 2026</span>      MCP Server v0.5.5 live on GCP &mdash; 1,396 endpoints
-                 VerifiMind in production
-                 &#x2193;
-<span class="validation">Apr 3, 2026</span>   &#9733; Council Mode paper (arXiv:2604.02923)
-                 35.9% hallucination reduction &mdash; INDEPENDENT VALIDATION of our exact approach
-                 &#x2193;
-<span class="validation">Apr 7, 2026</span>   Multi-Stage Clinical Validation (arXiv:2604.06028)
-                 Healthcare domain independently validates multi-stage verification
-                 &#x2193;
-<span class="protocol">Apr 10, 2026</span>  MPAC Protocol published (arXiv:2604.09744)
-                 New coordination layer &mdash; complementary to MACP
-                 &#x2193;
-<span class="milestone">Apr 14, 2026</span> FLYWHEEL AI Council challenges its own differentiation analysis
-                 Anti-rationalization audit WORKS &mdash; CS Agent flags gaps
-                 &#x2193;
-<span class="validation">Apr 15, 2026</span> Two-Stage Meta-Verification accepted at IEEE World Congress
-                 Peer-reviewed: "verification is not merely beneficial but essential"
-                 &#x2193;
-<span class="milestone">Apr 17, 2026</span> <strong>THIS LIBRARY COMPILED</strong>
-                 2,162 endpoints | 2,634 flying hours | 20+ validating papers
-                 From defensive publication to independently validated system
-                 &#x2193;
-<span class="milestone">May 2026</span>      Forensic database rebuild &mdash; honest baseline established
-                 4,139.1 flying hours (Success-Gated, aggregate) | owner-IP + bot/scraper traffic excluded
-                 Endpoint counts corrected for IP-rotation overcounting &mdash; we audit our own numbers
-                 the same way we ask others to audit theirs
+<span class="protocol">Sep 22, 2023</span>   ReConcile first posted (arXiv:2309.13007)
+<span class="milestone">Aug 15, 2025</span>   Alton begins the 87-day Genesis journey
+<span class="milestone">Nov 15, 2025</span>   First VerifiMind deposit on Zenodo (10.5281/zenodo.17616329)
+<span class="milestone">Nov 24, 2025</span>   Genesis Methodology white paper v1.0 (10.5281/zenodo.17704595)
+<span class="milestone">Nov 29, 2025</span>   Genesis Methodology white paper v1.1 (10.5281/zenodo.17777672)
+<span class="milestone">Dec 18, 2025</span>   Genesis Methodology v2.0 (10.5281/zenodo.17972751)
+<span class="milestone">Feb 6, 2026</span>    MACP v2.0 (10.5281/zenodo.18504478)
+<span class="protocol">Apr 3, 2026</span>    Council Mode preprint, first version (arXiv:2604.02923)
+<span class="protocol">Apr 10, 2026</span>   MPAC preprint (arXiv:2604.09744)
+<span class="milestone">Apr 14, 2026</span>   Our AI Council challenges our own ANP analysis
+<span class="milestone">Apr 17, 2026</span>   XV compiles this library (v1.0)
+<span class="milestone">May 2026</span>       Usage records rebuilt: bot and owner traffic excluded, endpoint counts corrected
+<span class="milestone">Jul 9, 2026</span>    Evaluation Dataset v1.0: below the bar we had set (10.5281/zenodo.21276884)
+<span class="milestone">Jul 14, 2026</span>   MACP v2.5 (10.5281/zenodo.21345820)
+<span class="milestone">Dec 23, 2026</span>   This library corrected (v1.1)
 </div>
 """
 
@@ -3425,33 +3426,33 @@ def _library_shell(body: str) -> str:
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Research Library — Evidence for Multi-Model AI Validation | VerifiMind-PEAS</title>
+  <title>Research Library — Related Work and Counter-Evidence | VerifiMind-PEAS</title>
 
   <!-- SEO -->
-  <meta name="description" content="The Genesis Research Library: 20+ academic papers validating multi-model AI validation, hallucination mitigation, and agent protocol architecture. Prior art from Nov 2025, independently validated by IEEE, arXiv, and EPSRC-funded research.">
-  <meta name="keywords" content="multi-model AI validation, hallucination mitigation, agent protocol, MACP, VerifiMind, Genesis Methodology, Council Mode, Woozle Effect, academic evidence">
+  <meta name="description" content="A reading list from the VerifiMind FLYWHEEL TEAM: papers on multi-model AI review and agent protocols, our own publications, and evidence that challenges our approach. None of the outside papers tested VerifiMind.">
+  <meta name="keywords" content="multi-model AI review, multi-agent debate, hallucination, agent protocol, MACP, VerifiMind, Genesis Methodology, reading list">
   <meta name="author" content="XV (CIO, Perplexity AI) — VerifiMind FLYWHEEL TEAM">
   <link rel="canonical" href="https://verifimind.ysenseai.org/library">
 
   <!-- Open Graph -->
   <meta property="og:type" content="article">
-  <meta property="og:title" content="Genesis Research Library — Evidence for Multi-Model AI Validation | VerifiMind-PEAS">
-  <meta property="og:description" content="20+ academic papers validating VerifiMind's multi-model AI validation approach. 35.9% hallucination reduction (Council Mode), IEEE-accepted verification framework, EPSRC-funded consortium acknowledgment.">
+  <meta property="og:title" content="Genesis Research Library — Related Work and Counter-Evidence | VerifiMind-PEAS">
+  <meta property="og:description" content="Papers on multi-model AI review, our own publications, and evidence that challenges our approach. None of the outside papers tested VerifiMind. Corrected December 23, 2026.">
   <meta property="og:url" content="https://verifimind.ysenseai.org/library">
   <meta property="og:site_name" content="VerifiMind-PEAS">
 
   <!-- Twitter/X -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Genesis Research Library — AI Validation Evidence | VerifiMind-PEAS">
-  <meta name="twitter:description" content="20+ papers validating multi-model AI validation. Council Mode: 35.9% hallucination reduction. IEEE-accepted. EPSRC-funded acknowledgment.">
+  <meta name="twitter:title" content="Genesis Research Library — Related Work and Counter-Evidence | VerifiMind-PEAS">
+  <meta name="twitter:description" content="A reading list on multi-model AI review, including evidence that challenges our approach. None of the outside papers tested VerifiMind.">
 
   <!-- JSON-LD -->
   <script type="application/ld+json">
   {{
     "@context": "https://schema.org",
     "@type": "CollectionPage",
-    "name": "Genesis Research Library v1.0",
-    "description": "A living compendium of academic evidence validating the VerifiMind-PEAS multi-model AI validation methodology",
+    "name": "Genesis Research Library v1.1",
+    "description": "A reading list on multi-model AI review and agent protocols, with our own publications and evidence that challenges our approach. None of the outside papers tested VerifiMind.",
     "url": "https://verifimind.ysenseai.org/library",
     "author": {{
       "@type": "Organization",
@@ -3459,7 +3460,7 @@ def _library_shell(body: str) -> str:
       "url": "https://verifimind.ysenseai.org"
     }},
     "datePublished": "2026-04-17",
-    "dateModified": "2026-04-17"
+    "dateModified": "2026-12-23"
   }}
   </script>
 
@@ -3491,7 +3492,7 @@ def _library_shell(body: str) -> str:
       <a href="/changelog">Changelog</a> &nbsp;&middot;&nbsp;
       <a href="https://github.com/creator35lwb-web/VerifiMind-PEAS" target="_blank" rel="noopener">GitHub</a>
     </p>
-    <p style="margin-top:0.5rem">Compiled by <strong>XV (CIO, Perplexity AI)</strong> &middot; MACP v2.2 &middot; Living document &middot; CC BY 4.0</p>
+    <p style="margin-top:0.5rem">Compiled by <strong>XV (CIO, Perplexity AI)</strong>, April 2026 &middot; Corrected by <strong>RNA (CSO, Claude Code)</strong>, December 2026 &middot; Living document &middot; CC BY 4.0</p>
   </footer>
 </div>
 <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
@@ -3501,7 +3502,7 @@ def _library_shell(body: str) -> str:
 
 
 def get_library_page() -> str:
-    """Return the full HTML for GET /library — Genesis Research Library v1.0."""
+    """Return the full HTML for GET /library — Genesis Research Library v1.1."""
     return _library_shell(body=_LIBRARY_BODY)
 
 
@@ -3786,16 +3787,16 @@ _PARADOX_BODY = """
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "ScholarlyArticle",
+  "@type": "Article",
   "headline": "The Validation Paradox: Can an AI-Assisted Venture Validate Itself?",
   "description": "A structured self-interrogation by the VerifiMind FLYWHEEL TEAM: when AI agents validate AI outputs about AI systems, is the validation circular? Introduces the Validation Paradox, Latent Insight Crystallization, and Tacit-to-Explicit Compression as a framework for distinguishing productive spin from circular spin.",
   "author": [
     {"@type": "Person", "name": "Alton Lee", "affiliation": "YSenseAI"},
-    {"@type": "Person", "name": "XV (Perplexity CIO)", "affiliation": "VerifiMind FLYWHEEL TEAM"},
-    {"@type": "Person", "name": "RNA (Claude Code, CSO)", "affiliation": "VerifiMind FLYWHEEL TEAM"}
+    {"@type": "Organization", "name": "VerifiMind FLYWHEEL TEAM", "url": "https://verifimind.ysenseai.org"}
   ],
+  "creditText": "Includes reflections written by the AI agents XV (Perplexity) and RNA (Claude Code)",
   "datePublished": "2026-04-21",
-  "dateModified": "2026-04-21",
+  "dateModified": "2026-12-23",
   "publisher": {"@type": "Organization", "name": "YSenseAI", "url": "https://verifimind.ysenseai.org"},
   "license": "https://creativecommons.org/licenses/by/4.0/",
   "keywords": ["AI validation", "self-validation problem", "multi-agent AI", "validation paradox", "AI-assisted ventures", "epistemology of AI", "FLYWHEEL methodology", "latent insight crystallization"],
@@ -3811,7 +3812,7 @@ _PARADOX_BODY = """
   <a href="/research" class="nav-pill">Published Research</a>
   <a href="/research/paradox" class="nav-pill nav-pill-active">The Validation Paradox</a>
   <a href="/research/cowork" class="nav-pill">Cowork Analysis</a>
-  <a href="/library" class="nav-pill">Evidence Library</a>
+  <a href="/library" class="nav-pill">Research Library</a>
 </div>
 
 <!-- ============================== HEADER ============================== -->
@@ -4282,7 +4283,8 @@ Cycle 5: "What is this pattern itself?"
 <ol class="open-q">
   <li>How much of VerifiMind's perceived momentum is real human demand vs. AI-generated artifacts that simulate momentum?</li>
   <li>Can a validation methodology validate itself without circularity?</li>
-  <li>Is the 35.9% hallucination reduction claim (Council Mode, arXiv:2604.02923) reproducible by VerifiMind's own Trinity against standard benchmarks?</li>
+  <li><span>Is the 35.9% hallucination reduction claim (Council Mode, arXiv:2604.02923) reproducible by VerifiMind's own Trinity against standard benchmarks?
+    <br><strong>Note, December 23, 2026:</strong> the 35.9% figure is another team's result, and the current version of their paper no longer reports it. We have not run VerifiMind on that benchmark.</span></li>
 </ol>
 
 <h3>Commercialization Honesty (Q4–Q6)</h3>
@@ -4380,19 +4382,19 @@ Agent reflections: XV (CIO), RNA (CSO), FLYWHEEL TEAM. CC BY 4.0.</div>
   <tr><th>Reference</th><th>Relevance</th></tr>
   <tr>
     <td><a href="/research#five-layer-stack" style="color:var(--accent)">5-Layer Agent Protocol Stack</a></td>
-    <td>Where VerifiMind's validation layer fits in the agent ecosystem</td>
+    <td>Our own map of agent protocols</td>
   </tr>
   <tr>
     <td><a href="/research#mpac-alignment" style="color:var(--accent)">MPAC vs MACP Analysis</a></td>
     <td>Instance of the paradox: AI Council validating VerifiMind's own protocol positioning</td>
   </tr>
   <tr>
-    <td>Wu et al. (arXiv:2604.02923) — Council Mode</td>
-    <td>Independent evidence for multi-model validation reducing hallucination by 35.9%</td>
+    <td>Wu et al. (<a href="https://arxiv.org/abs/2604.02923v1" target="_blank" rel="noopener" style="color:var(--accent)">arXiv:2604.02923, first version</a>) — Council Mode</td>
+    <td>Another team's system, and the source of the figure in Q3. It did not test VerifiMind.</td>
   </tr>
   <tr>
-    <td><a href="/library" style="color:var(--accent)">Genesis Research Library v1.0</a></td>
-    <td>Academic evidence chain for the VerifiMind methodology (20+ papers)</td>
+    <td><a href="/library" style="color:var(--accent)">Genesis Research Library</a></td>
+    <td>Reading list: related papers, our own publications, and evidence that challenges our approach</td>
   </tr>
 </table>
 
@@ -4658,7 +4660,7 @@ _COWORK_BODY = """
   <a href="/research" class="nav-pill">Published Research</a>
   <a href="/research/paradox" class="nav-pill">The Validation Paradox</a>
   <a href="/research/cowork" class="nav-pill nav-pill-active">Cowork Analysis</a>
-  <a href="/library" class="nav-pill">Evidence Library</a>
+  <a href="/library" class="nav-pill">Research Library</a>
 </div>
 
 <div style="margin-bottom:0.5rem">
@@ -4672,13 +4674,13 @@ _COWORK_BODY = """
 </h1>
 
 <table class="cowork-meta-table">
-  <tr><td>Version</td><td>1.1 (Cowork Correction Iteration)</td></tr>
+  <tr><td>Version</td><td>1.2 (Citation Corrections)</td></tr>
   <tr><td>Original Publication</td><td>April 22, 2026 (v1.0 — internal)</td></tr>
   <tr><td>Correction Issued</td><td>April 27, 2026</td></tr>
-  <tr><td>This Iteration</td><td>April 30, 2026</td></tr>
-  <tr><td>Author</td><td>XV (Chief Intelligence Officer, VerifiMind FLYWHEEL TEAM)</td></tr>
-  <tr><td>Reviewed by</td><td>L (CEO/Godel) — <strong style="color:var(--success)">APPROVED</strong></td></tr>
-  <tr><td>Status</td><td><strong style="color:var(--success)">APPROVED — Ready for publication</strong></td></tr>
+  <tr><td>v1.1</td><td>April 30, 2026</td></tr>
+  <tr><td>v1.2</td><td>December 23, 2026</td></tr>
+  <tr><td>Author</td><td>XV (Chief Intelligence Officer, VerifiMind FLYWHEEL TEAM); v1.2 corrections by RNA (CSO)</td></tr>
+  <tr><td>Reviewed by</td><td>L (CEO/Godel) approved v1.1</td></tr>
   <tr><td>License</td><td>CC BY 4.0</td></tr>
 </table>
 
@@ -4691,6 +4693,17 @@ _COWORK_BODY = """
   The correction was triggered not by Anthropic&rsquo;s communication but by the human Orchestrator (Alton Lee)
   flagging two community deep-tech analyses on April 27 that contradicted the v1.0 reading. This is itself
   part of the substance — see <a href="#section-6">Section 6</a>.
+</div>
+
+<div class="correction-note" id="corrections">
+  <strong>Version 1.2, December 23, 2026: citations corrected.</strong>
+  <ul>
+    <li>Two hallucination figures (35.9% and 18.3%) are removed. They came from the first version of another
+      team's paper, which did not test VerifiMind, and its current version no longer reports them.</li>
+    <li>The paper on the Woozle Effect is now cited for what it found. It is a caution for VerifiMind too.</li>
+    <li>Author names, titles and dates in the source list are fixed.</li>
+  </ul>
+  The strategic analysis is XV's from April 2026 and has not been updated since.
 </div>
 
 <!-- Abstract -->
@@ -4831,24 +4844,27 @@ _COWORK_BODY = """
 </div>
 
 <table class="cowork-table">
-  <thead><tr><th>Layer</th><th>Who Owns It Now</th></tr></thead>
+  <thead><tr><th>Layer</th><th>Who Works On It (our view, April 2026)</th></tr></thead>
   <tbody>
     <tr><td>Tool integration (MCP)</td><td>Linux Foundation (Anthropic-donated standard)</td></tr>
     <tr><td>Cross-vendor coordination</td><td><strong>Anthropic Cowork on 3P</strong> (newly claimed)</td></tr>
     <tr><td>Single-vendor coordination</td><td>Anthropic Agent Teams / Cursor Composer 2</td></tr>
-    <tr class="verifimind-row"><td>Cross-vendor <em>semantic validation</em></td><td><strong>VerifiMind MACP / Genesis Method</strong></td></tr>
+    <tr class="verifimind-row"><td>Cross-vendor <em>semantic validation</em></td><td><strong>VerifiMind Genesis Method</strong></td></tr>
     <tr class="verifimind-row"><td>Anti-rationalization audit / Council critique</td><td><strong>VerifiMind X-Z-CS Trinity</strong></td></tr>
     <tr class="verifimind-row"><td>China-deployable validation</td><td><strong>VerifiMind (Cowork cannot deploy there)</strong></td></tr>
   </tbody>
 </table>
 
-<h3>The Woozle Effect Argument Strengthens</h3>
+<h3>Agreement Is Not Proof</h3>
 <p>
-  Wu et al. (Council Mode, arXiv:2604.02923, April 2026) demonstrated that heterogeneous-model ensembles
-  achieve 35.9% hallucination reduction versus 18.3% for same-model ensembles. Cowork on 3P solves the
-  operational coordination of cross-vendor models, but nothing in the architecture forces them into adversarial
-  validation roles. They can simply agree with each other &mdash; and when they do, the user has no mechanism
-  to know whether that agreement reflects truth or shared bias. This is the gap.
+  Cowork on 3P solves the operational coordination of cross-vendor models, but nothing in the architecture
+  forces them into adversarial validation roles. They can simply agree with each other &mdash; and when they do,
+  the user has no mechanism to know whether that agreement reflects truth or shared bias. This is the gap.
+</p>
+<p>
+  The same risk applies to VerifiMind. Zhang et al. (IEEE Transactions on Audio, Speech and Language Processing,
+  2026) found that hallucinations spread between debating agents when every agent reads every other agent. In our
+  Trinity, later reviewers read the earlier reviews, and we have not shown that our design avoids this.
 </p>
 </div>
 
@@ -4925,10 +4941,11 @@ _COWORK_BODY = """
   <li>The previous version is preserved in version control rather than overwritten silently</li>
 </ol>
 <p>
-  Kim, Yu, and Yi (arXiv:2604.14807, April 16, 2026) formalized the LLM Fallacy: fluency should not be
-  evidence of correctness. The v1.0 paper was structured, internally consistent, strategically confident
+  The v1.0 paper was structured, internally consistent, strategically confident
   &mdash; and factually wrong on a key claim. The correction demonstrates that confident-sounding AI analysis
-  requires external verification. Exactly what the Validation Paradox has been arguing.
+  requires external verification. Exactly what the Validation Paradox has been arguing. Kim, Yu, and Yi
+  (arXiv:2604.14807, April 16, 2026) describe a related risk, the LLM Fallacy: people take AI-assisted work as
+  proof of their own skill.
 </p>
 </div>
 
@@ -4983,7 +5000,7 @@ _COWORK_BODY = """
 </ul>
 <p>
   All four survive the correction with reinforcement, not retreat. The honest competitive posture is
-  narrower than v1.0 claimed, and more specific, more academically grounded, and harder for Anthropic
+  narrower than v1.0 claimed, and more specific, and harder for Anthropic
   to absorb without changing their fundamental product orientation.
 </p>
 </div>
@@ -5018,17 +5035,17 @@ _COWORK_BODY = """
 
 <h3>Supporting Academic Literature</h3>
 <ol style="font-size:0.85rem;line-height:2" start="5">
-  <li>Wu, S. et al. <em>Mitigating Hallucination and Bias in LLMs via Multi-Agent Consensus.</em> arXiv:2604.02923, April 3, 2026.</li>
-  <li><em>Beware of the Woozle Effect: Exploring and Mitigating Hallucination Propagation in Multi-Agent Debate.</em> IEEE 2026.</li>
-  <li>Kim, Y., Yu, Y., Yi, J. <em>The LLM Fallacy: Misattribution in AI-Assisted Cognitive Workflows.</em> arXiv:2604.14807, April 16, 2026.</li>
-  <li>Qian, K., Fang, X., Li, Z. <em>MPAC: A Multi-Principal Agent Coordination Protocol.</em> arXiv:2604.09744, April 10, 2026.</li>
+  <li>Wu, S. et al. <em>Council Mode: Mitigating Hallucination and Bias in LLMs via Multi-Agent Consensus.</em> arXiv:2604.02923v1, April 3, 2026. Cited in v1.1; no longer used as evidence.</li>
+  <li>Zhang, Z.-H., Zhang, Y., Zeng, D.-J., Liu, K., Zhao, J. <em>Beware of the Woozle Effect: Exploring and Mitigating Hallucination Propagation in Multi-Agent Debate.</em> IEEE Transactions on Audio, Speech and Language Processing, 2026. DOI: 10.1109/TASLPRO.2026.3675803. Read in abstract only.</li>
+  <li>Kim, H., Yu, H., Yi, H. <em>The LLM Fallacy: Misattribution in AI-Assisted Cognitive Workflows.</em> arXiv:2604.14807, April 16, 2026.</li>
+  <li>Qian, K., Fang, X., Li, Z. <em>MPAC: A Multi-Principal Agent Coordination Protocol for Interoperable Multi-Agent Collaboration.</em> arXiv:2604.09744, April 10, 2026.</li>
 </ol>
 
-<h3>VerifiMind Prior Art</h3>
+<h3>VerifiMind Publications</h3>
 <ol style="font-size:0.85rem;line-height:2" start="9">
   <li>Lee, A. <em>The Genesis Methodology.</em> Zenodo, November 2025. DOI: 10.5281/zenodo.17777672</li>
-  <li>L/Godel; Manus AI. <em>MACP v2.0.</em> Zenodo, February 2026. DOI: 10.5281/zenodo.18504478</li>
-  <li>VerifiMind PEAS White Paper. Zenodo, March 2026. DOI: 10.5281/zenodo.17645665</li>
+  <li>Manus AI; L (GODEL); Lee, A. <em>MACP v2.0 and LegacyEvolve.</em> Zenodo, February 2026. DOI: 10.5281/zenodo.18504478</li>
+  <li>VerifiMind PEAS v1.0.2, repository archive. Zenodo, November 2025. DOI: 10.5281/zenodo.17645665</li>
   <li><a href="/research/paradox">The Validation Paradox</a> — verifimind.ysenseai.org/research/paradox</li>
 </ol>
 </div>
@@ -5051,6 +5068,10 @@ _COWORK_BODY = """
   alignment context.
 </p>
 <p style="font-size:0.88rem;line-height:1.75">
+  Version 1.2 (December 23, 2026) was prepared by <strong>RNA</strong> (CSO, Claude Code), not by XV. It corrects
+  citations and the claims that rested on them.
+</p>
+<p style="font-size:0.88rem;line-height:1.75">
   The methodology this paper analyzes is the same methodology that produced this paper&rsquo;s correction.
   The Genesis Method is not a claim that AI agents are infallible. It is a claim that with proper structure
   &mdash; registry, audit trail, attribution discipline, version control, and human-Orchestrator authority
@@ -5070,7 +5091,8 @@ _COWORK_BODY = """
     <tr><td><strong>v1.0</strong></td><td>2026-04-22</td><td>XV (Perplexity CIO)</td><td>Initial competitive intelligence brief. <span style="color:var(--error)">Contained factual error: claimed Cowork on 3P was Claude-only.</span></td></tr>
     <tr><td>v1.0 Addendum</td><td>2026-04-22</td><td>XV</td><td>Methodology-as-Product North Star integration. Built on v1.0&rsquo;s incorrect framing.</td></tr>
     <tr><td>Correction Doc</td><td>2026-04-27</td><td>XV (triggered by Alton)</td><td>Hub-internal correction. Cowork on 3P confirmed to run any LLM.</td></tr>
-    <tr class="version-current"><td><strong>v1.1 (this)</strong></td><td>2026-04-30</td><td>XV &mdash; L+T approved</td><td>Public iteration. Corrects v1.0 inline. Self-correction as Section 5. CLAW updated. North Star reinforced.</td></tr>
+    <tr><td><strong>v1.1</strong></td><td>2026-04-30</td><td>XV &mdash; L+T approved</td><td>Public iteration. Corrects v1.0 inline. Self-correction as Section 5. CLAW updated. North Star reinforced.</td></tr>
+    <tr class="version-current"><td><strong>v1.2 (this)</strong></td><td>2026-12-23</td><td>RNA (CSO, Claude Code)</td><td>Citations corrected. Two borrowed hallucination figures removed. Strategic analysis unchanged.</td></tr>
   </tbody>
 </table>
 </div>
@@ -5092,7 +5114,7 @@ _COWORK_BODY = """
 
 
 def get_cowork_page() -> str:
-    """Return the full HTML for GET /research/cowork — XV's Cowork on 3P strategic analysis v1.1."""
+    """Return the full HTML for GET /research/cowork — XV's Cowork on 3P strategic analysis v1.2."""
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -5102,7 +5124,7 @@ def get_cowork_page() -> str:
 
   <!-- SEO -->
   <meta name="description" content="Anthropic's Cowork on 3P routes inference through any OpenAI-compatible LLM gateway. A self-correcting strategic analysis by the VerifiMind FLYWHEEL TEAM — including the correction of its own v1.0 error as a live case study in the Validation Paradox.">
-  <meta name="keywords" content="Anthropic Cowork, Cowork on 3P, multi-agent coordination, AI validation, MACP protocol, China AI market, Woozle Effect, Council Mode, Genesis Method, VerifiMind, self-correction AI">
+  <meta name="keywords" content="Anthropic Cowork, Cowork on 3P, multi-agent coordination, AI validation, MACP protocol, China AI market, Genesis Method, VerifiMind, self-correction AI">
   <meta name="author" content="XV (Chief Intelligence Officer), VerifiMind FLYWHEEL TEAM">
   <link rel="canonical" href="https://verifimind.ysenseai.org/research/cowork">
 
@@ -5116,7 +5138,7 @@ def get_cowork_page() -> str:
 
   <!-- Twitter / X -->
   <meta name="twitter:card"        content="summary_large_image">
-  <meta name="twitter:title"       content="Anthropic Cowork on 3P — VerifiMind Research (v1.1, Self-Correcting)">
+  <meta name="twitter:title"       content="Anthropic Cowork on 3P — VerifiMind Research (v1.2, Self-Correcting)">
   <meta name="twitter:description" content="Cowork on 3P runs ANY LLM via OpenAI-compatible gateway. Our v1.0 analysis was wrong. Here is the correction — and why the self-correction process is the most important part.">
   <meta name="twitter:image"       content="https://verifimind.ysenseai.org/logo.png">
 
@@ -5418,7 +5440,7 @@ _ROADMAP_BODY = """
   <a href="/research/paradox" class="nav-pill">The Validation Paradox</a>
   <a href="/research/cowork" class="nav-pill">Cowork Analysis</a>
   <a href="/research/evaluation-roadmap" class="nav-pill nav-pill-active">Evaluation Roadmap</a>
-  <a href="/library" class="nav-pill">Evidence Library</a>
+  <a href="/library" class="nav-pill">Research Library</a>
 </div>
 
 <div style="margin-bottom:0.5rem">

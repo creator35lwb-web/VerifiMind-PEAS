@@ -73,6 +73,8 @@ The one exit point: **external signals that cannot be generated, rationalized, o
 | Crowdfunding result | Campaign did not reach target | DFSC 2026, Mystartr |
 | Prior Art DOI | [10.5281/zenodo.17777672](https://zenodo.org/records/17777672) | November 2025 |
 
+> **Note, December 23, 2026.** These figures are from April 2026 and have not been updated. The 35.9% hallucination figure discussed in the chapters is another team's result ([arXiv:2604.02923, first version](https://arxiv.org/abs/2604.02923v1)); that paper did not test VerifiMind, and its current version no longer reports the figure. The chapters are left as they were written.
+
 ---
 
 ## Z-Agent Disclosure

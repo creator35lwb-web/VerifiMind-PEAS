@@ -295,7 +295,7 @@ The LLM presents a comprehensive validation with multi-perspective analysis, sco
 | `/research/paradox` | GET | The Validation Paradox publication |
 | `/research/evaluation-roadmap` | GET | Pre-registered Evaluation Roadmap v1.0 (tagged `roadmap-v1.0`) |
 | `/research/cowork` | GET | Cowork on 3P analysis (XV) |
-| `/library` | GET | Genesis Research Library (20+ papers) |
+| `/library` | GET | Genesis Research Library (reading list: related papers, our publications, counter-evidence) |
 | `/register` | GET / POST | Registration page served with the maintenance notice; the registration action and every UUID-linked account feature answer a fixed `503` during security maintenance (see [`SERVER_STATUS.md`](SERVER_STATUS.md)) |
 | `/optout` | GET | Opt-out + data deletion |
 | `/changelog` | GET | `302` redirect to [GitHub Releases](https://github.com/creator35lwb-web/VerifiMind-PEAS/releases) |

@@ -444,6 +444,8 @@ The Genesis Master Prompts and VerifiMind PEAS codebase are available at https:/
 
 [7] Metz, L., et al. (2021). Practical Tradeoffs Between Memory, Compute, and Performance in Learned Optimizers. arXiv preprint arXiv:2106.04760. [Note: This is a placeholder reference for Google's nested learning work. The actual paper should be cited with proper details.]
 
+> **Erratum, December 23, 2026.** The arXiv number in reference [7] is wrong: arXiv:2106.04760 is an unrelated physics paper. The paper by Metz et al. is arXiv:2203.11860 (2022). The rest of this version is unchanged.
+
 ---
 
 ## Appendix A: Genesis Master Prompt Template

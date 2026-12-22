@@ -495,7 +495,7 @@ Understanding transport types is critical for correct configuration:
 | `/research/paradox` | GET | The Validation Paradox publication |
 | `/research/evaluation-roadmap` | GET | Pre-registered Evaluation Roadmap v1.0 |
 | `/research/cowork` | GET | Cowork on 3P analysis |
-| `/library` | GET | Genesis Research Library (20+ papers) |
+| `/library` | GET | Genesis Research Library (reading list: related papers, our publications, counter-evidence) |
 | `/register` · `/optout` | GET / POST | Early Adopter UUID registration / opt-out |
 | `/privacy` · `/terms` | GET | Policy pages |
 
