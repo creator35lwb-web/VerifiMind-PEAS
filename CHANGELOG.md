@@ -85,6 +85,33 @@ of nine on the reviewed head, eight of eight on the merge.
   routing, provider, model or prompt change. The four v0.5.69 runs remain the
   most recent post-deploy observations.
 
+**Included later in v0.5.73: PR #433 (December 22, 2026; December 23 in Malaysia).**
+[PR #433](https://github.com/creator35lwb-web/VerifiMind-PEAS/pull/433)
+corrects our research pages (`/research`, `/library`, `/research/cowork` and
+`/research/paradox`), their two JSON feeds and five documents. The pages had credited MACP with another team's 35.9%
+hallucination result, called MACP a validation layer, and presented other teams'
+papers as proof that VerifiMind works. None of those papers tested it. Each page
+now carries a dated note that says what changed. No tool, routing, model, prompt,
+policy or dependency change.
+- **Merge:** the maintainer merged head
+  `814796e2fb6117e92c529eb5708473e981ddd835` at 17:48 UTC as
+  `b22c89c2bf94c87c86e043fb870a4fc2d3ab897f`, with the merge tree identical to
+  that head's tree. The CTO's wording review and the CIO's citation check were
+  still open at the merge; any fix they ask for will follow.
+- **Build:** Cloud Build `ab6eec03-7883-454e-9d8d-82633036c7d3` built it from
+  that merge as image
+  `sha256:a2d890a68519e5d88fda38dfdc5b667c8b3c96dfaf00a3d3c7685b7aacd48a3b`.
+- **Revision:** `verifimind-mcp-server-00531-rgm` took 100% of traffic at
+  17:51 UTC. Its configuration is identical to `00530-hl8`, which is retained as
+  its rollback target; only the image differs. Rolling back would restore the old
+  research pages.
+- **Identity:** the version stays 0.5.73, and the v0.5.73 Release tag and
+  Registry 3.50.0 remain at `eb2a583f`.
+- **Verification:** the four live pages and both feeds match the merged code.
+  Versioned smoke oracle, keyless legs: 45 pass / 0 stop / 0 instrument, after a
+  known-positive that, told to expect 0.5.72, stopped on its four version checks
+  and nothing else. No Trinity run was made for this deploy.
+
 ---
 
 ## v0.5.72 - BYOK Catalogue Refresh (December 17, 2026)

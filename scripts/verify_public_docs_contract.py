@@ -326,6 +326,10 @@ for needle, label in (
     ("0a5c2a79", "CTO-reviewed head"),
     (V0573_NO_TRINITY_RUN, "no-run statement"),
     (REL_V0573, "link to the Release that published Registry 3.50.0"),
+    ("b22c89c2bf94c87c86e043fb870a4fc2d3ab897f", "exact PR #433 merge"),
+    ("ab6eec03-7883-454e-9d8d-82633036c7d3", "exact PR #433 build"),
+    ("sha256:a2d890a68519e5d88fda38dfdc5b667c8b3c96dfaf00a3d3c7685b7aacd48a3b", "exact PR #433 image digest"),
+    ("verifimind-mcp-server-00531-rgm", "PR #433 revision that now serves"),
 ):
     if needle not in changelog_current:
         failures.append(f"CHANGELOG.md: v0.5.73 omits the {label}")
@@ -493,8 +497,9 @@ require(SERVER_STATUS_PATH, V0566_ONE_RUN, "one-run qualifier")
 require(SERVER_STATUS_PATH, V0568_RUN_AS_OBSERVED, "v0.5.68 run recorded as observed")
 forbid(SERVER_STATUS_PATH, RELIABILITY_CLAIM, "reliability generalised from a smoke run")
 require(SERVER_STATUS_PATH, "Serving revision", "serving-revision provenance field")
-require(SERVER_STATUS_PATH, "**`verifimind-mcp-server-00530-hl8`**", "current serving revision")
-forbid(SERVER_STATUS_PATH, r"\*\*`verifimind-mcp-server-00529-csx`\*\*|\*\*`verifimind-mcp-server-00528-8t6`\*\*|\*\*`verifimind-mcp-server-00527-6md`\*\*|\*\*`verifimind-mcp-server-00526-krk`\*\*|\*\*`verifimind-mcp-server-00525-6sr`\*\*|\*\*`verifimind-mcp-server-00524-wvn`\*\*", "superseded revision still marked as serving")
+require(SERVER_STATUS_PATH, "**`verifimind-mcp-server-00531-rgm`**", "current serving revision")
+require(SERVER_STATUS_PATH, "`verifimind-mcp-server-00530-hl8`", "PR #433 rollback revision")
+forbid(SERVER_STATUS_PATH, r"\*\*`verifimind-mcp-server-00530-hl8`\*\*|\*\*`verifimind-mcp-server-00529-csx`\*\*|\*\*`verifimind-mcp-server-00528-8t6`\*\*|\*\*`verifimind-mcp-server-00527-6md`\*\*|\*\*`verifimind-mcp-server-00526-krk`\*\*|\*\*`verifimind-mcp-server-00525-6sr`\*\*|\*\*`verifimind-mcp-server-00524-wvn`\*\*", "superseded revision still marked as serving")
 require(SERVER_STATUS_PATH, "`verifimind-mcp-server-00529-csx`", "v0.5.73 rollback revision")
 require(SERVER_STATUS_PATH, "92e71a95-36d1-42be-b2bb-1a0222cd82e1", "exact v0.5.73 build")
 require(SERVER_STATUS_PATH, "sha256:9e962394de7b9843f6a2d0d92edbce622e7d4c0b68fd7d470638efb4c8a4a489", "exact v0.5.73 image digest")
