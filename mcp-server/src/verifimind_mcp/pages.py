@@ -2276,7 +2276,7 @@ _RESEARCH_BODY = """
 </div>
 
 <div class="research-meta">
-  <span class="authors">XV (CIO, Perplexity) &nbsp;&middot;&nbsp; Reviewed by L (CEO/Godel)</span>
+  <span class="authors">XV (CIO, Perplexity) &nbsp;&middot;&nbsp; v1.1 reviewed by L (CEO/Godel) &nbsp;&middot;&nbsp; v1.2 corrections by RNA (CSO, Claude Code)</span>
   <span>April 30, 2026; corrected December 23, 2026</span>
   <span>v1.2 — Self-Correcting Living Document</span>
   <span>
