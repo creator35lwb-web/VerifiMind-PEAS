@@ -191,6 +191,9 @@ exported-assets*.zip
 /iteration/
 /docs/internal/
 
+# Claude Code: each person's own permission rules
+.claude/settings.local.json
+
 # IDE and OS
 .DS_Store
 .vscode/
