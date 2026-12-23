@@ -36,7 +36,7 @@ python-dotenv>=1.2.2
 
 # Server Framework
 fastapi==0.165.1
-uvicorn[standard]==0.54.0
+uvicorn[standard]==0.56.0
 
 
 # v0.5.6 Gateway: Early Adopter Registration + Privacy
