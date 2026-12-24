@@ -3,7 +3,7 @@
 **Status:** ✅ **LIVE** at [verifimind.ysenseai.org](https://verifimind.ysenseai.org). The current version, build and serving revision are in [`SERVER_STATUS.md`](SERVER_STATUS.md) (dated snapshot) and [`/health`](https://verifimind.ysenseai.org/health) (live); release history is in [GitHub Releases](https://github.com/creator35lwb-web/VerifiMind-PEAS/releases); the MCP Registry package is listed at [registry.modelcontextprotocol.io](https://registry.modelcontextprotocol.io/?q=verifimind). This guide carries no version number by design.
 **Last reviewed:** October 16, 2026 — endpoint and availability rows re-verified against the live service
 
-> All **13 tools free forever** under the [Core Tools Always Free pledge](https://github.com/creator35lwb-web/VerifiMind-PEAS#core-tools-always-free-pledge) (Option B, May 9, 2026).
+> All **13 tools are free to use while the server runs**, and the code is always free. See the [free-tools pledge](https://github.com/creator35lwb-web/VerifiMind-PEAS#free-tools-pledge).
 > **Current availability:** 8 active; 3 coordination and 2 custom-template mutation tools temporarily unavailable during security maintenance. Registration for the four execution tools will take effect on a date announced on [`/privacy`](https://verifimind.ysenseai.org/privacy) and [`/terms`](https://verifimind.ysenseai.org/terms) at least 14 days in advance, and not before; no date has been announced.
 
 ---
@@ -60,7 +60,7 @@ Resources provide **context and knowledge** for LLMs to understand the VerifiMin
 
 ---
 
-## 🔧 Tools — 13 Free Forever
+## 🔧 Tools — 13, All Free
 
 ### Trinity Validation (4)
 
@@ -145,7 +145,7 @@ Prompt-template registry for X / Z / CS agents. Templates are versioned, taggabl
 
 Records created through them were stored in a shared, unauthenticated namespace; they are no longer readable or writable through the public API. **No validation or built-in template read tool is affected.** They will return only after private, owner-scoped storage ships. Incident reference: `VM-IR-2026-07-28-COORD-01`.
 
-This is a security containment, **not** a paywall and not a tier change — the free-forever pledge is unchanged.
+This is a security containment, **not** a paywall and not a tier change.
 
 | Tool | Status |
 |---|---|
@@ -261,7 +261,7 @@ The LLM presents a comprehensive validation with multi-perspective analysis, sco
 
 | Benefit | Description |
 |---|---|
-| **All 13 tools free forever** | Core Tools Always Free pledge (Option B, May 2026) |
+| **All 13 tools free** | Free to use while the server runs, and the code is always free ([free-tools pledge](README.md#free-tools-pledge)) |
 | **Multi-model validation** | Different AI models catch different issues — X / Z / CS can use separately configured providers when BYOK overrides are supplied |
 | **Per-agent BYOK** | Mix providers per call (X on Gemini, Z on Claude, CS on GPT) |
 | **Structured analysis** | Consistent, comparable results across runs |

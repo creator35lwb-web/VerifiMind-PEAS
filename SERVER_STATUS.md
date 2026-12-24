@@ -433,8 +433,8 @@ The five temporarily unavailable tools are:
 
 The three coordination tools return `COORDINATION_TEMPORARILY_DISABLED`; the two
 custom-template mutation tools return `CUSTOM_TEMPLATE_TEMPORARILY_DISABLED`.
-Built-in template reads and all four validation tools remain available. The
-Core Tools Always Free pledge is unchanged.
+Built-in template reads and all four validation tools remain available. This is
+not a paywall: see the [free-tools pledge](README.md#free-tools-pledge).
 
 Registration and UUID-linked account features — registration, account status,
 the personal dashboard, feedback submission and the self-service opt-out — are

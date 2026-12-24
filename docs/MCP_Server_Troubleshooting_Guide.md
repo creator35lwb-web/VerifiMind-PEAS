@@ -5,7 +5,7 @@
 > **Transport**: `streamable-http` (MCP 2025-03-26 spec)
 > **Version**: v0.5.34
 > **Last Updated**: May 17, 2026 — Phase 90 "Adoption First"
-> **Tools**: 13 free forever (4 Trinity validation + 6 template library + 3 coordination) — see [Core Tools Always Free pledge](https://github.com/creator35lwb-web/VerifiMind-PEAS#core-tools-always-free-pledge)
+> **Tools**: 13, all free to use while the server runs (4 Trinity validation + 6 template library + 3 coordination) — see the [free-tools pledge](https://github.com/creator35lwb-web/VerifiMind-PEAS#free-tools-pledge)
 
 ---
 
