@@ -112,6 +112,33 @@ policy or dependency change.
   known-positive that, told to expect 0.5.72, stopped on its four version checks
   and nothing else. No Trinity run was made for this deploy.
 
+**Included later in v0.5.73: PR #436 (December 24, 2026).**
+[PR #436](https://github.com/creator35lwb-web/VerifiMind-PEAS/pull/436)
+withdraws our April 2026 analysis of Claude Cowork (`/research/cowork`). It listed
+AI models as confirmed to work through any OpenAI-compatible gateway, and we had
+not tested them. The page now says what we got wrong and what the sources show,
+and links the original, which is kept in
+[an archive](docs/research/archive/cowork-v1.2-withdrawn.md). The research feed,
+the feature list and the troubleshooting guide were corrected with it. No tool,
+routing, model, prompt, policy or dependency change.
+- **Merge:** the maintainer merged head
+  `5ad6c62e7cfe22e194b14cfd23ce8dbf3a59c987` at 07:53 UTC as
+  `382b8572ed5ab239225eef0ac996eda9d521d914`, with the merge tree identical to
+  that head's tree. The CTO edited the wording before the merge. The CIO's check
+  of the sources is still open; any fix it asks for will follow.
+- **Build:** Cloud Build `fa97d231-af86-4227-a845-8efdac061c49` built it from
+  that merge as image
+  `sha256:a8420653f87cced22ea83f6ce48c2795924d3f023fd8646002800d167be97e35`.
+- **Revision:** `verifimind-mcp-server-00532-28h` took 100% of traffic at
+  07:55 UTC. Its configuration is identical to `00531-rgm`, which is retained as
+  its rollback target; only the image differs. Rolling back would restore the
+  withdrawn analysis.
+- **Identity:** the version stays 0.5.73, and the v0.5.73 Release tag and
+  Registry 3.50.0 remain at `eb2a583f`.
+- **Verification:** the four live pages and both feeds match the merged code.
+  Versioned smoke oracle, keyless legs: 45 pass / 0 stop / 0 instrument. No
+  Trinity run was made for this deploy.
+
 ---
 
 ## v0.5.72 - BYOK Catalogue Refresh (December 17, 2026)
