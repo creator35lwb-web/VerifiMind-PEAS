@@ -1898,8 +1898,10 @@ _RESEARCH_INDEX = {
         "MACP had no five-month prior-art lead over MPAC. MACP v2.0 was published on 2026-02-06 and the MPAC "
         "preprint on 2026-04-10.",
         "The five layers are our own map, not a standard. No outside party has validated MACP.",
-        "The April 2026 analysis of Claude Cowork is withdrawn. We had not tested its main claim, that Cowork "
-        "runs any AI model through any OpenAI-compatible gateway, and its sources did not support it.",
+        (
+            "The April 2026 analysis of Claude Cowork is withdrawn. We had not tested its main claim, that Cowork "
+            "runs any AI model through any OpenAI-compatible gateway, and its sources did not support it."
+        ),
     ],
     "papers": [
         {
