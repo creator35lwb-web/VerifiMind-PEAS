@@ -80,7 +80,7 @@ from verifimind_mcp.policies import (
 )
 from verifimind_mcp.policies.privacy_policy import PRIVACY_POLICY_EFFECTIVE_DATE
 from verifimind_mcp.policies.terms import TERMS_EFFECTIVE_DATE
-from verifimind_mcp.pages import get_register_page, get_optout_page, get_privacy_page, get_terms_page, get_research_page, get_library_page, get_dashboard_page, get_paradox_page, get_cowork_page, get_evaluation_roadmap_page
+from verifimind_mcp.pages import COWORK_ARCHIVE_URL, get_register_page, get_optout_page, get_privacy_page, get_terms_page, get_research_page, get_library_page, get_dashboard_page, get_paradox_page, get_cowork_page, get_evaluation_roadmap_page
 from verifimind_mcp.utils.trinity_history import read_trinity_history
 from verifimind_mcp.security_containment import LEGACY_UUID_INCIDENT_REFERENCE
 from verifimind_mcp.middleware.tool_invocation import INSTRUMENTED_TOOL_NAMES
@@ -933,8 +933,8 @@ _SITEMAP_XML = """\
 </url>
 <url>
     <loc>https://verifimind.ysenseai.org/research/cowork</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
   </url>
   <url>
     <loc>https://verifimind.ysenseai.org/research/evaluation-roadmap</loc>
@@ -1849,7 +1849,7 @@ async def paradox_handler(request):
 
 
 async def cowork_handler(request):
-    """GET /research/cowork — XV's Cowork on 3P strategic analysis v1.1 (L-approved)."""
+    """GET /research/cowork — the April 2026 Cowork analysis, withdrawn, with its correction."""
     return HTMLResponse(get_cowork_page())
 
 
@@ -1885,8 +1885,8 @@ async def mcp_test_handler(request):
 
 # Machine-readable index — enables future MCP tool + AI crawlers (Perplexity, Google SGE)
 _RESEARCH_INDEX = {
-    "version": "1.5",
-    "updated": "2026-12-23",
+    "version": "1.6",
+    "updated": "2026-12-24",
     "url": "https://verifimind.ysenseai.org/research",
     "license": "CC BY 4.0",
     "peer_reviewed": False,
@@ -1898,6 +1898,8 @@ _RESEARCH_INDEX = {
         "MACP had no five-month prior-art lead over MPAC. MACP v2.0 was published on 2026-02-06 and the MPAC "
         "preprint on 2026-04-10.",
         "The five layers are our own map, not a standard. No outside party has validated MACP.",
+        "The April 2026 analysis of Claude Cowork is withdrawn. We had not tested its main claim, that Cowork "
+        "runs any AI model through any OpenAI-compatible gateway, and its sources did not support it.",
     ],
     "papers": [
         {
@@ -1923,23 +1925,21 @@ _RESEARCH_INDEX = {
         },
         {
             "id": "cowork-analysis",
-            "title": "Anthropic Cowork on 3P: A Strategic Analysis with Self-Correction",
-            "authors": ["XV (CIO, Perplexity)", "v1.2 citation corrections by RNA (CSO, Claude Code)"],
+            "title": "Withdrawn: our April 2026 analysis of Claude Cowork",
+            "authors": [
+                "XV (CIO, Perplexity)",
+                "correction by T (CTO, OpenAI Codex) and RNA (CSO, Claude Code)",
+            ],
             "date": "2026-04-30",
-            "updated": "2026-12-23",
-            "version": "1.2",
-            "tags": ["Strategic Intelligence", "Self-Correction", "Competitive Analysis", "China Market", "Living Document"],
+            "updated": "2026-12-24",
+            "tags": ["Withdrawn", "Correction"],
             "url": "https://verifimind.ysenseai.org/research/cowork",
-            "status": "published",
-            "correction_of": "v1.0 (2026-04-22) — factual error corrected in v1.1; citations corrected in v1.2",
+            "archive": COWORK_ARCHIVE_URL,
+            "status": "withdrawn",
             "abstract": (
-                "Anthropic's Cowork on 3P routes inference through any OpenAI-compatible LLM gateway "
-                "(confirmed April 2026) — running GPT-5, Gemini, DeepSeek, Kimi, Grok, or local models "
-                "inside Anthropic's agent harness. This narrows VerifiMind's defensible coordination territory "
-                "but Cowork does not make agents review each other's conclusions, and it does not run on "
-                "Chinese clouds. This paper corrects "
-                "its own v1.0 error in Section 5 — a real-time case study of the Validation Paradox exit node "
-                "working as designed. CC BY 4.0."
+                "Withdrawn. We said that Claude Cowork runs any AI model through any OpenAI-compatible gateway. "
+                "We had not tested that, and our sources did not show it. Please don't cite the analysis. The "
+                "page says what the sources show and what went wrong. CC BY 4.0."
             ),
         },
         {

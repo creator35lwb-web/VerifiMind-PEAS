@@ -1,4 +1,4 @@
-"""The research pages must not repeat claims withdrawn on 2026-12-23.
+"""The research pages must not repeat claims withdrawn in December 2026.
 
 Correction notes quote the old wording on purpose, so they are removed from the
 page before the check. Every pattern is also run against the old wording it was
@@ -7,12 +7,14 @@ written for, so a pattern that can no longer match anything fails here.
 
 from html import unescape
 import json
+from pathlib import Path
 import re
 
 import pytest
 
 import http_server
 from verifimind_mcp.pages import (
+    COWORK_ARCHIVE_URL,
     get_cowork_page,
     get_library_page,
     get_paradox_page,
@@ -63,6 +65,16 @@ WITHDRAWN = {
     r"[\u2605]": "\u2605\u2605\u2605\u2605\u2605",
     # The report was never posted: #144 is a pull request.
     r"(#|discussions/)144\b": "Read full report and join the discussion on GitHub (#144)",
+    # The April analysis of Claude Cowork: its sources did not support these.
+    r"through any OpenAI-compatible LLM gateway": (
+        "Cowork on 3P routes inference through any OpenAI-compatible LLM gateway"
+    ),
+    r"runs? any LLM": "Cowork on 3P does run any LLM via OpenAI-compatible gateway",
+    r"confirmed working with": "Confirmed working with GPT-5/5.5, Gemini 3.1 Pro, Grok",
+    r"hosted vendor IDE": "Anthropic = #1 hosted frontier LLM + #1 hosted vendor IDE.",
+    r"exit node working as designed": (
+        "a real-time case study of the Validation Paradox exit node working as designed"
+    ),
 }
 
 BORROWED_FIGURE = "35.9%"
@@ -110,7 +122,7 @@ def test_feeds_do_not_repeat_withdrawn_claims(path):
     assert FEEDS[path]["corrections"]
 
 
-@pytest.mark.parametrize("path", ["/research", "/library", "/research/cowork"])
+@pytest.mark.parametrize("path", ["/research", "/library"])
 def test_borrowed_figure_always_names_its_owner(path):
     html = PAGES[path]()
     text = re.sub(r"\s+", " ", unescape(re.sub(r"<[^>]+>", " ", html)))
@@ -142,3 +154,44 @@ def test_structured_data_is_valid_and_types_no_ai_agent_as_a_person(path):
             r'"@type": "Person", "name": "([^"]+)"', json.dumps(json.loads(block))
         )
         assert set(people) <= {"Alton Lee"}
+
+
+def test_withdrawn_cowork_analysis_is_marked_wherever_it_appears():
+    page = get_cowork_page()
+    assert "<title>Withdrawn: " in page
+    assert "<h1>Withdrawn: " in page
+    assert COWORK_ARCHIVE_URL in page
+
+    card = get_research_page().split('id="cowork-analysis"')[1].split("</div>\n\n<!--")[0]
+    assert "<h2>Withdrawn: " in card
+    assert "Please don't cite the analysis" in card
+
+    entry = next(
+        paper for paper in http_server._RESEARCH_INDEX["papers"]
+        if paper["id"] == "cowork-analysis"
+    )
+    assert entry["status"] == "withdrawn"
+    assert entry["title"].startswith("Withdrawn: ")
+    assert entry["abstract"].startswith("Withdrawn. ")
+    assert entry["archive"] == COWORK_ARCHIVE_URL
+
+
+@pytest.mark.parametrize("path", PAGES)
+def test_menus_say_the_cowork_analysis_is_withdrawn(path):
+    labels = re.findall(
+        r'<a href="/research/cowork"(?: class="[^"]*")?>([^<]*)</a>', PAGES[path]()
+    )
+    menu = [label for label in labels if label.startswith("Cowork")]
+    assert menu, "the page should still link to the correction"
+    assert set(menu) == {"Cowork (withdrawn)"}
+
+
+def test_the_withdrawn_text_is_kept_and_marked():
+    name = COWORK_ARCHIVE_URL.split("/blob/main/")[1]
+    archive = Path(__file__).resolve().parents[3] / name
+    text = archive.read_text(encoding="utf-8")
+    assert text.startswith("# Withdrawn: ")
+    assert "Please don't cite this text" in text
+    # The old claims stay readable in the archive, and only there.
+    assert "Confirmed working with" in text
+    assert "hosted vendor IDE" in text
