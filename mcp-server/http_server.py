@@ -1899,8 +1899,8 @@ _RESEARCH_INDEX = {
         "preprint on 2026-04-10.",
         "The five layers are our own map, not a standard. No outside party has validated MACP.",
         (
-            "The April 2026 analysis of Claude Cowork is withdrawn. We had not tested its main claim, that Cowork "
-            "runs any AI model through any OpenAI-compatible gateway, and its sources did not support it."
+            "We withdrew our April 2026 analysis of Claude Cowork. Our sources did not establish "
+            "the model and gateway support we claimed."
         ),
     ],
     "papers": [
@@ -1939,9 +1939,8 @@ _RESEARCH_INDEX = {
             "archive": COWORK_ARCHIVE_URL,
             "status": "withdrawn",
             "abstract": (
-                "Withdrawn. We said that Claude Cowork runs any AI model through any OpenAI-compatible gateway. "
-                "We had not tested that, and our sources did not show it. Please don't cite the analysis. The "
-                "page says what the sources show and what went wrong. CC BY 4.0."
+                "Withdrawn. We claimed broader model and gateway support for Claude Cowork than our sources "
+                "showed. We did not test the combinations we listed. Please don't cite the analysis. CC BY 4.0."
             ),
         },
         {

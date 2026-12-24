@@ -161,6 +161,9 @@ def test_withdrawn_cowork_analysis_is_marked_wherever_it_appears():
     assert "<title>Withdrawn: " in page
     assert "<h1>Withdrawn: " in page
     assert COWORK_ARCHIVE_URL in page
+    # Truncated previews must lead with the withdrawal on each sharing surface.
+    for field in ("description", "og:description", "twitter:description"):
+        assert f'{field}" content="Withdrawn. ' in page
 
     card = get_research_page().split('id="cowork-analysis"')[1].split("</div>\n\n<!--")[0]
     assert "<h2>Withdrawn: " in card
@@ -192,6 +195,7 @@ def test_the_withdrawn_text_is_kept_and_marked():
     text = archive.read_text(encoding="utf-8")
     assert text.startswith("# Withdrawn: ")
     assert "Please don't cite this text" in text
+    assert "[The correction](https://verifimind.ysenseai.org/research/cowork)" in text
     # The old claims stay readable in the archive, and only there.
     assert "Confirmed working with" in text
     assert "hosted vendor IDE" in text

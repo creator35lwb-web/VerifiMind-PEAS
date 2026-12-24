@@ -5,7 +5,7 @@
 > - Its sources did not support its main claim, that Claude Cowork runs any AI model through any OpenAI-compatible gateway.
 > - A quotation that it credits to yage.ai is not in that article.
 >
-> [The correction](https://verifimind.io/research/cowork) says what the sources show and what went wrong. Below is version 1.2 as it stood, so that the error stays visible. Only two links to our own pages were changed, so that they work here.
+> [The correction](https://verifimind.ysenseai.org/research/cowork) says what the sources show and what went wrong. Below is version 1.2 as it stood, so that the error stays visible. Only two links to our own pages were changed, so that they work here.
 
 ---
 

@@ -2282,8 +2282,8 @@ _RESEARCH_BODY = """
   </span>
 </div>
 
-<p>We said that Claude Cowork runs any AI model through any OpenAI-compatible gateway. We had not tested that,
-and our sources did not show it. Please don't cite the analysis.
+<p>Our sources did not establish that Claude Cowork works with every model through every
+OpenAI-compatible gateway. Please don't cite the analysis.
 <a href="/research/cowork">What the sources show, and what went wrong</a></p>
 
 </div>
@@ -4517,24 +4517,24 @@ so we have withdrawn it.</p>
 <h3>What the sources show</h3>
 <ul>
   <li><a href="https://www.productcompass.pm/p/cowork-on-3p-any-llm" target="_blank" rel="noopener">Pawe&#322;
-    Huryn&rsquo;s article</a> of April 23 reports one setup that worked: the OpenRouter gateway with one free
-    model. It also warns that tool use is unreliable with some models other than Claude.</li>
+    Huryn&rsquo;s article</a> of April 23 describes a working example using a free Tencent model through OpenRouter. Huryn also
+    reports that tool use can be unreliable with some models other than Claude.</li>
   <li><a href="https://yage.ai/share/cowork-3p-models-moat-shift-en-20260425.html" target="_blank" rel="noopener">The
     yage.ai article</a> of April 25 says that Cowork can run GPT-5.5, Gemini and DeepSeek. It reports no test of
     its own, and it says that it was written by AI. We also credited it with a quotation that is not in it.</li>
   <li><a href="https://claude.com/docs/third-party/claude-desktop/gateway" target="_blank" rel="noopener">Anthropic&rsquo;s
-    guide</a>, as we read it in December 2026, says that a gateway must offer Anthropic&rsquo;s own Messages API.
-    It speaks of Claude models and does not mention OpenAI-compatible gateways.</li>
-  <li>We never tested any of this ourselves.</li>
+    guide</a> describes a gateway for Claude models that must implement the Anthropic Messages API with
+    streaming and tool use. OpenAI compatibility alone does not establish that a gateway meets those
+    requirements.</li>
+  <li>We did not test the model and gateway combinations we listed before publishing.</li>
 </ul>
 
 <p>If you need to know whether a model works in Cowork, start with Anthropic&rsquo;s guide and test your own setup.</p>
 
 <h3>What went wrong</h3>
-<p>An AI agent on our team wrote the first draft without testing it. When two articles disagreed with the
-draft, we accepted them within hours. Between them they had tested one free model, and we wrote that the others
-were confirmed too. We replaced one untested claim with another, and then presented the change as a case study of
-our process working. It had not worked.</p>
+<p>On April 27, Alton brought two articles to our attention. We treated one documented example as
+confirmation for a whole list of models. We then presented the change as evidence that our review
+process worked. We had not checked the claims for each model.</p>
 
 <h3>What else we withdraw</h3>
 <p>The article also drew conclusions about Anthropic&rsquo;s strategy, the Chinese market and our own planned
@@ -4558,7 +4558,7 @@ def get_cowork_page() -> str:
   <title>Withdrawn: our April 2026 analysis of Claude Cowork | VerifiMind Research</title>
 
   <!-- SEO -->
-  <meta name="description" content="Withdrawn. We said that Claude Cowork runs any AI model through any OpenAI-compatible gateway. We had not tested that, and our sources did not show it.">
+  <meta name="description" content="Withdrawn. We claimed broader model and gateway support for Claude Cowork than our sources showed. We did not test the combinations we listed.">
   <meta name="keywords" content="Claude Cowork, Cowork on 3P, withdrawn, correction, VerifiMind">
   <meta name="author" content="VerifiMind FLYWHEEL TEAM">
   <link rel="canonical" href="https://verifimind.ysenseai.org/research/cowork">
@@ -4567,14 +4567,14 @@ def get_cowork_page() -> str:
   <meta property="og:type"        content="article">
   <meta property="og:site_name"   content="VerifiMind-PEAS">
   <meta property="og:title"       content="Withdrawn: our April 2026 analysis of Claude Cowork">
-  <meta property="og:description" content="We said that Claude Cowork runs any AI model through any OpenAI-compatible gateway. We had not tested that, and our sources did not show it.">
+  <meta property="og:description" content="Withdrawn. We claimed broader model and gateway support for Claude Cowork than our sources showed. We did not test the combinations we listed.">
   <meta property="og:url"         content="https://verifimind.ysenseai.org/research/cowork">
   <meta property="og:image"       content="https://verifimind.ysenseai.org/logo.png">
 
   <!-- Twitter / X -->
   <meta name="twitter:card"        content="summary_large_image">
   <meta name="twitter:title"       content="Withdrawn: our April 2026 analysis of Claude Cowork">
-  <meta name="twitter:description" content="We said that Claude Cowork runs any AI model through any OpenAI-compatible gateway. We had not tested that, and our sources did not show it.">
+  <meta name="twitter:description" content="Withdrawn. We claimed broader model and gateway support for Claude Cowork than our sources showed. We did not test the combinations we listed.">
   <meta name="twitter:image"       content="https://verifimind.ysenseai.org/logo.png">
 
   <style>{_CSS}{_RESEARCH_CSS}{_COWORK_CSS}</style>
