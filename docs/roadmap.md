@@ -11,6 +11,8 @@
 
 </div>
 
+> **Out of date.** This roadmap is from December 2025. Current plans are in [ROADMAP.md](../ROADMAP.md), and the [free-tools pledge](../README.md#free-tools-pledge) says what stays free.
+
 ---
 
 ## Vision

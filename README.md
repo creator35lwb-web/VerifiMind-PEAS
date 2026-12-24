@@ -75,7 +75,7 @@ Each later stage receives the prior completed stage's structured analysis. You g
 
 ## The 13 tools
 
-All 13 tools remain **free for everyone** under the [Core Tools Always Free pledge](#core-tools-always-free-pledge). **8 are currently active; 5 are temporarily unavailable for security maintenance** — three coordination tools plus two custom-template mutation tools.
+All 13 tools remain **free for everyone** under the [free-tools pledge](#free-tools-pledge). **8 are currently active; 5 are temporarily unavailable for security maintenance** — three coordination tools plus two custom-template mutation tools.
 
 ### Trinity validation (4 tools)
 - `consult_agent_x` — Innovation analysis with competitive positioning
@@ -109,7 +109,7 @@ history.
 >
 > They will return only after private, owner-scoped storage ships. Until then, keep coordination state in your own repository — the handoff markdown format is documented in this repo. Incident reference: `VM-IR-2026-07-28-COORD-01`.
 
-> **The Always Free pledge is unchanged.** This is a security containment, not a paywall and not a tier change. Nothing here is or becomes a paid feature.
+> **This is a security containment, not a paywall and not a tier change.** Nothing here is or becomes a paid feature.
 
 ### Custom-template mutation (2 tools) — TEMPORARILY UNAVAILABLE
 
@@ -119,11 +119,17 @@ This containment prevents cross-caller custom-template visibility while owner-sc
 
 ---
 
-## Core Tools Always Free Pledge
+<a id="core-tools-always-free-pledge"></a>
 
-> All VerifiMind PEAS validation tools are free to use, forever. No paywall, no premium tier for tool access. Rate limits apply for system health only (not as monetization). Paid services, when they launch, will be consultation reports — separate from the tools.
+## Free-Tools Pledge
 
-Ratified by L (CEO) + Alton (Human Orchestrator) + T (CTO) on May 9, 2026. Active in production since v0.5.28 (May 10, 2026).
+> The tools on our server are free to use while the server runs, with no paywall and no premium tier. The code is always free under the [MIT License](LICENSE), even if the server closes.
+
+Rate limits protect the service. They are not a way to charge. If we ever offer a paid service, it will be separate from these tools.
+
+**What changed.** From January 15, 2027, this pledge replaces the "Core Tools Always Free Pledge", which said "free to use, forever". We can keep the code free, but we can't promise to run a server forever. The tools and their limits stay the same.
+
+L (CEO), Alton (Human Orchestrator) and T (CTO) ratified the first pledge on May 9, 2026, and it has applied since v0.5.28 (May 10, 2026). Alton decided this change.
 
 **Rate limits (system health, equal for all tiers):**
 | Tier | Identity | Limit |

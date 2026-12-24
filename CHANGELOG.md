@@ -139,6 +139,14 @@ routing, model, prompt, policy or dependency change.
   Versioned smoke oracle, keyless legs: 45 pass / 0 stop / 0 instrument. No
   Trinity run was made for this deploy.
 
+**Documents only: a new free-tools pledge.** From January 15, 2027, the tools
+on our server are free to use while the server runs, and the code is always
+free under the MIT License. This replaces the Core Tools Always Free Pledge of
+May 9, 2026, which said "free to use, forever". We can keep the code free, but
+we can't promise to run a server forever. The README and guides carry the new
+wording. The tools, their limits, the code and the Terms are unchanged, and
+nothing is deployed.
+
 ---
 
 ## v0.5.72 - BYOK Catalogue Refresh (December 17, 2026)
