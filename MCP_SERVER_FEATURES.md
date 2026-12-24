@@ -294,7 +294,7 @@ The LLM presents a comprehensive validation with multi-perspective analysis, sco
 | `/research` | GET | Published research index |
 | `/research/paradox` | GET | The Validation Paradox publication |
 | `/research/evaluation-roadmap` | GET | Pre-registered Evaluation Roadmap v1.0 (tagged `roadmap-v1.0`) |
-| `/research/cowork` | GET | Cowork on 3P analysis (XV) |
+| `/research/cowork` | GET | Cowork analysis, withdrawn: the correction |
 | `/library` | GET | Genesis Research Library (reading list: related papers, our publications, counter-evidence) |
 | `/register` | GET / POST | Registration page served with the maintenance notice; the registration action and every UUID-linked account feature answer a fixed `503` during security maintenance (see [`SERVER_STATUS.md`](SERVER_STATUS.md)) |
 | `/optout` | GET | Opt-out + data deletion |
@@ -327,7 +327,7 @@ Machine-readable index: [`/research/index.json`](https://verifimind.ysenseai.org
 - [`/research`](https://verifimind.ysenseai.org/research) — Published research index
 - [`/research/paradox`](https://verifimind.ysenseai.org/research/paradox) — The Validation Paradox (what we are NOT)
 - [`/research/evaluation-roadmap`](https://verifimind.ysenseai.org/research/evaluation-roadmap) — Pre-registered milestones, thresholds, kill-conditions
-- [`/research/cowork`](https://verifimind.ysenseai.org/research/cowork) — Cowork on 3P strategic analysis
+- [`/research/cowork`](https://verifimind.ysenseai.org/research/cowork) — Cowork analysis, withdrawn: the correction
 - [`/library`](https://verifimind.ysenseai.org/library) — Genesis Research Library
 - [`/changelog`](https://verifimind.ysenseai.org/changelog) — Full version history
 
