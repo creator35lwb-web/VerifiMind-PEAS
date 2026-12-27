@@ -43,7 +43,8 @@ What this page can say durably, as of the review date above:
   enforcement off), and the published policies promise that registration for
   the execution tools takes effect on a date announced on the policy pages
   at least 14 days in advance, and not before;
-- the Core Tools Always Free pledge remains in force.
+- every tool is free to use while the server runs, and the code is always free
+  ([free-tools pledge](README.md#free-tools-pledge)).
 
 ## Active work lanes
 
