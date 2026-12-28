@@ -1,5 +1,7 @@
 # Open Thesis: The Self-Validation Problem in AI-Assisted Ventures
 
+> **Note added 28 December 2026.** This essay from April 2026 says “The methodology works.” We haven’t shown that. In our July 2026 comparison, three AI agents did no better than one good request, and no person has checked the answer key for correctness. [Read the corrected results](https://huggingface.co/datasets/YSenseAI/verifimind-peas-eval).
+
 **Author:** Alton Lee, Founder — YSenseAI  
 **Date:** April 20, 2026  
 **Status:** Living document — open questions, not conclusions  
