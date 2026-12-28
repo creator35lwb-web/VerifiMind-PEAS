@@ -1,5 +1,7 @@
 # VerifiMind™ Blockchain Attribution System
 
+> **Withdrawn on 28 December 2026.** This page described a 2025 prototype as a finished system. The code in `src/blockchain/` keeps its records in a file on your own computer. It uses no public blockchain, and anyone who can edit the file can change the owner and rebuild it so that it still checks as valid. It gives no copyright or legal protection, and our server doesn't use it. The earlier text stays below as a record.
+
 ## Overview
 
 The VerifiMind Blockchain Attribution System provides **immutable proof of creation** and **copyright protection** for every application generated using the VerifiMind platform.

@@ -1,5 +1,7 @@
 # VerifiMind PEAS Setup Guide
 
+> **Out of date.** This guide describes our 2025 prototype in `src/`, and the files it tells you to run are no longer where it says. To connect to the current server, follow the [installation page](https://github.com/creator35lwb-web/VerifiMind-PEAS/wiki/Installation). Its code is in [`mcp-server/`](mcp-server/).
+
 **Complete installation and configuration guide for VerifiMind PEAS (Genesis Prompt Ecosystem for Application Synthesis)**
 
 ---
@@ -181,21 +183,6 @@ ENABLE_ITERATIVE_GENERATION=true
 ENABLE_FRONTEND_GENERATION=true
 ENABLE_ATTRIBUTION=true
 ```
-
-### Step 5: (Optional) Configure Blockchain Attribution
-
-If you want blockchain-based IP protection:
-
-```bash
-BLOCKCHAIN_ENABLED=true
-POLYGON_RPC_URL=https://polygon-rpc.com
-WALLET_PRIVATE_KEY=your_private_key_here  # ⚠️ NEVER commit this!
-WALLET_ADDRESS=0xYourWalletAddress
-PINATA_API_KEY=your_pinata_api_key
-PINATA_SECRET_KEY=your_pinata_secret_key
-```
-
-**⚠️ Security Warning:** Never commit your `.env` file or share your private keys!
 
 ---
 
@@ -389,7 +376,7 @@ OPENAI_API_KEY=sk-proj-xxxxx  # Should start with sk-
 - `src/agents/` - RefleXion Trinity agents (X, Z, CS)
 - `src/generation/` - Code generation and iteration logic
 - `src/llm/` - LLM provider abstraction
-- `src/blockchain/` - Attribution and IP protection
+- `src/blockchain/` - Prototype that keeps attribution records in a local file
 - `examples/` - Example concepts and demos
 
 ### 2. Read Key Documentation
@@ -447,13 +434,6 @@ ls output/my_app_v3/
 
 ### 6. Enable Advanced Features
 
-**Blockchain Attribution:**
-1. Get Polygon wallet ([MetaMask](https://metamask.io/))
-2. Get MATIC tokens for gas fees
-3. Get Pinata account for IPFS
-4. Configure `.env` with credentials
-5. Set `BLOCKCHAIN_ENABLED=true`
-
 **Web API Mode:**
 ```bash
 # Run as web service
@@ -478,7 +458,6 @@ python -m src.api.server
 | `MAX_ITERATIONS` | int | `3` | RefleXion loop iterations |
 | `CREATOR_NAME` | string | - | Your name for attribution |
 | `CREATOR_EMAIL` | string | - | Your email for attribution |
-| `BLOCKCHAIN_ENABLED` | bool | `false` | Enable blockchain IP tracking |
 | `DEBUG` | bool | `false` | Enable debug mode |
 | `LOG_LEVEL` | `DEBUG`\|`INFO`\|`WARNING` | `INFO` | Logging verbosity |
 
@@ -532,9 +511,6 @@ A: Varies by provider and model. Typical validation: $0.10-0.50. Full app genera
 
 **Q: Can I run this offline?**
 A: No, VerifiMind requires internet access to call LLM APIs. A local LLM mode is planned for future releases.
-
-**Q: Is blockchain required?**
-A: No, blockchain is optional. Set `BLOCKCHAIN_ENABLED=false` to use local attribution only.
 
 **Q: Can I use this for commercial projects?**
 A: Check the [LICENSE](LICENSE) file. Generated code is yours to use, but review the framework's license terms.

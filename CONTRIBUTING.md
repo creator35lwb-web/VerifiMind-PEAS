@@ -25,7 +25,7 @@ By participating in this project, you agree to abide by our [Code of Conduct](do
    git clone https://github.com/YOUR_USERNAME/VerifiMind-PEAS.git
    cd VerifiMind-PEAS
    ```
-3. **Set up** the development environment following [SETUP.md](SETUP.md)
+3. **Set up** the server in [`mcp-server/`](mcp-server/). The [test workflow](.github/workflows/test.yml) shows the Python version, the packages and the commands we use
 4. **Create a branch** for your work:
    ```bash
    git checkout -b feature/your-feature-name
@@ -134,8 +134,8 @@ Join our Early Adopter Program for direct collaboration with the FLYWHEEL TEAM.
 | Resource | Description |
 |----------|-------------|
 | [README.md](README.md) | Project overview and methodology |
-| [QUICK_START.md](QUICK_START.md) | Quick start guide |
-| [SETUP.md](SETUP.md) | Development setup instructions |
+| [Installation page](https://github.com/creator35lwb-web/VerifiMind-PEAS/wiki/Installation) | Connect to the current server |
+| [Test workflow](.github/workflows/test.yml) | How we install and test the server |
 | [SECURITY.md](SECURITY.md) | Security policy and reporting |
 | [LICENSE](LICENSE) | MIT License |
 | [Code of Conduct](docs/CODE_OF_CONDUCT.md) | Community guidelines |
