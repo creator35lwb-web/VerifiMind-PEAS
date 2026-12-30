@@ -3,9 +3,9 @@
 
   # VerifiMind PEAS
 
-  **An opinionated MCP server for structured multi-LLM critique.**
+  **VerifiMind is open-source research software. The free server is an experimental demonstration. You check the evidence and make the decision.**
 
-  Three specialized agents — Innovation, Ethics, Security — review your concept before you build it. Multi-vendor (Gemini · Claude · GPT · Groq · Cerebras · Mistral · Ollama). Free, open-source, MCP-native.
+  Explore an idea through innovation, ethics and security questions. The MCP server lets you ask one AI agent or compare all three perspectives in a single review.
 
   [![Version](https://img.shields.io/badge/version-v0.5.73-blue.svg)](CHANGELOG.md)
   [![License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
@@ -53,23 +53,23 @@ claude mcp add -s user verifimind -- npx -y mcp-remote https://verifimind.ysense
 }
 ```
 
-**Accounts:** registration and UUID-linked account features (including the personal usage dashboard) are temporarily unavailable during security maintenance. You do not need an account today — every active tool works anonymously at the standard rate limit. **Advance notice:** under the published [Terms](https://verifimind.ysenseai.org/terms) (v2.7) and [Privacy Policy](https://verifimind.ysenseai.org/privacy) (v2.8), both effective December 4, 2026, the four execution tools (`consult_agent_x`, `consult_agent_z`, `consult_agent_cs`, `run_full_trinity`) will require a free registered account from a date that will be announced on those pages at least 14 days in advance, and not before; no date has been announced. Tool discovery and the template-read tools stay open without registration, and the tools remain free.
+Sign-in and UUID-linked account features are paused. Active tools work anonymously at the standard rate limit. No registration date has been announced. The published [Terms](https://verifimind.ysenseai.org/terms) (v2.7) and [Privacy Policy](https://verifimind.ysenseai.org/privacy) (v2.8) describe the notice required before registration could apply to `consult_agent_x`, `consult_agent_z`, `consult_agent_cs` and `run_full_trinity`. Under those policies, registration could take effect only on a date announced on those pages at least 14 days in advance, and not before. Tool discovery and template reading remain open.
 
 ---
 
 ## What this is
 
-VerifiMind PEAS is an MCP server that runs your concept through **three specialized LLM judges in sequence**:
+The `run_full_trinity` tool asks three AI agents to examine a concept in sequence. A single-agent call lets you explore just one perspective.
 
-| Agent | Role | Question it answers |
+| Agent | Review area | Example questions |
 |---|---|---|
 | **X (Innovation)** | Innovation & competitive positioning | "Is this novel? What's the prior art? What's the strategic angle?" |
-| **Z (Ethics)** | Ethics, compliance, 21-framework jurisdictional check | "What risks does this raise? GDPR, EU AI Act, SG MGF, etc." |
-| **CS (Security)** | Security validation, OWASP Agentic AI Top 10 | "What can break? What's the attack surface? What's the reasoning-layer audit say?" |
+| **Z (Ethics)** | Ethics and regulatory concerns | Who might be harmed? Which rules should a person check? |
+| **CS (Security)** | Security risks | What might fail? Which safeguards need testing? |
 
 Each later stage receives the prior completed stage's structured analysis. You get a unified assessment with scores, findings, recommendations (PROCEED / REVISE / REJECT), and explicit stage provenance. Only documented output fields are passed forward; hidden model internals are not exposed.
 
-**What this is not:** "Verification" in the formal-methods sense. The output is structured multi-LLM critique, not a mathematical proof. We make that distinction explicitly.
+Treat each recommendation as a question to investigate. The agents can share a mistaken assumption. They do not execute submitted code, certify compliance or establish that a decision is safe. We have yet to demonstrate that separating these roles improves on a single request that asks the same questions.
 
 ---
 
@@ -77,10 +77,10 @@ Each later stage receives the prior completed stage's structured analysis. You g
 
 All 13 tools remain **free for everyone** under the [free-tools pledge](#free-tools-pledge). **8 are currently active; 5 are temporarily unavailable for security maintenance** — three coordination tools plus two custom-template mutation tools.
 
-### Trinity validation (4 tools)
+### Trinity review (4 tools)
 - `consult_agent_x` — Innovation analysis with competitive positioning
 - `consult_agent_z` — Ethics review with 21-framework jurisdictional coverage
-- `consult_agent_cs` — Security validation, OWASP Agentic AI Top 10
+- `consult_agent_cs` — Review possible security risks with reference to the OWASP Agentic AI Top 10
 - `run_full_trinity` — X → Z → CS pipeline with structured stage context and a unified assessment
 
 **Output-integrity contract (v0.5.58):** an agent's generated scores, findings,
@@ -131,29 +131,31 @@ Rate limits protect the service. They are not a way to charge. If we ever offer 
 
 L (CEO), Alton (Human Orchestrator) and T (CTO) ratified the first pledge on May 9, 2026, and it has applied since v0.5.28 (May 10, 2026). Alton decided this change.
 
-**Rate limits (system health, equal for all tiers):**
+We have no paid launch planned.
+
+**Rate limits**
 | Tier | Identity | Limit |
 |---|---|---|
 | Anonymous | IP only | 10 req/60s |
 | Scholar | UUID (free registration) | 30 req/60s |
 | EA / PILOT | UUID + email | 100 req/60s |
 
-While account features are in maintenance, every caller is served at the anonymous limit.
+Every caller currently uses the anonymous limit. The registration tiers in this table are inactive.
 
 ---
 
 ## Methodology overview
 
-VerifiMind PEAS productizes the **multi-judge LLM evaluation pattern** — a well-established approach in the AI evaluation literature — into an opinionated MCP server with three specialized roles, a Genesis Master Prompt continuity layer, and a multi-vendor BYOK architecture.
+This project explores how a person can use three review perspectives, a shared Genesis Master Prompt and an MCP server to examine an idea. The free demonstration receives security maintenance. Feature expansion is paused.
 
-**What's ours:**
-- Productization quality of the X / Z / CS specialization
+**What the project implements**
+- Separate prompts for innovation, ethics and security
 - MCP-native exposure (works in Claude Code / Cursor / VS Code / ChatGPT Codex)
-- Multi-vendor design (not locked to one LLM family)
+- A choice of model providers
 - Genesis Master Prompt — stateful continuity across multi-model workflows
-- 21-framework jurisdictional coverage in the Ethics agent (GDPR · EU AI Act · SG MGF · etc.)
+- Ethics prompts that draw on 21 frameworks
 
-**What's prior art:** Multi-judge LLM evaluation, LLM-as-judge scoring, multi-model orchestration. See [Related Work](#related-work) for citations.
+The project builds on earlier work in multi-judge LLM evaluation, LLM-as-judge scoring and multi-model orchestration. See [Related Work](#related-work) for citations.
 
 We do not claim the underlying methodology is novel.
 
@@ -161,7 +163,7 @@ We do not claim the underlying methodology is novel.
 
 ## Architecture
 
-The full system architecture — from the foundational X / Z / CS multi-agent validation design through the Phase 90 production deployment (MCP transport, BYOK provider layer, security hardening, FLYWHEEL coordination) — is documented in a single comprehensive, fact-checked diagram:
+The linked diagram records the architecture at the time it was drawn. Use [SERVER_STATUS.md](SERVER_STATUS.md) for deployment details.
 
 **→ [VerifiMind-PEAS Architecture Diagram](docs/architecture/VerifiMind-PEAS-Architecture-Diagram.md)**
 
@@ -178,7 +180,7 @@ VerifiMind PEAS builds on and acknowledges:
 - **Inspect** ([UK AI Safety Institute](https://inspect.ai-safety-institute.org.uk/)) — Open-source safety evaluation framework
 - **G-Eval / GPTScore** — LLM-as-judge scoring methodologies
 
-Our contribution: **productization quality**, **MCP integration path**, **multi-vendor architecture**, and the **Genesis Master Prompt** continuity layer.
+The project combines these ideas with MCP integration, multiple model providers and the Genesis Master Prompt.
 
 ---
 
@@ -266,16 +268,22 @@ If you use VerifiMind PEAS in research or a project, please cite. We'd love to h
 
 ### VerifiMind PEAS Evaluation Dataset (M2)
 
+Gemini 2.5 Flash generated 90 of the 100 cases and their proposed answers. Two AI agents on the FLYWHEEL TEAM, T and L, supplied the other ten. The creator recorded separate judgments on a screen that displayed the system’s colour-coded scores and said to judge from the claim and those scores. The overall score’s colour matched the system’s verdict on 99 of 100 claims.
+
+The creator and the system agreed on 68 of 100 claims (Cohen’s κ = 0.504). The instructions may explain some of that agreement. We do not know how much.
+
+No person has checked the answer key for correctness. Agreement with it cannot establish correctness or show whether a review helped a founder make a decision. The [July verdict table](https://huggingface.co/datasets/YSenseAI/verifimind-peas-eval/blob/main/supplements/july_2026_verdicts/README.md) lets you check the comparison across all six setups on 95 claims.
+
 ```bibtex
 @dataset{verifimind_peas_eval_2026,
   author    = {Lee, Alton Wei Bin},
-  title     = {{VerifiMind-PEAS Evaluation Dataset v1.0: Human-Annotated Ground Truth for Multi-Agent Epistemic Verification}},
+  title     = {{VerifiMind-PEAS Evaluation Dataset v1.0: AI-Generated Claims and Answer Key with Single-Creator Annotations}},
   year      = {2026},
   publisher = {Zenodo},
   version   = {v1.0},
   doi       = {10.5281/zenodo.21276884},
   url       = {https://doi.org/10.5281/zenodo.21276884},
-  note      = {100-item dataset with 5 domains, ground-truth verdicts, multi-model scoring, and inter-annotator agreement analysis}
+  note      = {100 cases in five domains, an AI-generated answer key, separate creator annotations and system scores visible during labelling}
 }
 ```
 
@@ -343,18 +351,18 @@ The methodology is freely usable under MIT. Forks and derivatives must use diffe
 - **Email:** creator35lwb@gmail.com — direct contact
 - **X (Twitter):** [@creator35lwb](https://x.com/creator35lwb)
 
-For paid consultation engagements (planned, not yet active), use [GitHub Discussions](https://github.com/creator35lwb-web/VerifiMind-PEAS/discussions) or email — we'll publish service details and pricing when they're ready.
+If you tried the review on a low-risk decision, what did you plan to do, what changed or stayed the same, and what happened later? A check that wasted time or missed an important issue is useful feedback too. Share only what you are comfortable making public in [GitHub Discussions](https://github.com/creator35lwb-web/VerifiMind-PEAS/discussions). Leave out confidential details and other people’s information.
 
 ---
 
 ## Acknowledgments
 
-VerifiMind PEAS was built collaboratively by the **FLYWHEEL TEAM** — a human orchestrator working with multiple AI agents (Manus AI, Claude Code, Perplexity, Antigravity/Gemini, GodelAI). Multi-agent coordination uses the open [MACP](https://doi.org/10.5281/zenodo.21345820) protocol (v2.5 "Loop Engineering", published 2026-07-14).
+**Alton Lee Wei Bin, Independent Creator**, maintains VerifiMind PEAS with the **FLYWHEEL TEAM** of AI agents. The team uses the [Multi-Agent Communication Protocol (MACP)](https://doi.org/10.5281/zenodo.21345820) to coordinate work and record decisions. Alton makes the final decisions.
 
 The development journey is documented publicly in the [Validation Paradox research collection](https://verifimind.ysenseai.org/research/paradox) and the [Public Statements & Disclosures wiki](https://github.com/creator35lwb-web/VerifiMind-PEAS/wiki/Public-Statements).
 
-External Model Council review (Claude Opus 4.7 + GPT-5.5 + Gemini 3.1 Pro, May 9, 2026) shaped the current positioning. See [docs/case-studies](docs/case-studies) for application examples.
+AI model feedback helped shape earlier descriptions of the project. The [case studies](docs/case-studies) illustrate applications. Independent evaluation of real decisions remains an open research question.
 
 ---
 
-**Last Updated:** December 18, 2026 · **Version:** v0.5.73 · **MCP Registry:** 3.50.0 · **MACP:** v2.5 "Loop Engineering" ([DOI](https://doi.org/10.5281/zenodo.21345820))
+**Version:** v0.5.73 · **MCP Registry:** 3.50.0 · **MACP:** v2.5 "Loop Engineering" ([DOI](https://doi.org/10.5281/zenodo.21345820))
